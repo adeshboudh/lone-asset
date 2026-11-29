@@ -17,8 +17,7 @@ const MUZZLE_RAY_MASK: int = 3
 const SWITCH_MOTION: SwitchMotionSettings = preload("res://data/weapons/switch_motion.tres")
 ## Draw timer value meaning "no draw in progress".
 const DRAW_DONE_S: float = 1000.0
-## The player's first-person arms, put on the weapon's arm rig (game/player/fps_arms.gd).
-const FPS_ARMS: FpsArmsSettings = preload("res://data/player/fps_arms.tres")
+## The player's first-person arms are baked into each weapon's arm rig (RTV meshes), so no retarget is needed.
 ## World (1) and characters/targets (2): what a blade can hit.
 const MELEE_MASK: int = 3
 
@@ -92,6 +91,8 @@ var _variants: Array[WeaponDefinition] = []
 var _variant_index: int = 0
 ## Seconds left in an attachment swap, during which the weapon cannot fire or reload.
 var _swap_remaining: float = 0.0
+
+
 
 var variant_index: int:
 	get:
@@ -409,7 +410,6 @@ func _build_viewmodel() -> void:
 		return
 	_viewmodel = definition.viewmodel_scene.instantiate()
 	add_child(_viewmodel)
-	FpsArms.attach(_viewmodel, FPS_ARMS)
 	for node: Node in _viewmodel.find_children("*", "GeometryInstance3D", true, false):
 		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_flash = OmniLight3D.new()

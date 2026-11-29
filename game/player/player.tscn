@@ -45,7 +45,7 @@ unique_name_in_owner = true
 [node name="Camera" type="Camera3D" parent="Head/LeanPivot"]
 unique_name_in_owner = true
 current = true
-fov = 80.0
+fov = 70.0
 near = 0.05
 
 [node name="Weapon" type="Node3D" parent="Head/LeanPivot/Camera"]

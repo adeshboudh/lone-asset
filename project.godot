@@ -190,3 +190,62 @@ debug_views={
 
 common/max_physics_steps_per_frame=4
 3d/physics_engine="Jolt Physics"
+
+[shader_globals]
+
+Winter={
+"type": "bool",
+"value": false
+}
+Player={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}
+Wind={
+"type": "float",
+"value": 0.0
+}
+Snow={
+"type": "float",
+"value": 0.0
+}
+Noise={
+"type": "sampler2D",
+"value": "res://Terrains/Textures/TX_Mask_Noise.png"
+}
+Specular={
+"type": "sampler2D",
+"value": "res://Modular/Textures/TX_Specular.png"
+}
+Overlay={
+"type": "sampler2D",
+"value": "res://Terrains/Textures/TX_Mask_Overlay.png"
+}
+SnowNormal={
+"type": "sampler2D",
+"value": "res://Terrains/Textures/TX_Snow_NR.png"
+}
+Rain={
+"type": "float",
+"value": 0.0
+}
+Ripples={
+"type": "sampler2D",
+"value": "res://Modular/Textures/TX_Ripples.png"
+}
+Indoor={
+"type": "float",
+"value": 0.0
+}
+Viewmodel={
+"type": "float",
+"value": 50.0
+}
+Occlusion={
+"type": "bool",
+"value": true
+}
+Compatibility={
+"type": "bool",
+"value": false
+}

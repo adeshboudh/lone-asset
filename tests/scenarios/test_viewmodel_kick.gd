@@ -43,8 +43,10 @@ func test_a_shot_throws_the_gun_back_and_up_then_it_settles() -> void:
 	assert_float(_muzzle_in_camera().distance_to(rest)).is_less(0.002)
 
 
-func test_the_rifle_turns_in_at_the_hip() -> void:
-	assert_float(_player.weapon.definition.viewmodel_hip_rotation_deg.y).is_greater(0.0)
+func test_the_rifle_matches_rtv_stance_at_the_hip() -> void:
+	# RTV high stance carries no hip turn (highRotation is absent); the viewmodel sits at RTV highPosition.
+	assert_vector(_player.weapon.definition.viewmodel_hip_rotation_deg).is_equal(Vector3.ZERO)
+	assert_vector(_player.weapon.definition.viewmodel_hip_position).is_equal(Vector3(0.05, -0.07, -0.16))
 
 
 ## At the hip the barrel points where the bullets go: its line passes close to the crosshair point 20 m out.

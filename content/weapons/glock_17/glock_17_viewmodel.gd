@@ -1,4 +1,4 @@
-extends ArmsViewmodel
+extends "res://content/weapons/common/arms_viewmodel.gd"
 ## First-person Glock 17: the developer's arms and pistol on one rig (Files/MS_Glock_17_Animated.glb, supplied with its
 ## clips; see content/LICENSES.md). Clips used: Glock_17_Idle, Glock_17_Reload_Tactical, Glock_17_Reload_Empty. The
 ## shared build (textures by surface, Muzzle node, idle loop) is in ArmsViewmodel.

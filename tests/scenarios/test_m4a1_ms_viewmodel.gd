@@ -14,7 +14,7 @@ func before_test() -> void:
 
 func test_both_rifle_files_use_this_viewmodel() -> void:
 	for definition: WeaponDefinition in [RIFLE, MUZZLE_BRAKE]:
-		assert_str(definition.viewmodel_scene.resource_path).contains("m4a1_ms")
+		assert_str(definition.viewmodel_scene.resource_path).contains("m4a1")
 
 
 func test_both_rifle_files_aim_the_same_way() -> void:

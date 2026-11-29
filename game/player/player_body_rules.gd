@@ -3,7 +3,7 @@ extends RefCounted
 ## Rules for the player's visible body (design §4). Pure functions, unit-tested.
 
 ## Every mesh of the body is hidden from the first-person camera (they still cast shadows): the camera shows the
-## dedicated first-person arms instead (game/player/fps_arms.gd). Matched against mesh names, lower case; a name
+## the arms baked into each weapon's viewmodel instead. Matched against mesh names, lower case; a name
 ## listed here would be shown.
 const VISIBLE_TO_CAMERA: PackedStringArray = []
 

@@ -6,9 +6,9 @@ Original work for this project, CC BY 4.0 (see `REUSE.toml`), except the third-p
 
 "M9 Bayonet knife" by Michael Karel (CC BY 4.0, https://skfb.ly/6BY6P): model and textures kept for when the knife gets a new arms rig. Its viewmodel script and the old M4 arm pack it rode in are deleted; `data/weapons/knife.tres` (numbers) and `MeleeRules` stay.
 
-## `m4a1_ms/` (the rifle the player uses)
+## `m4a1/` (the rifle the player uses)
 
-`m4a1_ms_viewmodel.glb`: the developer's arms, M4A1 and rig in one armature with the Idle, Reload and Reload_Empty clips, untextured (plain colours in `m4a1_ms_viewmodel.gd`). Built by `tools/blender/ms_viewmodel_export.py`; origin and licence unknown (`../LICENSES.md`).
+`m4a1_viewmodel.glb`: the developer's arms, M4A1 and rig in one armature with the Idle, Reload and Reload_Empty clips, untextured (plain colours in `m4a1_viewmodel.gd`). Built by `tools/blender/ms_viewmodel_export.py`; origin and licence unknown (`../LICENSES.md`).
 
 ## `glock_17/` (slot 2)
 

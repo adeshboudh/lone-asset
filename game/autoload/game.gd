@@ -10,11 +10,11 @@ extends Node
 signal state_changed(old_state: GameStateMachine.State, new_state: GameStateMachine.State)
 
 const LOADING_TIMEOUT_S: float = 20.0
-const TITLE_SCENE: String = "res://game/ui/title/title_screen.tscn"
+const TITLE_SCENE: String = "res://ui-min/title/title_screen.tscn"
 const BENCHMARK_SCENE: String = "res://game/benchmark/benchmark.tscn"
-const FIRST_LEVEL_SCENE: String = "res://game/levels/graybox/movement_course.tscn"
-const PAUSE_MENU_SCENE: PackedScene = preload("res://game/ui/pause/pause_menu.tscn")
-const DEATH_SCREEN_SCENE: PackedScene = preload("res://game/ui/death/death_screen.tscn")
+const FIRST_LEVEL_SCENE: String = "res://arena/movement_course.tscn"
+const PAUSE_MENU_SCENE: PackedScene = preload("res://ui-min/pause/pause_menu.tscn")
+const DEATH_SCREEN_SCENE: PackedScene = preload("res://ui-min/death/death_screen.tscn")
 
 var state: GameStateMachine.State:
 	get:
@@ -139,12 +139,15 @@ func level_ready() -> void:
 
 
 ## The operative from the previous mission replaces the starting loadout (missions with `carry_over`).
+## Task 7: the player IS the sandbox Controller; the carried state is a
+## SandboxCheckpoint profile (gun + vitals, no place).
 func _apply_profile() -> void:
 	var profile: Dictionary = ProfileStore.read()
-	var player: Player = get_tree().get_first_node_in_group(&"player") as Player
+	var player: Controller = get_tree().get_first_node_in_group(&"player") as Controller
+	var loadout: Loadout = get_tree().get_first_node_in_group(&"loadout") as Loadout
 	if profile.is_empty() or player == null:
 		return
-	player.load_profile(profile)
+	SandboxCheckpoint.apply_profile(player, loadout, profile)
 
 
 func pause() -> void:
@@ -171,6 +174,9 @@ func _on_state_changed(old_state: GameStateMachine.State, new_state: GameStateMa
 	if not playing:
 		Platform.release_mouse()
 	if paused:
+		# Task 6: pause settles PIP with the aim state (no leaked SubViewports,
+		# aim stays transient). Read-only Game-flow logic otherwise.
+		PipPauseBridge.settle_on_pause(get_tree())
 		_pause_menu.open()
 	else:
 		_pause_menu.close()
@@ -192,9 +198,10 @@ func _on_player_died() -> void:
 
 func _on_mission_completed() -> void:
 	if state == GameStateMachine.State.PLAYING:
-		var player: Player = get_tree().get_first_node_in_group(&"player") as Player
+		var player: Controller = get_tree().get_first_node_in_group(&"player") as Controller
+		var loadout: Loadout = get_tree().get_first_node_in_group(&"loadout") as Loadout
 		if player != null and not is_benchmark:
-			ProfileStore.write(player)
+			ProfileStore.write(player, loadout)
 		_mission_succeeded = true
 		_machine.transition(GameStateMachine.State.MISSION_END)
 

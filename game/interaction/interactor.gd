@@ -1,27 +1,39 @@
 class_name Interactor
 extends Node
 ## Finds what the player is looking at and drives the use / hold interaction (design §12).
+## Task 7 rewire: the old Player + InputIntent are retired with game/player, so
+## this polls the merged input map directly — hold `interact_use` (G; E is
+## sandbox lean_R) — and reads the sandbox view camera. Hold, arming and
+## damage-interrupt semantics are unchanged from the retired driver.
 
 const REACH_M: float = 2.5
 const WORLD_MASK: int = 1
+const USE_ACTION: StringName = &"interact_use"
 
 ## The interactable in reach and in view, or null.
 var focus: Interactable
 ## 0–1 while holding the key on a timed interaction.
 var hold_progress: float = 0.0
 
-var _player: Player
+var _player: Controller
 var _holding: Interactable
 ## After completing or being interrupted, the key must be released before the next use.
 var _armed: bool = true
+var _was_down: bool = false
 
 
-func setup(player: Player) -> void:
+func setup(player: Controller) -> void:
 	_player = player
-	EventBus.damage_applied.connect(_on_damage_applied)
+	if not EventBus.damage_applied.is_connected(_on_damage_applied):
+		EventBus.damage_applied.connect(_on_damage_applied)
 
 
-func physics_update(camera: Camera3D, intent: InputIntent, delta: float) -> void:
+func physics_update(camera: Camera3D, delta: float) -> void:
+	if _player == null or camera == null:
+		return
+	var down: bool = Input.is_action_pressed(USE_ACTION)
+	var pressed: bool = down and not _was_down
+	_was_down = down
 	var found: Interactable = _find_focus(camera)
 	if found != focus:
 		if is_instance_valid(focus):
@@ -29,7 +41,7 @@ func physics_update(camera: Camera3D, intent: InputIntent, delta: float) -> void
 		focus = found
 		if focus != null:
 			focus.is_focused = true
-	if not intent.interact:
+	if not down:
 		_armed = true
 		_cancel_hold()
 		return
@@ -38,7 +50,7 @@ func physics_update(camera: Camera3D, intent: InputIntent, delta: float) -> void
 		return
 	var duration: float = focus.definition.hold_duration
 	if duration <= 0.0:
-		if intent.interact_pressed:
+		if pressed:
 			_armed = false
 			focus.complete(_player)
 		return

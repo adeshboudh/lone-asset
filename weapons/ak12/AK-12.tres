@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://b060fi3i4s281"]
+
+[ext_resource type="Script" uid="uid://bwyh85orwhdw8" path="res://scripts/data/WeaponData.gd" id="1"]
+[ext_resource type="Script" uid="uid://5or4d7m8ml6i" path="res://scripts/data/ItemData.gd" id="1_ooxxe"]
+[ext_resource type="Texture2D" uid="uid://tifj787asiut" path="res://weapons/ak12/Icon_AK-12.png" id="2"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Fire_Semi.tres" id="audio_fireSemi"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Fire_Auto.tres" id="audio_fireAuto"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Fire_Suppressed.tres" id="audio_fireSuppressed"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Reload_Empty.tres" id="audio_reloadEmpty"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Reload_Tactical.tres" id="audio_reloadTactical"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Magazine_Attach_Empty.tres" id="audio_magazineAttachEmpty"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Magazine_Attach_Tactical.tres" id="audio_magazineAttachTactical"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Magazine_Detach.tres" id="audio_magazineDetach"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Magazine_Check.tres" id="audio_ammoCheck"]
+[ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Tail_Outdoor.tres" id="audio_tailOutdoor"]
+[ext_resource type="Resource" path="res://audio/effects/tails/Tail_Rifle_Indoor.tres" id="audio_tailIndoor"]
+[ext_resource type="Resource" path="res://audio/effects/tails/Tail_Rifle_Indoor_SD.tres" id="audio_tailIndoorSuppressed"]
+[ext_resource type="Resource" path="res://audio/effects/tails/Tail_Rifle_Outdoor_SD.tres" id="audio_tailOutdoorSuppressed"]
+
+[resource]
+; which script class this resource is: scripts/data/WeaponData.gd
+script = ExtResource("1")
+; --- Action group: gun kind and fire action (WeaponRig reads weaponAction) ---
+weaponType = "Rifle"
+weaponAction = "Semi-Auto"
+; --- Caliber group: ammo name; casing = shell type ejected (2 = rifle) ---
+caliber = "5.45x39"
+casing = 2
+; --- Fire group: damage per hit, penetration level, fireRate = SECONDS between auto shots (0.08 = 750 rpm), magazine capacity ---
+damage = 40.0
+penetration = 3
+fireRate = 0.08
+magazineSize = 30
+; --- Recoil group (read by Recoil.gd): *Power = snap speed, *Recovery = return speed;
+; verticalRecoil/horizontalRecoil = pitch and random yaw per shot; kick = push straight back ---
+kick = 0.06
+kickPower = 20.0
+kickRecovery = 20.0
+verticalRecoil = 0.04
+horizontalRecoil = 0.01
+rotationPower = 20.0
+rotationRecovery = 20.0
+; --- Rig group (read by WeaponRig Slide/Selector): slide moves along axis 2 (z), 0.1 m back, at speed 2;
+; selectorRotation = lever angle in degrees for semi (x) and auto (y) ---
+slideDirection = 2
+slideMovement = -0.1
+slideSpeed = 2.0
+selectorRotation = Vector2(5, -5)
+; --- Handling group (read by Handling.gd): hand pose offsets (x, y, z in metres) and rotations (degrees)
+; low/high = resting stances, aim = iron-sight ADS, canted = tilted aim,
+; inspect = inspect pose, collision = pose when a wall is in front ---
+lowPosition = Vector3(0.03, -0.1, -0.16)
+lowRotation = Vector3(15, 20, 0)
+highPosition = Vector3(0.05, -0.06, -0.14)
+aimPosition = Vector3(0, -0.051, -0.12)
+cantedPosition = Vector3(0, -0.075, -0.15)
+cantedRotation = Vector3(0, 0, -45)
+inspectPosition = Vector3(0, -0.1, -0.1)
+inspectRotation = Vector3(-6, 0, 5)
+collisionPosition = Vector3(0.03, -0.15, -0.12)
+collisionRotation = Vector3(45, 15, 0)
+; --- Naming / Stats (from ItemData): file = internal id; name/display = texts shown in the UI;
+; type/subtype = category; weight in kg; value = trade price ---
+file = "AK_12"
+name = "KA-12"
+inventory = "KA-12"
+rotated = "KA-12"
+equipment = "KA-12"
+display = "KA-12"
+type = "Weapon"
+subtype = "Rifle"
+weight = 3.5
+value = 2200
+; --- Icons group: inventory picture and its size in grid cells (6 x 2) ---
+icon = ExtResource("2")
+size = Vector2(6, 2)
+; --- Equipment: which equipment slot it goes in ---
+slots = Array[String](["Primary"])
+; --- Details / Crafting / Loot flags: shown condition bar, can be repaired, appears in military loot ---
+showCondition = true
+repairs = true
+military = true
+; --- Placement: how the item rests when dropped in the world ---
+orientation = 90.0
+wallOffset = 0.04
+; --- Sounds (added by tools/copy_audio.py) ---
+fireSemi = ExtResource("audio_fireSemi")
+fireAuto = ExtResource("audio_fireAuto")
+fireSuppressed = ExtResource("audio_fireSuppressed")
+reloadEmpty = ExtResource("audio_reloadEmpty")
+reloadTactical = ExtResource("audio_reloadTactical")
+magazineAttachEmpty = ExtResource("audio_magazineAttachEmpty")
+magazineAttachTactical = ExtResource("audio_magazineAttachTactical")
+magazineDetach = ExtResource("audio_magazineDetach")
+ammoCheck = ExtResource("audio_ammoCheck")
+tailOutdoor = ExtResource("audio_tailOutdoor")
+tailIndoor = ExtResource("audio_tailIndoor")
+tailIndoorSuppressed = ExtResource("audio_tailIndoorSuppressed")
+tailOutdoorSuppressed = ExtResource("audio_tailOutdoorSuppressed")

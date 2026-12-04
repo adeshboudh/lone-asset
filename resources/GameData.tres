@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="GameData" format=3 uid="uid://dtjcoqap7ii71"]
+
+; GAME STATE BLACKBOARD INSTANCE. The one shared GameData resource (scripts/data/GameData.gd) every rig script,
+; the player, the Range and the Loadout menu preload, so they all read and write the same variables (vitals,
+; aim/reload flags, FOV, freeze). Holds only default values; nothing is saved.
+; Stands in for: Resources/GameData.tres of the original game.
+
+[ext_resource type="Script" uid="uid://dc67oxraedpd2" path="res://scripts/data/GameData.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

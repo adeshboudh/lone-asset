@@ -26,8 +26,10 @@ extends Resource
 ## Magazine families this weapon takes (MagazineType.family).
 @export var magazine_families: Array[StringName] = [&"stanag"]
 ## The magazine and ammo a weapon starts with, and the ones guards reload.
-@export var default_magazine: MagazineType = preload("res://data/magazines/stanag_30.tres")
-@export var default_ammo: AmmoType = preload("res://data/ammo/fmj_556.tres")
+## Task 2: untyped + null — MagazineType/AmmoType retired with game/inventory
+## (their .tres preloads no longer load). Task 4/8 restores guard defaults.
+@export var default_magazine: Resource = null
+@export var default_ammo: Resource = null
 ## Inventory picture.
 @export var icon: Texture2D
 
@@ -184,6 +186,45 @@ extends Resource
 @export var anim_reload_empty: StringName = &""
 ## Melee only: the heavy attack (aim button).
 @export var anim_fire_alt: StringName = &""
+
+@export_group("Manual action (Task 1)")
+## How the gun cycles: &"semi" / &"auto" feed from a magazine, &"manual" (pump) and
+## &"bolt" feed from the tube (WeaponLogic.tube), one round per pump().
+@export var weapon_action: StringName = &"semi"
+## Tube/internal capacity in rounds, not counting the chamber. 0 = magazine gun.
+@export var max_amount: int = 0
+
+@export_group("Pellets (Task 1)")
+## Rays fired per trigger pull through BallisticsSystem (one shell, several rays).
+@export var pellet_count: int = 1
+## Cone half-angle in degrees around the spread direction, per PelletRules.
+@export var pellet_spread_deg: float = 1.0
+
+@export_group("Condition (Task 1)")
+## Starting condition, 0-100. Shots below 100 risk -1 (JamRules); below
+## jam_threshold the gun is jammed until WeaponLogic clears it back to 50.
+@export var condition: float = 100.0
+@export var jam_threshold: float = 50.0
+
+@export_group("Inspect / check (Task 2)")
+## Sound ids in the sound bank (all rtv_<gun>_<role>): silent-to-AI handling
+## clips. Empty (&"") where the gun has no such clip (manual guns have no
+## magazine attach; only multi-mode guns use firemode).
+@export var inspect_sound: StringName = &""
+@export var check_sound: StringName = &""
+@export var firemode_sound: StringName = &""
+@export var malfunction_sound: StringName = &""
+@export var malfunction_clear_sound: StringName = &""
+@export var tail_sound: StringName = &""
+@export var casing_sound: StringName = &""
+@export var insert_start_sound: StringName = &""
+@export var insert_sound: StringName = &""
+@export var insert_end_sound: StringName = &""
+@export var magazine_attach_sound: StringName = &""
+## Viewmodel clips: <prefix>_Inspect_Front (else _Back) and <prefix>_Ammo_Check
+## (else _Magazine_Check). Empty where the model has neither.
+@export var anim_inspect: StringName = &""
+@export var anim_check: StringName = &""
 
 @export_group("Melee")
 ## A blade: the trigger swings it instead of firing; ammo, spread and reload do not apply.

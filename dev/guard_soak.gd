@@ -7,7 +7,7 @@ extends Node
 ##   make soak RUNS=5
 ## Runs as fast as the machine allows (fixed time step). Excluded from game exports.
 
-const COURSE: PackedScene = preload("res://game/levels/graybox/movement_course.tscn")
+const COURSE: PackedScene = preload("res://arena/movement_course.tscn")
 const STUCK_AFTER_S: float = 60.0
 const MAX_SIM_S: float = 3600.0
 const PHYSICS_TICK_S: float = 1.0 / 60.0

@@ -9,8 +9,9 @@
 Run:  uv run tools/image_gen/make_ammo_labels.py [--out DIR] [--scale N]
 
 Writes <id>_label.png for each ammo type (same names the AmmoType .tres files
-reference). Add a type by adding an entry to LABELS. Original artwork, no
-third-party brand names; Rajdhani font (OFL-1.1) from content/ui/fonts/.
+reference) plus a square <id>.png tile in the inventory icon style. Add a type
+by adding an entry to LABELS. Original artwork, no third-party brand names;
+Rajdhani font (OFL-1.1) from content/ui/fonts/.
 """
 from __future__ import annotations
 
@@ -50,6 +51,27 @@ LABELS: list[Label] = [
           (110, 180, 80), "RIFLE AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
     Label("ap_556", "5.56", "5.56x45mm  62 GR", "ARMOUR PIERCING", "20 CARTRIDGES",
           (214, 60, 52), "MILITARY USE ONLY  HANDLE WITH CARE  KEEP DRY"),
+    # RTV sandbox calibres (imported arsenal, data/ammo/rtv_*.tres).
+    Label("rtv_545x39", "5.45x39", "5.45x39  53 GR", "FULL METAL JACKET", "30 CARTRIDGES",
+          (110, 180, 80), "RIFLE AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
+    Label("rtv_762x39", "7.62x39", "7.62x39  123 GR", "FULL METAL JACKET", "30 CARTRIDGES",
+          (110, 180, 80), "RIFLE AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
+    Label("rtv_223", ".223", ".223 REM  55 GR", "FULL METAL JACKET", "30 CARTRIDGES",
+          (110, 180, 80), "RIFLE AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
+    Label("rtv_308", ".308", ".308 WIN  147 GR", "FULL METAL JACKET", "20 CARTRIDGES",
+          (110, 180, 80), "RIFLE AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
+    Label("rtv_45acp", ".45 ACP", ".45 ACP  230 GR", "FULL METAL JACKET", "50 CARTRIDGES",
+          (222, 168, 40), "HANDGUN AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
+    Label("rtv_12ga", "12/70", "12 GAUGE  00 BUCK", "BUCKSHOT", "25 SHELLS",
+          (200, 90, 60), "SHOTGUN AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
+    Label("rtv_46x30", "4.6x30", "4.6x30  40 GR", "FULL METAL JACKET", "40 CARTRIDGES",
+          (70, 150, 220), "SMG AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
+    Label("rtv_762x54r", "7.62x54R", "7.62x54R  148 GR", "FULL METAL JACKET", "20 CARTRIDGES",
+          (110, 180, 80), "RIFLE AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
+    Label("rtv_9x39", "9x39", "9x39  250 GR", "SUBSONIC", "20 CARTRIDGES",
+          (70, 150, 220), "SUPPRESSOR USE  LOW VELOCITY  NOT FOR LONG RANGE"),
+    Label("rtv_9x18", "9x18", "9x18 MAKAROV  95 GR", "FULL METAL JACKET", "50 CARTRIDGES",
+          (222, 168, 40), "HANDGUN AMMUNITION  KEEP DRY  KEEP OUT OF REACH OF CHILDREN"),
 ]
 
 
@@ -103,16 +125,39 @@ def render(label: Label, scale: int) -> Image.Image:
     return img
 
 
+TILE_SIZE = 256  # inventory icon tiles (RGBA)
+TILE_OUT = ROOT / "content" / "weapons" / "common" / "ammo_icons"
+
+
+def tile(label: Label) -> Image.Image:
+    """Square inventory tile in the box-label style: dark, accent stripe, caliber."""
+    img = Image.new("RGBA", (TILE_SIZE, TILE_SIZE), BG + (255,))
+    d = ImageDraw.Draw(img)
+    d.rectangle([4, 4, TILE_SIZE - 5, TILE_SIZE - 5], outline=(70, 74, 68), width=3)
+    d.rectangle([4, 4, TILE_SIZE - 5, 34], fill=label.accent)
+    f = fit(d, label.caliber, "Bold", 64, TILE_SIZE - 40)
+    d.text((20, 52), label.caliber, font=f, fill=TEXT)
+    f = fit(d, label.kind, "Bold", 26, TILE_SIZE - 40)
+    d.text((20, 52 + 76), label.kind, font=f, fill=label.accent)
+    f = fit(d, label.spec, "SemiBold", 22, TILE_SIZE - 40)
+    d.text((20, TILE_SIZE - 70), label.spec, font=f, fill=MUTED)
+    return img
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory")
     p.add_argument("--scale", type=int, default=4, help="pixel multiplier on the 228x128 design grid")
     a = p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
+    TILE_OUT.mkdir(parents=True, exist_ok=True)
     for label in LABELS:
         path = a.out / f"{label.id}_label.png"
         render(label, a.scale).save(path)
         print(path)
+        tile_path = TILE_OUT / f"{label.id}.png"
+        tile(label).save(tile_path)
+        print(tile_path)
 
 
 if __name__ == "__main__":

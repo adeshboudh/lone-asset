@@ -8,13 +8,18 @@ const TEMP_PATH: String = "user://saves/profile.json.tmp"
 
 
 ## Writes the player's profile. False when the file cannot be written.
-static func write(player: Player) -> bool:
+## Task 7: the profile is a SandboxCheckpoint snapshot (health, condition, gun
+## SlotData + reserves, stance flags) without the place — a carried operative
+## spawns standing at the next mission's start.
+static func write(player: Controller, loadout: Loadout) -> bool:
+	if player == null:
+		return false
 	DirAccess.make_dir_recursive_absolute(PATH.get_base_dir())
 	var file: FileAccess = FileAccess.open(TEMP_PATH, FileAccess.WRITE)
 	if file == null:
 		Log.warn(&"save", "Could not open %s (%s)" % [TEMP_PATH, error_string(FileAccess.get_open_error())])
 		return false
-	file.store_string(SaveRules.to_text(ProfileRules.build(player.save_state())))
+	file.store_string(SaveRules.to_text(ProfileRules.build(SandboxCheckpoint.build(player, loadout))))
 	file.close()
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(PATH)

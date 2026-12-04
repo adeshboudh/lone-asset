@@ -1,0 +1,140 @@
+[gd_scene format=3]
+
+; CORE SCENE: the player, laid out like the player part of the original Resources/Core.tscn (node values
+; copied from it). Two branches:
+;   Camera      what you see through; Camera.gd makes it chase the controller's camera. Manager under it
+;               holds the gun rig, so the gun follows with the same smoothing.
+;   Controller  the body. Its chain Pelvis > Riser > Head > Bob > Impulse > Damage > Noise > Camera builds
+;               the view position; every node adds one kind of motion.
+; Points to: scripts/player/*.gd, scripts/rig/Impulse.gd (the same script the gun uses, with camera = true),
+; resources/CameraAttributes.tres. Used by: scenes/range.tscn, tests/test_player.gd.
+; Left out of the original: Detector, Placer, Interactor, Flashlight, muzzle flash lights, HUD and menus.
+; Changed: collision layer / mask are the sandbox's (player layer 2, collides with ground layer 1).
+
+[ext_resource type="Script" path="res://scripts/player/Core.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/player/Camera.gd" id="2"]
+[ext_resource type="Resource" path="res://resources/CameraAttributes.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/player/Controller.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/player/stand_ins/Character.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/player/Lean.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/player/Riser.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/rig/Impulse.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/player/Damage.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/player/CameraNoise.gd" id="10"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule_stand"]
+radius = 0.3
+height = 1.85
+
+[sub_resource type="CapsuleShape3D" id="Capsule_crouch"]
+radius = 0.3
+height = 1.2
+
+; noise for the damage shake and the firing shake
+[sub_resource type="FastNoiseLite" id="Noise_damage"]
+noise_type = 3
+frequency = 1.0
+
+[sub_resource type="FastNoiseLite" id="Noise_firing"]
+noise_type = 3
+frequency = 1.0
+
+[node name="Core" type="Node3D"]
+script = ExtResource("1")
+
+; THE VIEW CAMERA. Comes before Controller, as in the original.
+[node name="Camera" type="Camera3D" parent="." node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+attributes = ExtResource("3")
+current = true
+near = 0.02
+far = 400.0
+script = ExtResource("2")
+camera = NodePath("../Controller/Pelvis/Riser/Head/Bob/Impulse/Damage/Noise/Camera")
+attribute = ExtResource("3")
+
+; Turned 180 degrees about Y because the gun models face +Z.
+[node name="Manager" type="Node3D" parent="Camera"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="Controller" type="CharacterBody3D" parent="."]
+collision_layer = 2
+collision_mask = 1
+wall_min_slide_angle = 0.0872665
+floor_constant_speed = true
+floor_max_angle = 1.0472
+floor_snap_length = 0.5
+script = ExtResource("4")
+
+[node name="Character" type="Node3D" parent="Controller"]
+script = ExtResource("5")
+
+; The two body capsules; Controller.gd keeps exactly one enabled.
+[node name="Stand" type="CollisionShape3D" parent="Controller"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("Capsule_stand")
+
+[node name="Crouch" type="CollisionShape3D" parent="Controller"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Capsule_crouch")
+disabled = true
+
+; Sense rays: Above blocks standing up, Below finds the floor surface, Left / Right block leaning.
+[node name="Raycasts" type="Node3D" parent="Controller"]
+
+[node name="Above" type="RayCast3D" parent="Controller/Raycasts"]
+target_position = Vector3(0, 1.8, 0)
+collision_mask = 33
+
+[node name="Below" type="RayCast3D" parent="Controller/Raycasts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, -2, 0)
+collision_mask = 33
+
+[node name="Left" type="RayCast3D" parent="Controller/Raycasts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+target_position = Vector3(-0.5, 0, 0)
+collision_mask = 41
+
+[node name="Right" type="RayCast3D" parent="Controller/Raycasts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+target_position = Vector3(0.5, 0, 0)
+collision_mask = 41
+
+; THE VIEW CHAIN. Heights add up to eye level: Pelvis 1.0 (0.5 crouched) + Riser 0.7.
+; Pelvis: lean and crouch height
+[node name="Pelvis" type="Node3D" parent="Controller"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("6")
+
+; Riser: view rises while firing
+[node name="Riser" type="Node3D" parent="Controller/Pelvis"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+script = ExtResource("7")
+
+; Head: mouse up / down
+[node name="Head" type="Node3D" parent="Controller/Pelvis/Riser"]
+
+; Bob: headbob while moving (moved by Controller.gd)
+[node name="Bob" type="Node3D" parent="Controller/Pelvis/Riser/Head"]
+
+; Impulse: jump, land, crouch, stand kick
+[node name="Impulse" type="Node3D" parent="Controller/Pelvis/Riser/Head/Bob"]
+script = ExtResource("8")
+camera = true
+
+; Damage: shake when hurt
+[node name="Damage" type="Node3D" parent="Controller/Pelvis/Riser/Head/Bob/Impulse"]
+script = ExtResource("9")
+noise = SubResource("Noise_damage")
+
+; Noise: shake while firing
+[node name="Noise" type="Node3D" parent="Controller/Pelvis/Riser/Head/Bob/Impulse/Damage"]
+script = ExtResource("10")
+noise = SubResource("Noise_firing")
+
+; The target the view camera chases. It draws nothing itself (cull_mask 0, not current).
+[node name="Camera" type="Camera3D" parent="Controller/Pelvis/Riser/Head/Bob/Impulse/Damage/Noise"]
+cull_mask = 0
+near = 0.02
+far = 10000.0

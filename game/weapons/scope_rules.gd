@@ -23,3 +23,9 @@ static func picture_blend(aim_blend: float) -> float:
 ## The scope camera only renders while the picture can be seen.
 static func should_render(aim_blend: float, zoom: float) -> bool:
 	return zoom > 1.0 and aim_blend > 0.55
+
+
+## The PIP lens renders only once the gun is fully raised; the flipped
+## secondary sight replaces the lens, so PIP stays off while flipped.
+static func pip_visible(visual_aim: float, pip_fitted: bool, secondary_flipped: bool) -> bool:
+	return pip_fitted and not secondary_flipped and visual_aim > 0.9

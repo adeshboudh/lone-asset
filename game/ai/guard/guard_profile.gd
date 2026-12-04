@@ -4,9 +4,10 @@ extends Resource
 ## Combat values join in WP 8.
 
 @export_group("Loot")
-## A dead guard drops one magazine with this many rounds (0 drops nothing).
-@export var drop_magazine: MagazineType
-@export var drop_ammo: AmmoType
+## Task 4: untyped — MagazineType/AmmoType retired with game/inventory
+## (their .tres preloads no longer load). Drops are parked until Task 7+.
+@export var drop_magazine: Resource
+@export var drop_ammo: Resource
 @export var drop_magazine_rounds: int = 0
 
 @export_group("Health")

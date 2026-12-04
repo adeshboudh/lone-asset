@@ -1,0 +1,67 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui-min/pause/pause_menu.gd" id="1_pause"]
+[ext_resource type="Script" path="res://game/ui/theme/glass_panel.gd" id="2_glass"]
+[ext_resource type="Script" path="res://game/ui/theme/glass_button.gd" id="3_button"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_pause")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.35)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Glass" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(600, 0)
+script = ExtResource("2_glass")
+
+[node name="Box" type="VBoxContainer" parent="Center/Glass"]
+theme_override_constants/separation = 17
+
+[node name="Title" type="Label" parent="Center/Glass/Box"]
+theme_type_variation = &"TitleLabel"
+text = "PAUSED"
+
+[node name="ResumeButton" type="Button" parent="Center/Glass/Box"]
+unique_name_in_owner = true
+script = ExtResource("3_button")
+title = "Resume"
+subtitle = "Back to the game"
+highlighted = true
+
+[node name="SettingsButton" type="Button" parent="Center/Glass/Box"]
+unique_name_in_owner = true
+script = ExtResource("3_button")
+title = "Settings"
+subtitle = "Graphics, audio and controls"
+
+[node name="RestartButton" type="Button" parent="Center/Glass/Box"]
+unique_name_in_owner = true
+script = ExtResource("3_button")
+title = "Restart from checkpoint"
+subtitle = "Reload the last saved checkpoint"
+
+[node name="QuitButton" type="Button" parent="Center/Glass/Box"]
+unique_name_in_owner = true
+script = ExtResource("3_button")
+title = "Quit to title"
+subtitle = "Leave the mission"
+
+[node name="CaptureHint" type="Label" parent="Center/Glass/Box"]
+unique_name_in_owner = true
+visible = false
+text = "The mouse could not be captured.
+Click Resume again."
+horizontal_alignment = 1

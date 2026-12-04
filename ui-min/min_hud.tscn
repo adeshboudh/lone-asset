@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+; TASK 6 minimal HUD scene. The labels are built in code by min_hud.gd (like
+; the title screen builds its UI in code); the scene only roots the CanvasLayer
+; so levels instance one node. Points to: ui-min/min_hud.gd.
+
+[ext_resource type="Script" path="res://ui-min/min_hud.gd" id="1_hud"]
+
+[node name="MinHud" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_hud")

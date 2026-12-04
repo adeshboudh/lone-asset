@@ -50,7 +50,8 @@ func exit() -> void:
 
 
 func tick(delta: float) -> StringName:
-	var player: Player = blackboard.target as Player
+	## Task 4: retyped off the retired Player class onto the sandbox Controller.
+	var player: Controller = blackboard.target as Controller
 	if player == null or not is_instance_valid(player) or player.health.is_dead:
 		return GuardState.RETURN_TO_PATROL
 	if guard.time - blackboard.last_contact_time > guard.profile.target_lost_s:
@@ -67,10 +68,10 @@ func tick(delta: float) -> StringName:
 
 
 func debug_text() -> String:
-	return "%s  ammo %d" % [Phase.keys()[phase], guard.weapon.logic.magazine]
+	return "%s  ammo %d" % [Phase.keys()[phase], guard.weapon.shots_fired]
 
 
-func _tick_engage(delta: float, player: Player) -> void:
+func _tick_engage(delta: float, player: Controller) -> void:
 	if not _has_view():
 		_enter_chase()
 		return

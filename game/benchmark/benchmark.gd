@@ -4,7 +4,7 @@ extends Node
 ## at the minimum-tier settings while the guards react, then reports frame times and system costs.
 ## Results are saved under user://benchmarks/ and can be copied to the clipboard.
 
-const COURSE_SCENE: PackedScene = preload("res://game/levels/graybox/movement_course.tscn")
+const COURSE_SCENE: PackedScene = preload("res://arena/movement_course.tscn")
 const DURATION_S: float = 60.0
 const WARMUP_S: float = 2.0
 const SAMPLE_INTERVAL_S: float = 0.5
@@ -28,7 +28,7 @@ var report: Dictionary = {}
 var duration_s: float = DURATION_S
 
 var _course: Node3D
-var _player: Player
+var _player: Node
 var _path: PackedVector3Array = PackedVector3Array()
 var _speed: float = 0.0
 var _elapsed: float = 0.0
@@ -61,11 +61,18 @@ func _ready() -> void:
 	_course = COURSE_SCENE.instantiate()
 	add_child(_course)
 	Settings.apply_graphics()
-	_player = _course.get_node("Player")
+	_player = _course.get_node_or_null("Core")
 	# The benchmark measures performance, not survival.
-	_player.health.max_health = 1.0e9
-	_player.health.reset()
-	_player.set_scripted_intent(InputIntent.new())
+	# Task 4 owns player HP: the sandbox Core carries no HealthComponent until
+	# the Task 4 health shim lands, and as a plain Node3D it has no velocity
+	# either. Guard every Core-incompatible access so the run stays error-free
+	# in the meantime; the guards below become live again once Task 4 heals them.
+	if _player != null and "health" in _player:
+		var health: Variant = _player.get("health")
+		if health != null and health.has_method("reset"):
+			health.set("max_health", 1.0e9)
+			health.call("reset")
+	# Task 3 rewire: scripted intents (InputIntent) retired with the old player.
 	_results = get_node("Results") as BenchmarkResults
 	_results.back_requested.connect(Game.go_to_title)
 	Log.info(&"benchmark", "Started: %.0f m route at %.1f m/s" % [BenchmarkStats.path_length(_path), _speed])
@@ -84,7 +91,8 @@ func _physics_process(_delta: float) -> void:
 	var along: Array = BenchmarkStats.point_along(_path, _elapsed * _speed)
 	var direction: Vector3 = along[1]
 	_player.global_position = along[0]
-	_player.velocity = Vector3.ZERO
+	if "velocity" in _player:
+		_player.set("velocity", Vector3.ZERO)
 	if Vector2(direction.x, direction.z).length() > 0.01:
 		_player.rotation.y = lerp_angle(_player.rotation.y, atan2(-direction.x, -direction.z), 0.08)
 

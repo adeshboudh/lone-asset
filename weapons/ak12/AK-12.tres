@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwyh85orwhdw8" path="res://scripts/data/WeaponData.gd" id="1"]
 [ext_resource type="Script" uid="uid://5or4d7m8ml6i" path="res://scripts/data/ItemData.gd" id="1_ooxxe"]
-[ext_resource type="Texture2D" uid="uid://tifj787asiut" path="res://weapons/ak12/Icon_AK-12.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://c4i1rsq2amc2d" path="res://weapons/ak12/Icon_AK-12.png" id="2"]
 [ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Fire_Semi.tres" id="audio_fireSemi"]
 [ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Fire_Auto.tres" id="audio_fireAuto"]
 [ext_resource type="Resource" path="res://weapons/ak12/audio/AK-12_Fire_Suppressed.tres" id="audio_fireSuppressed"]

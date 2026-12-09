@@ -101,11 +101,7 @@ SPDX-FileCopyrightText = "2026 Lone Asset contributors (rifle reload sounds and 
 SPDX-License-Identifier = "CC-BY-4.0"
 
 
-[[annotations]]
-path = ["content/weapons/m4a1_ms/m4a1_ms_viewmodel.glb*"]
-precedence = "override"
-SPDX-FileCopyrightText = "Unknown author (arms and rifle model supplied by the developer; origin and terms unknown)"
-SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
+# REMOVED 2026-12-02: content/weapons/m4a1_ms/m4a1_ms_viewmodel.glb* annotation dropped with the file (Task 2) - see content/LICENSES.md.
 
 [[annotations]]
 path = ["content/effects/muzzle_flash/TX_Muzzle_Flash.png"]
@@ -114,7 +110,7 @@ SPDX-FileCopyrightText = "Unknown author (texture supplied by the developer; ori
 SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
 
 [[annotations]]
-path = ["content/weapons/m4a1_ms/textures/*", "content/weapons/common/textures/*"]
+path = ["content/weapons/common/textures/*"]
 precedence = "override"
 SPDX-FileCopyrightText = "Unknown author (rifle textures supplied by the developer; origin and terms unknown)"
 SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
@@ -125,8 +121,10 @@ precedence = "override"
 SPDX-FileCopyrightText = "Unknown author (texture supplied by the developer; origin and terms unknown)"
 SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
 
+# REMOVED 2026-12-02: content/weapons/rtv, content/audio/weapons/rtv, content/audio/rtv annotations dropped with the dirs (rehost Task 2) - sandbox art now covered by the scripts/scenes/weapons block below; see content/LICENSES.md.
+
 [[annotations]]
-path = ["content/weapons/glock_17/Files/**", "content/weapons/m4a1_ms/Files/**", "content/audio/weapons/glock_17/Files/**", "content/audio/weapons/m4a1/Files/**"]
+path = ["content/weapons/glock_17/Files/**", "content/audio/weapons/glock_17/Files/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "Unknown authors (item, model, texture and sound files supplied by the developer; origin and terms unknown)"
 SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
@@ -164,3 +162,15 @@ path = ["content/environment/textures/t_floor_worn*", "content/environment/textu
 precedence = "override"
 SPDX-FileCopyrightText = "Dimitrios Savva, Charlotte Baglioni, Dario Barresi, Rico Cilliers (Poly Haven)"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["scripts/**", "scenes/**", "weapons/**", "attachments/**", "audio/**", "character/**", "resources/**", "shaders/**", "textures/**", "tests/sandbox/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Unknown authors (sandbox character-stack scripts, scenes, rigs, attachments, audio, materials, shaders, textures and tests copied verbatim from rtv_sandbox/ at 15ffe8c; origin and terms unknown)"
+SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
+
+[[annotations]]
+path = "tests/sandbox/run_all_repo.sh"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Lone Asset contributors"
+SPDX-License-Identifier = "MIT"

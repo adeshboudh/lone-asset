@@ -5,7 +5,7 @@ const MISSION: MissionDefinition = preload("res://data/missions/m1_prototype.tre
 
 
 func _valid() -> Dictionary:
-	return {"schema_version": 1, "mission_id": "m1_prototype", "objectives": {}, "player": {}, "guards": []}
+	return {"schema_version": 5, "mission_id": "m1_prototype", "mission": {}, "objectives": {}, "player": {}, "guards": []}
 
 
 func test_a_complete_current_save_is_accepted() -> void:
@@ -59,8 +59,20 @@ func test_mission_progress_survives_save_and_load() -> void:
 	assert_bool(restored.combat_reached).is_true()
 
 
-func test_a_schema_2_save_migrates_to_3() -> void:
+## Task 7: schemas 1-4 (the retired Player/Weapon/Inventory payloads) are
+## rejected explicitly — never migrated, never half-loaded.
+func test_old_schemas_are_rejected_explicitly() -> void:
+	for version: int in [1, 2, 3, 4]:
+		var data: Dictionary = _valid()
+		data["schema_version"] = version
+		assert_str(SaveRules.problem_with(data)).is_not_empty()
+		assert_str(SaveRules.problem_with(data)).contains("schema %d" % version)
+
+
+func test_migrate_stamps_the_current_schema_and_keeps_new_data() -> void:
 	var data: Dictionary = _valid()
-	data["schema_version"] = 2
-	assert_str(SaveRules.problem_with(data)).is_empty()
-	assert_int(int(SaveRules.migrate(data)["schema_version"])).is_equal(3)
+	data.erase("world")
+	var migrated: Dictionary = SaveRules.migrate(data)
+	assert_int(int(migrated["schema_version"])).is_equal(SaveRules.SCHEMA_VERSION)
+	assert_str(SaveRules.problem_with(migrated)).is_empty()
+	assert_dict(migrated["world"] as Dictionary).is_not_empty()

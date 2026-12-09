@@ -28,7 +28,12 @@ func _ready() -> void:
 			_runs_wanted = maxi(int(arg.trim_prefix("--runs=")), 1)
 	var course: Node = COURSE.instantiate()
 	add_child(course)
-	course.get_node("Player").free()
+	# Rehost: the player node is the sandbox Core (was Player pre-rehost).
+	var player_node: Node = course.get_node_or_null("Core")
+	if player_node == null:
+		player_node = course.get_node_or_null("Player")
+	if player_node != null:
+		player_node.free()
 	for node: Node in course.get_node("Guards").get_children():
 		var guard: Guard = node as Guard
 		# Fast walking and short waits keep a run short; the route and the navigation are unchanged.

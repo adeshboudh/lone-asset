@@ -2,10 +2,11 @@ class_name SaveRules
 extends RefCounted
 ## Pure rules for checkpoint files (design §16): the schema version, validation and migration.
 
-## 2: weapons hold a magazine and a chambered round, the player has an inventory (pouches, loose ammo).
-## 3: the inventory also has a backpack, the player has a condition (a save without them loads with an empty backpack
-## and a default condition).
-const SCHEMA_VERSION: int = 3
+## 5 (Task 7 rehost): the player is the sandbox stack — the player section is a
+## SandboxCheckpoint snapshot (place, vitals, stance flags, gun SlotData +
+## reserves), not the retired Player/Weapon/Inventory payload. Schemas 1–4 are
+## rejected explicitly by problem_with (never migrated, never half-loaded).
+const SCHEMA_VERSION: int = 5
 
 
 ## "" if the data can be loaded, otherwise a reason to show the player.
@@ -15,19 +16,29 @@ static func problem_with(data: Dictionary) -> String:
 	var version: int = int(data["schema_version"])
 	if version > SCHEMA_VERSION:
 		return "This save was made by a newer version of the game."
-	if version < 1:
-		return "This save is damaged."
-	for key: String in ["mission_id", "objectives", "player", "guards"]:
+	if version < SCHEMA_VERSION:
+		return "This save uses schema %d and cannot be loaded by this version of the game. Start a new mission." % version
+	for key: String in ["mission_id", "mission", "objectives", "player", "guards"]:
 		if not data.has(key):
 			return "This save is incomplete (missing %s)." % key
 	return ""
 
 
-## Brings older saves up to the current schema. Version 1 saves keep their `mag` and `reserve` numbers; Player.load_state
-## turns them into magazines and loose ammo (a save with no `inventory` key is a version 1 save).
+## Stamps the current schema and fills defaults for sections a new-schema save
+## may omit. Older schemas never reach this (problem_with rejects them first).
 static func migrate(data: Dictionary) -> Dictionary:
 	var migrated: Dictionary = data.duplicate(true)
 	migrated["schema_version"] = SCHEMA_VERSION
+	if not migrated.has("mission") or not (migrated["mission"] is Dictionary):
+		migrated["mission"] = {}
+	if not migrated.has("objectives") or not (migrated["objectives"] is Dictionary):
+		migrated["objectives"] = {}
+	if not migrated.has("player") or not (migrated["player"] is Dictionary):
+		migrated["player"] = {}
+	if not migrated.has("guards") or not (migrated["guards"] is Array):
+		migrated["guards"] = []
+	if not migrated.has("world") or not (migrated["world"] is Dictionary):
+		migrated["world"] = {"doors": {}, "terminals": {}}
 	return migrated
 
 

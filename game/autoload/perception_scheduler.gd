@@ -14,7 +14,8 @@ var checks_last_tick: int = 0
 var max_rays_per_tick: int = 0
 var average_ms: float = 0.0
 
-var _player: Player
+## Task 4: restore type after guard perception rewires the player (Player retired with game/player).
+var _player: Node = null
 
 
 func _ready() -> void:
@@ -38,7 +39,8 @@ func _physics_process(delta: float) -> void:
 	checks_last_tick = 0
 
 	if _player == null or not is_instance_valid(_player):
-		_player = get_tree().get_first_node_in_group(&"player") as Player
+	## Task 4: restore type after guard perception rewires the player (Player retired with game/player).
+		_player = get_tree().get_first_node_in_group(&"player")
 	if _player != null:
 		var due: Array[PerceptionComponent] = []
 		for node: Node in get_tree().get_nodes_in_group(PerceptionComponent.GROUP):

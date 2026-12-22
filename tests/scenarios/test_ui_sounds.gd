@@ -43,7 +43,7 @@ func test_disabled_button_does_not_play_hover() -> void:
 
 
 func test_menu_scenes_have_sounds_on_every_button() -> void:
-	for path: String in ["res://game/ui/pause/pause_menu.tscn", "res://game/ui/death/death_screen.tscn"]:
+	for path: String in ["res://ui-min/pause/pause_menu.tscn", "res://ui-min/death/death_screen.tscn"]:
 		var menu: Node = auto_free((load(path) as PackedScene).instantiate())
 		add_child(menu)
 		for node: Node in menu.find_children("*", "BaseButton", true, false):

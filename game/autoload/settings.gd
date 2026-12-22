@@ -6,8 +6,10 @@ signal changed
 
 const PATH: String = "user://settings.cfg"
 const SECTION: String = "settings"
+## Not "sensitivity": older files hold a value under that name that was on another scale and never took effect.
+const SENSITIVITY_KEY: String = "mouse_sensitivity"
 
-var mouse_sensitivity_scale: float = 1.0
+var mouse_sensitivity_scale: float = SettingsRules.SENSITIVITY_STANDARD
 var invert_y: bool = false
 var head_bob: bool = true
 var master_volume: float = 0.8
@@ -16,9 +18,12 @@ var sfx_volume: float = 0.8
 var quality: int = SettingsRules.Quality.MEDIUM
 var render_scale: float = 1.0
 
+var _game_data: GameData = preload("res://resources/GameData.tres")
+
 
 func _ready() -> void:
 	load_from_disk()
+	apply_controls()
 	apply_audio()
 	apply_graphics()
 
@@ -27,7 +32,7 @@ func load_from_disk() -> void:
 	var file: ConfigFile = ConfigFile.new()
 	if file.load(PATH) != OK:
 		return
-	mouse_sensitivity_scale = SettingsRules.clamp_sensitivity(file.get_value(SECTION, "sensitivity", mouse_sensitivity_scale))
+	mouse_sensitivity_scale = SettingsRules.clamp_sensitivity(file.get_value(SECTION, SENSITIVITY_KEY, mouse_sensitivity_scale))
 	invert_y = file.get_value(SECTION, "invert_y", invert_y)
 	head_bob = file.get_value(SECTION, "head_bob", head_bob)
 	master_volume = clampf(file.get_value(SECTION, "master", master_volume), 0.0, 1.0)
@@ -39,7 +44,7 @@ func load_from_disk() -> void:
 
 func save_to_disk() -> void:
 	var file: ConfigFile = ConfigFile.new()
-	file.set_value(SECTION, "sensitivity", mouse_sensitivity_scale)
+	file.set_value(SECTION, SENSITIVITY_KEY, mouse_sensitivity_scale)
 	file.set_value(SECTION, "invert_y", invert_y)
 	file.set_value(SECTION, "head_bob", head_bob)
 	file.set_value(SECTION, "master", master_volume)
@@ -55,10 +60,17 @@ func save_to_disk() -> void:
 func commit() -> void:
 	mouse_sensitivity_scale = SettingsRules.clamp_sensitivity(mouse_sensitivity_scale)
 	render_scale = SettingsRules.clamp_render_scale(render_scale)
+	apply_controls()
 	apply_audio()
 	apply_graphics()
 	save_to_disk()
 	changed.emit()
+
+
+## The player scripts read the look settings from GameData. mouseMode 2 inverts the vertical look.
+func apply_controls() -> void:
+	_game_data.lookSensitivity = mouse_sensitivity_scale
+	_game_data.mouseMode = 2 if invert_y else 1
 
 
 func apply_audio() -> void:

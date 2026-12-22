@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; ONE-SHOT SOUND PLAYER (original game scene). An AudioStreamPlayer (not positional) on the SFX bus; one is
+; instanced per sound, plays one clip and frees itself.
+; Data: the bus name. The sound itself is passed to PlayInstance().
+; Points to: scripts/audio/AudioInstance2D.gd, audio/Mixer.tres (the SFX bus, set in project.godot).
+; Used by: scripts/player/Controller.gd and scripts/rig/WeaponRig.gd.
+; Copied from the original Resources/AudioInstance2D.tscn. SANDBOX EDIT: script path rewritten; uids dropped.
+
+[ext_resource type="Script" path="res://scripts/audio/AudioInstance2D.gd" id="1"]
+
+[node name="AI2D" type="AudioStreamPlayer"]
+bus = &"SFX"
+script = ExtResource("1")

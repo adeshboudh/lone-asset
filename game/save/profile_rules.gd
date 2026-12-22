@@ -1,14 +1,14 @@
 class_name ProfileRules
 extends RefCounted
-## Pure rules for the profile that carries the operative between missions: health, condition, weapons with their
-## magazines (every round), and the rig, backpack and loose ammo. Position, stance and the weapon slot belong to a
-## checkpoint, not the profile.
+## Pure rules for the profile that carries the operative between missions (Task 7):
+## health, condition, the gun SlotData snapshot + reserves, and stance flags.
+## Position, stance pose and the mission belong to a checkpoint, not the profile.
 
-const VERSION: int = 1
-const KEPT_KEYS: Array[String] = ["health", "condition", "inventory", "loadout"]
+const VERSION: int = 2
+const KEPT_KEYS: Array[String] = ["health", "condition", "gamedata", "rig"]
 
 
-## The profile for a player's `save_state()`.
+## The profile for a SandboxCheckpoint snapshot (place keys are dropped).
 static func build(player_state: Dictionary) -> Dictionary:
 	var profile: Dictionary = {"profile_version": VERSION}
 	for key: String in KEPT_KEYS:
@@ -23,6 +23,6 @@ static func problem_with(data: Dictionary) -> String:
 		return "This is not a Lone Asset profile."
 	if int(data["profile_version"]) > VERSION:
 		return "This profile was made by a newer version of the game."
-	if not data.has("inventory") or not data["inventory"] is Dictionary:
-		return "This profile has no inventory."
+	if not data.has("rig") or not data["rig"] is Dictionary:
+		return "This profile has no gun state."
 	return ""

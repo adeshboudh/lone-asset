@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+; LOADOUT MENU SCENE. Hidden panel (Panel) centred on screen: ItemList "Guns", OptionButtons
+; "Optics", "Muzzles" and "Lasers", Button "Apply". Instanced by scenes/range.tscn as LoadoutMenu;
+; `loadout` is set there. Each gun lists what its rig can fit (Loadout.GUNS optics/muzzles/lasers).
+; The gun list has a fixed height and scrolls (there are more guns than fit on screen).
+; Points to: scripts/range/LoadoutMenu.gd.
+; Stands in for: the original game's inventory UI.
+
+[ext_resource type="Script" path="res://scripts/range/LoadoutMenu.gd" id="1"]
+
+[node name="LoadoutMenu" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -260.0
+offset_right = 150.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Loadout (Tab closes)"
+horizontal_alignment = 1
+
+[node name="GunsLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Gun"
+
+[node name="Guns" type="ItemList" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+
+[node name="OpticsLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Optic"
+
+[node name="Optics" type="OptionButton" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="MuzzlesLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Muzzle"
+
+[node name="Muzzles" type="OptionButton" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="LasersLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Laser"
+
+[node name="Lasers" type="OptionButton" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="Apply" type="Button" parent="Panel/VBox"]
+layout_mode = 2
+text = "Apply"

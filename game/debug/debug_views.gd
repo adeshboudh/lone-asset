@@ -63,7 +63,8 @@ func set_enabled(value: bool) -> void:
 func _process(_delta: float) -> void:
 	if not enabled:
 		return
-	var player: Player = get_tree().get_first_node_in_group(&"player") as Player
+	## Task 8: restore type after debug UI rewires the player readout (Player retired with game/player).
+	var player = get_tree().get_first_node_in_group(&"player")
 	var lines: PackedStringArray = ["DEBUG VIEWS (F3)"]
 	if player != null:
 		var volume: LightVolume = player.exposure.active_volume

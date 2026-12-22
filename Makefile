@@ -44,7 +44,7 @@ lint: ## REUSE licence compliance
 check: lint test smoke ## Everything to run before pushing
 
 bake-navmesh: ## Rebake the navmesh after geometry changes
-	$(GODOT) --headless --path . -s res://dev/bake_navmesh.gd
+	$(GODOT) --headless --path . -s res://arena/bake_navmesh.gd
 
 export: ## Export Windows and Linux builds into build/ (needs export templates)
 	tools/ci/export_desktop.sh build

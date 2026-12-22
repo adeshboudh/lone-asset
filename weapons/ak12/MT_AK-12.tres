@@ -1,0 +1,53 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+; GUN MATERIAL. A saved Godot resource (text format), not code and not YAML.
+; It runs nothing itself; it names a shader and feeds it inputs. Each frame the GPU runs the
+; shader for every pixel of any mesh using this material.
+; Points to:  shaders/Standard.gdshader   (the GPU program)
+;             TX_AK-12_AL.png             albedo = base color paint
+;             TX_AK-12_NR.png             normal map = fake surface bumps
+; Used by:    weapons/ak12/ak12_rig.tscn (gun_material), painted on every gun part by scripts/rig/gun_materials.gd.
+; Each shader_parameter/<name> below sets the matching `uniform <name>` in Standard.gdshader.
+; metal = true switches on the metallic look and the boosted specular in Lighting.gdshaderinc.
+
+[ext_resource type="Shader" path="res://shaders/Standard.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://weapons/ak12/TX_AK-12_AL.png" id="2"]
+[ext_resource type="Texture2D" path="res://weapons/ak12/TX_AK-12_NR.png" id="3"]
+
+[resource]
+; Each shader_parameter/<name> line fills the `uniform <name>` of the shader above.
+; draw order among transparent things: higher draws later (on top)
+render_priority = 0
+next_pass = null
+; the GPU program (.gdshader) this material runs
+shader = ExtResource("1")
+; base colour texture (_AL)
+shader_parameter/albedo = ExtResource("2")
+; normal map texture (_NR): fake surface bumps
+shader_parameter/normal = ExtResource("3")
+; colour multiplier on the albedo; white = unchanged
+shader_parameter/tint = Color(1, 1, 1, 1)
+; minimum brightness before specular shine is allowed (0 = always shiny)
+shader_parameter/limiter = 0.0
+; true = wetness follows live Rain/Indoor values (held items); false = per-object rain mask
+shader_parameter/dynamic = true
+; true = rain/snow shows in horizontal bands up the object (level pieces); false for held items
+shader_parameter/fractional = false
+; allow the wet/ripple effect
+shader_parameter/enableRain = true
+; allow snow build-up
+shader_parameter/enableSnow = false
+; snow amount on upward faces (0 none - 1 full)
+shader_parameter/snowTop = 0.0
+; snow amount on side faces
+shader_parameter/snowSide = 0.0
+; snow amount on downward faces
+shader_parameter/snowBottom = 0.0
+; darken using baked vertex-colour ambient occlusion
+shader_parameter/occlusion = false
+; project world-space noise to hide texture tiling (level surfaces)
+shader_parameter/noise = false
+; metallic look: stronger highlights (see Lighting.gdshaderinc custom())
+shader_parameter/metal = true
+; emissive look for areas marked in vertex colour
+shader_parameter/glow = false

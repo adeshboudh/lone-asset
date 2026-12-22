@@ -7,7 +7,7 @@ extends Node
 ##   make soak RUNS=5
 ## Runs as fast as the machine allows (fixed time step). Excluded from game exports.
 
-const COURSE: PackedScene = preload("res://game/levels/graybox/movement_course.tscn")
+const COURSE: PackedScene = preload("res://arena/movement_course.tscn")
 const STUCK_AFTER_S: float = 60.0
 const MAX_SIM_S: float = 3600.0
 const PHYSICS_TICK_S: float = 1.0 / 60.0
@@ -28,7 +28,12 @@ func _ready() -> void:
 			_runs_wanted = maxi(int(arg.trim_prefix("--runs=")), 1)
 	var course: Node = COURSE.instantiate()
 	add_child(course)
-	course.get_node("Player").free()
+	# Rehost: the player node is the sandbox Core (was Player pre-rehost).
+	var player_node: Node = course.get_node_or_null("Core")
+	if player_node == null:
+		player_node = course.get_node_or_null("Player")
+	if player_node != null:
+		player_node.free()
 	for node: Node in course.get_node("Guards").get_children():
 		var guard: Guard = node as Guard
 		# Fast walking and short waits keep a run short; the route and the navigation are unchanged.

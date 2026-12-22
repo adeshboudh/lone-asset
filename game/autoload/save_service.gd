@@ -37,8 +37,13 @@ func delete_checkpoint() -> void:
 
 
 ## Collects the state of the running level and writes it. Returns false if there is nothing to save.
+## Task 7 schema 5: the player section is a SandboxCheckpoint snapshot of the
+## sandbox stack (place, vitals, stance, gun SlotData + reserves). Pickups,
+## containers and binoculars tags are gone with their retired systems (the
+## course carries none of them; the old refs are deleted, not rewired).
 func save_checkpoint() -> bool:
-	var player: Player = get_tree().get_first_node_in_group(&"player") as Player
+	var player: Controller = get_tree().get_first_node_in_group(&"player") as Controller
+	var loadout: Loadout = get_tree().get_first_node_in_group(&"loadout") as Loadout
 	if player == null or Mission.state.is_finished or Game.is_benchmark:
 		return false
 	var data: Dictionary = {
@@ -48,9 +53,9 @@ func save_checkpoint() -> bool:
 		"mission_id": String(Mission.state.definition.id),
 		"mission": Mission.save_state(),
 		"objectives": Mission.state.save_state()["objectives"],
-		"player": player.save_state(),
+		"player": SandboxCheckpoint.build(player, loadout),
 		"guards": [],
-		"world": {"doors": {}, "terminals": {}, "pickups": {}, "containers": {}},
+		"world": {"doors": {}, "terminals": {}},
 	}
 	for node: Node in get_tree().get_nodes_in_group(&"guards"):
 		data["guards"].append((node as Guard).save_state())
@@ -60,13 +65,6 @@ func save_checkpoint() -> bool:
 	for node: Node in get_tree().get_nodes_in_group(&"terminals"):
 		var terminal: Terminal = node as Terminal
 		data["world"]["terminals"][String(terminal.terminal_id)] = terminal.save_state()
-	for node: Node in get_tree().get_nodes_in_group(&"pickups"):
-		var pickup: AmmoPickup = node as AmmoPickup
-		data["world"]["pickups"][String(pickup.pickup_id)] = pickup.save_state()
-	for node: Node in get_tree().get_nodes_in_group(&"containers"):
-		var container: LootContainer = node as LootContainer
-		data["world"]["containers"][String(container.container_id)] = container.save_state()
-	data["world"]["tags"] = player.binoculars.save_state()
 	var ok: bool = _write(data)
 	if ok:
 		Log.info(&"save", "Checkpoint saved")
@@ -75,10 +73,10 @@ func save_checkpoint() -> bool:
 
 ## Puts a checkpoint's state back into the level that was just loaded.
 func apply(data: Dictionary) -> void:
-	var player: Player = get_tree().get_first_node_in_group(&"player") as Player
+	var player: Controller = get_tree().get_first_node_in_group(&"player") as Controller
+	var loadout: Loadout = get_tree().get_first_node_in_group(&"loadout") as Loadout
 	if player != null:
-		player.load_state(data.get("player", {}))
-		player.binoculars.load_state(data.get("world", {}).get("tags", {}))
+		SandboxCheckpoint.apply(player, loadout, data.get("player", {}))
 	var saved_guards: Dictionary = {}
 	for entry: Dictionary in data.get("guards", []):
 		saved_guards[StringName(entry["guard_id"])] = entry
@@ -93,22 +91,7 @@ func apply(data: Dictionary) -> void:
 	for node: Node in get_tree().get_nodes_in_group(&"terminals"):
 		var terminal: Terminal = node as Terminal
 		terminal.load_state(world.get("terminals", {}).get(String(terminal.terminal_id), {}))
-	# Deferred: a dead guard's drop is added to the level a moment after the guard is restored.
-	_restore_pickups.call_deferred(world.get("pickups", {}))
-	_restore_containers.call_deferred(world.get("containers", {}))
 	Mission.load_state(data.get("mission", {}), data.get("objectives", {}))
-
-
-func _restore_pickups(saved: Dictionary) -> void:
-	for node: Node in get_tree().get_nodes_in_group(&"pickups"):
-		var pickup: AmmoPickup = node as AmmoPickup
-		pickup.load_state(saved.get(String(pickup.pickup_id), {}))
-
-
-func _restore_containers(saved: Dictionary) -> void:
-	for node: Node in get_tree().get_nodes_in_group(&"containers"):
-		var container: LootContainer = node as LootContainer
-		container.load_state(saved.get(String(container.container_id), {}))
 
 
 ## Opens the folder holding the checkpoint in the system file manager, so players can back it up or

@@ -112,5 +112,5 @@ sounds = {
 &"m4a1_fire_auto_muffled": [ExtResource("75_m4a1_fire_auto_muffled")],
 &"m4a1_fire_suppressed": [ExtResource("76_m4a1_fire_suppressed")],
 &"m4a1_fire_suppressed_muffled": [ExtResource("77_m4a1_fire_suppressed_muffled")],
-&"ui_hover": [ExtResource("70_ui_hover")]
+&"ui_hover": [ExtResource("70_ui_hover")],
 }

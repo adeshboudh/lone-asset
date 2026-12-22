@@ -38,6 +38,36 @@ func test_settings_survive_a_save_and_load() -> void:
 	assert_float(Settings.mouse_sensitivity_scale).is_equal(1.5)
 
 
+func test_typed_sensitivity_reaches_the_camera() -> void:
+	var panel: SettingsPanel = auto_free(SettingsPanel.new())
+	add_child(panel)
+	var input: LineEdit = panel.find_child("SensitivityInput", true, false) as LineEdit
+	assert_object(input).is_not_null()
+	input.text = "0.5"
+	input.focus_exited.emit()
+	assert_float(Settings.mouse_sensitivity_scale).is_equal_approx(0.5, 0.0001)
+	var core: Node3D = auto_free((load("res://scenes/core.tscn") as PackedScene).instantiate())
+	add_child(core)
+	var controller: Controller = core.get_node("Controller") as Controller
+	controller.requireCapture = false
+	(load("res://resources/GameData.tres") as Resource).set("freeze", false)
+	var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+	motion.screen_relative = Vector2(1000.0, 500.0)
+	motion.relative = Vector2(9.0, 9.0)  # window-scaled pixels: must not be used
+	Settings.invert_y = false
+	Settings.commit()
+	controller._input(motion)
+	assert_float(controller.rotation_degrees.y).is_equal_approx(-11.0, 0.01)
+	assert_float(controller.head.rotation_degrees.x).is_equal_approx(-5.5, 0.01)
+	Settings.invert_y = true
+	Settings.commit()
+	controller._input(motion)
+	assert_float(controller.head.rotation_degrees.x).is_equal_approx(0.0, 0.01)
+	input.text = "abc"
+	input.focus_exited.emit()
+	assert_str(input.text).is_equal("0.5")
+
+
 func test_a_walking_guard_makes_footstep_sounds() -> void:
 	var arena: Node3D = auto_free(Node3D.new())
 	add_child(arena)

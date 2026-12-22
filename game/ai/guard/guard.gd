@@ -82,6 +82,15 @@ func _ready() -> void:
 	_brain.start(GuardState.PATROL)
 
 
+## Task 4 seam 1 (damage in): the sandbox WeaponRig raycast calls exactly this
+## shape when its ray hits a guard. Converts to DamageInfo (hit zones kept in
+## ai/guard_take_hit.gd) and applies it to the guard's HealthComponent.
+## WeaponRig stays verbatim.
+func take_hit(damage: float, hit_point: Vector3, hit_distance: float) -> void:
+	var info: DamageInfo = GuardTakeHit.convert(self, damage, hit_point, hit_distance)
+	_health.apply_damage(info)
+
+
 func _physics_process(delta: float) -> void:
 	if not is_dead:
 		time += delta
@@ -204,7 +213,9 @@ func has_stimulus() -> bool:
 
 
 ## Called by the PerceptionComponent after a check in which the player was at least partly visible.
-func on_player_seen(player: Player, visibility: float, distance: float, cone: PerceptionRules.Cone, sighting_s: float) -> void:
+## Task 4: retyped off the retired Player class onto the sandbox Controller (perception rewire);
+## the suspicion inputs below are unchanged (Task 5 owns the exposure mapping).
+func on_player_seen(player: Controller, visibility: float, distance: float, cone: PerceptionRules.Cone, sighting_s: float) -> void:
 	var motion: PerceptionRules.Motion = PerceptionRules.motion_of(player.horizontal_speed, player.is_sprinting)
 	suspicion.add_sight(visibility, distance, player.exposure.exposure, player.is_crouched, motion, cone,
 		_brain.current_name, sighting_s)
@@ -227,7 +238,7 @@ func _on_noise_heard(event: NoiseEvent, _distance: float, _walls: int) -> void:
 	# While hunting, the player's gunfire shows where they are even without seeing them.
 	var hunting: bool = _brain.current_name == GuardState.COMBAT or _brain.current_name == GuardState.SEARCH
 	var gunfire: bool = event.type == NoiseEvent.SHOT or event.type == NoiseEvent.SHOT_SUPPRESSED
-	if hunting and gunfire and event.source is Player:
+	if hunting and gunfire and event.source is Controller:
 		_brain.blackboard.last_known_position = event.position
 		_brain.blackboard.last_known_time = time
 
@@ -321,26 +332,12 @@ func on_death() -> void:
 	tween.tween_property(_model, "rotation:x", -PI * 0.5, 0.4).set_ease(Tween.EASE_IN)
 
 
-## Leaves the guard's spare magazine on the floor in a container the player can open.
+## Task 4: loot drops are parked — LootContainer/LootStore/Magazine retired with
+## game/inventory, and _drop_loot no longer has a container to fill. The death
+## path (on_death above) is unchanged; drops return when pickups/containers are
+## rewired (Task 7+). Profile drop_* fields stay as the tuning hook.
 func _drop_loot() -> void:
-	if profile.drop_magazine == null or profile.drop_ammo == null or profile.drop_magazine_rounds <= 0:
-		return
-	var container: LootContainer = LootContainer.new()
-	container.container_id = StringName("drop_" + String(guard_id))
-	container.title = "Fallen guard"
-	container.box_size_m = Vector3.ZERO
-	container.store = LootStore.new(4)
-	container.store.add_magazine(Magazine.new(profile.drop_magazine, _rounds_of(profile.drop_ammo.id, mini(profile.drop_magazine_rounds, profile.drop_magazine.capacity))))
-	container.top_level = true
-	container.transform = Transform3D(Basis(), global_position + Vector3(0.45, 0.0, 0.2))
-	get_parent().add_child.call_deferred(container)
-
-
-func _rounds_of(ammo_id: StringName, count: int) -> Array:
-	var rounds: Array = []
-	for i: int in count:
-		rounds.append(ammo_id)
-	return rounds
+	return
 
 
 # --- Internals ---------------------------------------------------------------------------------------

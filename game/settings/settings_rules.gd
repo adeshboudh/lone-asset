@@ -2,8 +2,12 @@ class_name SettingsRules
 extends RefCounted
 ## Pure rules for the player settings (design §15).
 
-const SENSITIVITY_MIN: float = 0.25
-const SENSITIVITY_MAX: float = 3.0
+## Mouse sensitivity 1.0 is the standard: 0.022 degrees per mouse count, the usual shooter baseline.
+## One full turn is 360 / (0.022 * sensitivity) counts: 17 cm of mouse travel at 2400 DPI, 52 cm at 800 DPI.
+const SENSITIVITY_STANDARD: float = 1.0
+const DEGREES_PER_COUNT: float = 0.022
+const SENSITIVITY_MIN: float = 0.01
+const SENSITIVITY_MAX: float = 20.0
 const RENDER_SCALE_MIN: float = 0.5
 const RENDER_SCALE_MAX: float = 1.0
 
@@ -22,6 +26,17 @@ const SILENT_BELOW: float = 0.001
 
 static func clamp_sensitivity(value: float) -> float:
 	return clampf(value, SENSITIVITY_MIN, SENSITIVITY_MAX)
+
+
+## The sensitivity typed by the player, clamped; `fallback` when the text is not a number. Accepts a decimal comma.
+static func parse_sensitivity(text: String, fallback: float) -> float:
+	var number: String = text.strip_edges().replace(",", ".")
+	return clamp_sensitivity(number.to_float()) if number.is_valid_float() else fallback
+
+
+## Degrees the view turns for a mouse movement in raw counts (InputEventMouseMotion.screen_relative).
+static func look_degrees(counts: Vector2, sensitivity: float) -> Vector2:
+	return counts * DEGREES_PER_COUNT * sensitivity
 
 
 static func volume_db(linear: float) -> float:

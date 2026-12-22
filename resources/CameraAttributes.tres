@@ -1,0 +1,7 @@
+[gd_resource type="CameraAttributesPractical" format=3]
+
+; CAMERA ATTRIBUTES, copied from the original Environment/Attribute.tres (all defaults). Camera.gd changes
+; its depth-of-field values while the game runs.
+; Used by: scenes/core.tscn (node Camera).
+
+[resource]

@@ -36,7 +36,8 @@ func is_active() -> bool:
 
 
 ## One vision check against the player. Returns how many rays it cast.
-func check(player: Player, now: float) -> int:
+## Task 4: retyped off the retired Player class onto the sandbox Controller.
+func check(player: Controller, now: float) -> int:
 	var profile: GuardProfile = _guard.profile
 	var points: PackedVector3Array = player.perception_points()
 	var eye: Vector3 = _guard.eye_position()

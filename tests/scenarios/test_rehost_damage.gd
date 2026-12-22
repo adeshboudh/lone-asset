@@ -67,6 +67,40 @@ func test_sandbox_raycast_damages_guard_through_shim() -> void:
 	assert_float(guard.health.health).is_equal_approx(before - 40.0, 0.01)
 
 
+## The whole path: the fire action, the rig's own ray and mask, the guard's shapes. The ray starts at the barrel
+## inside the player's reach, so this also proves the player's own body does not stop the bullet.
+func test_firing_the_gun_kills_a_guard() -> void:
+	for distance: float in [6.0, 1.2]:
+		var controller: Controller = await _spawn_player(Vector3(0.0, 0.0, 0.0))
+		var loadout: Loadout = Loadout.new()
+		loadout.player = controller.get_parent()
+		add_child(loadout)  # equips the start gun (AK-12) where the game holds it
+		var rig: WeaponRig = loadout.current_rig
+		_game_data.set("freeze", false)
+		await _ticks(30)
+		var ray: RayCast3D = rig.raycast
+		var forward: Vector3 = ray.global_basis.z.normalized()
+		var spot: Vector3 = ray.global_position + forward * distance
+		var guard: Guard = await _spawn_guard(Vector3(spot.x, spot.y - 1.19, spot.z))
+		guard.set_physics_process(false)
+		var shots: int = 0
+		while not guard.is_dead and shots < 5:
+			guard.global_position = ray.global_position + ray.global_basis.z.normalized() * distance - Vector3(0.0, 1.19, 0.0)
+			await _ticks(1)
+			Input.action_press(&"fire")
+			await _ticks(2)
+			Input.action_release(&"fire")
+			await _ticks(12)
+			shots += 1
+		assert_bool(guard.is_dead).is_true()
+		# 40 damage to the torso of a 100 health guard: three rounds.
+		assert_int(shots).is_equal(3)
+		assert_float(controller.health.health).is_equal_approx(100.0, 0.01)
+		guard.free()
+		loadout.free()
+		controller.get_parent().free()
+
+
 func test_guard_fire_kills_player_and_routes_death() -> void:
 	var controller: Controller = await _spawn_player(Vector3(0.0, 0.0, 8.0))
 	var guard: Guard = await _spawn_guard(Vector3.ZERO)

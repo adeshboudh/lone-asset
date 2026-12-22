@@ -95,6 +95,8 @@ var audioInstance2D = preload("res://resources/AudioInstance2D.tscn")
 # (InstallClipEvents); methods this script does not have (UpdateBullets...) are skipped.
 @export var clip_events: Array = []
 
+const CHARACTERS_LAYER: int = 2   # project.godot 3d_physics/layer_2
+
 # Emitted when a shot hits something that has take_hit(). distance = metres from the ray origin.
 signal shot_hit(collider: Object, point: Vector3, distance: float)
 
@@ -161,6 +163,14 @@ func _ready() -> void:
 	slotData.condition = 100   # 0-100; low condition makes the gun jam (Malfunction)
 	slotData.zoom = 1          # variable-zoom scopes: 1/2/3, changed with the wheel while aiming
 	muzzlePosition = muzzle.position  # rest position; fitting a suppressor pushes it 0.2 m forward
+
+	# LONE-ASSET: guards are on the "characters" layer, which the original mask (93) leaves out. The player's own
+	# body is on it too, so it is excepted. hit_from_inside: a guard at arm's length can already contain the barrel.
+	raycast.set_collision_mask_value(CHARACTERS_LAYER, true)
+	raycast.hit_from_inside = true
+	var shooter: Node = SandboxExposureBridge.shooter_of(self)
+	if shooter is CollisionObject3D:
+		raycast.add_exception(shooter as CollisionObject3D)
 
 	muzzleEffect = MuzzleEffect.new()
 	muzzle.add_child(muzzleEffect)

@@ -14,6 +14,8 @@ Muzzle effects (2026-12-22, `feat/rtv-arsenal`, committed, not merged): the reho
 
 Low stance removed (developer decision, 2026-12-22, same state): guns always rest in the high pose and fire on the first click; `GameData.weaponPosition` is gone, also from saves (an old save's value is ignored). The wheel still turns the gun while inspecting and moves optics on the rail.
 
+Bullets (2026-12-22, same state): gun rays now also hit the `characters` layer (the sandbox mask 93 left it out, so shots passed through guards) and skip the player's own body; set once in `WeaponRig._ready`.
+
 
 ## Sandbox-character rehost (2026-12-01, Tasks 1–8)
 

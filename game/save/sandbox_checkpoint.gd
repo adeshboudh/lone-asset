@@ -7,7 +7,7 @@ extends RefCounted
 ## - place: world position + yaw (checkpoints only; profiles drop the place,
 ##   stance with it — a carried operative spawns standing).
 ## - vitals: shared-pool health + OperativeCondition display state.
-## - stance flags: crouch, weaponPosition, firemode (transient action flags
+## - stance flags: crouch, firemode (transient action flags
 ##   like isReloading/isClearing/isFiring are deliberately NOT persisted —
 ##   a load re-enters clean, see the mid-reload round-trip test).
 ## - gun: equipped gun + attachments (re-equipped through Loadout) with the
@@ -28,7 +28,6 @@ static func build(controller: Controller, loadout: Loadout) -> Dictionary:
 		"health": _health_of(controller),
 		"condition": _condition_of(controller),
 		"gamedata": {
-			"weaponPosition": int(GAME_DATA.get("weaponPosition")),
 			"firemode": int(GAME_DATA.get("firemode")),
 		},
 		"rig": _rig_of(loadout),
@@ -168,7 +167,6 @@ static func _reset_transients(crouched: bool, gamedata: Dictionary) -> void:
 	GAME_DATA.set("isDead", false)
 	GAME_DATA.set("freeze", false)
 	GAME_DATA.set("isCrouching", crouched)
-	GAME_DATA.set("weaponPosition", int(gamedata.get("weaponPosition", 1)))
 	GAME_DATA.set("firemode", int(gamedata.get("firemode", 1)))
 
 

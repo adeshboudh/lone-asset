@@ -28,9 +28,8 @@ var _game_data: Resource
 
 func before_test() -> void:
 	_game_data = load("res://resources/GameData.tres")
-	# High stance, at rest: no aim, run, reload, check, inspect or freeze, so
-	# WeaponHandling() holds the stance pose (Handling.gd priority order).
-	_game_data.set("weaponPosition", 2)
+	# At rest: no aim, run, reload, check, inspect or freeze, so
+	# WeaponHandling() holds the high pose (Handling.gd priority order).
 	_game_data.set("isAiming", false)
 	_game_data.set("isCanted", false)
 	_game_data.set("isRunning", false)
@@ -48,7 +47,6 @@ func after_test() -> void:
 	_game_data.set("isScoped", false)
 	_game_data.set("PIP", false)
 	_game_data.set("freeze", false)
-	_game_data.set("weaponPosition", 1)
 
 
 func test_hip_pose_matches_sandbox_high_within_tolerance() -> void:
@@ -109,13 +107,10 @@ func test_validation_plates_at_25m_are_not_gameplay() -> void:
 
 ## Spawn a live sandbox core plus its start-gun rig (resolved through the
 ## Loadout registry — no rig scene path here) and let the Handling ease
-## converge on the stance pose.
+## converge on the high pose.
 func _settle_start_rig() -> WeaponRig:
 	var core: PlayerCore = await _spawn_core(Vector3.ZERO)
 	var loadout: Loadout = _spawn_loadout(core)
-	# Loadout.equip() resets the stance to low (Loadout.gd _reset_flags), so
-	# the high stance must be requested AFTER the equip, then settled.
-	_game_data.set("weaponPosition", 2)
 	await _ticks(SETTLE_TICKS)
 	return loadout.current_rig
 

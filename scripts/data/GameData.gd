@@ -110,7 +110,7 @@ var PRX_Workbench = false
 
 
 # --- Weapon / equipment state ---
-# Which slot is equipped, the gun's action type, stance (weaponPosition 1 low, 2 high), fire mode
+# Which slot is equipped, the gun's action type, fire mode
 # (1 semi, 2 auto), jam flag, scope picture-in-picture setting, flashlight and night vision.
 # Read by Handling.gd, WeaponRig.gd, Optic.gd.
 var primary = false
@@ -119,7 +119,6 @@ var knife = false
 var grenade1 = false
 var grenade2 = false
 var weaponAction: String
-var weaponPosition = 1
 var inspectPosition = 1
 var firemode = 1
 var jammed = false
@@ -283,7 +282,6 @@ func Reset():
 	grenade1 = false
 	grenade2 = false
 	weaponAction = ""
-	weaponPosition = 1
 	inspectPosition = 1
 	firemode = 1
 	jammed = false

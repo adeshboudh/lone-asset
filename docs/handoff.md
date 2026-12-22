@@ -5,11 +5,13 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Handoff and progress
 
-Last updated: 2026-12-04. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
+Last updated: 2026-12-22. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
 
 ## Status
 
 Sandbox-character rehost (Tasks 1–8): implemented on `feat/rtv-arsenal`, committed, waiting for developer playtest + approval to merge. Full gate green except recorded pre-existing items (see "Rehost gate" below). Everything below the rehost section is pre-rehost (M1) history.
+Low stance removed (developer decision, 2026-12-22, same state): guns always rest in the high pose and fire on the first click; `GameData.weaponPosition` is gone, also from saves (an old save's value is ignored). The wheel still turns the gun while inspecting and moves optics on the rail.
+
 
 ## Sandbox-character rehost (2026-12-01, Tasks 1–8)
 
@@ -19,7 +21,7 @@ What wired (committed on `feat/rtv-arsenal` per developer approval 2026-12-04): 
 
 What measured: `test_rehost_parity.gd` (4/4 green) reads the hip pose from the LIVE rig — start-gun data `(0.05, -0.06, -0.14)` ±0.01, settled `Handling` pose mirrored under the mount ±0.02, rig scale 1, camera FOV 70 ±0.5 — and pins two `ValidationPlates` at 25.0 ±0.5 m from the firing line as non-gameplay (no `take_hit`, no mission/navmesh membership). Plates flank `Dummy25m` at x 23.2 / 24.8, y 1.4, z -11 (white 0.6 m squares, `StaticBody3D` so the sandbox raycast can hit them in play).
 
-Needs eyes (developer playtest): side-by-side sandbox-vs-rehost screenshots at 1280x720 (same GPU, windowed): hip, ADS, Kobra aim, ACOG PIP aim at a 25 m plate. Capture procedure: launch the course, walk to the firing line (24, 14), face -z toward the plates; stance high (wheel up), fire nothing; capture; then ADS, then Kobra, then ACOG+PIP; compare pose and apparent size against the sandbox range captures by eye (tolerance is playtest judgment, not a metric). Then play the loop once stealthy and once loud: spawn → traverse → 4 s G-hold terminal → extraction, death/restart, checkpoint resume.
+Needs eyes (developer playtest): side-by-side sandbox-vs-rehost screenshots at 1280x720 (same GPU, windowed): hip, ADS, Kobra aim, ACOG PIP aim at a 25 m plate. Capture procedure: launch the course, walk to the firing line (24, 14), face -z toward the plates; fire nothing; capture; then ADS, then Kobra, then ACOG+PIP; compare pose and apparent size against the sandbox range captures by eye (tolerance is playtest judgment, not a metric). Then play the loop once stealthy and once loud: spawn → traverse → 4 s G-hold terminal → extraction, death/restart, checkpoint resume.
 
 Playtest checklist, fix wave (all on one GPU, 1280x720 windowed): spawn ticks once with no fall; traverse every doorway (2.0 m clearance vs the r0.3 sandbox capsule); guards patrol and react at 60 ticks; full loop stealthy AND loud (both paths); terminal 4 s G-hold completes; extraction ends the mission; death → restart works; checkpoint resume via Continue works; Tab equip swaps the gun and refills it; pause during ADS drops the PIP picture with no viewport leak across resume; 25 m plate screenshots (hip, ADS, Kobra, ACOG PIP) match the sandbox captures by eye.
 

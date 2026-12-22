@@ -33,7 +33,6 @@ func before_test() -> void:
 	_game_data.set("isInspecting", false)
 	_game_data.set("isChecking", false)
 	_game_data.set("isInserting", false)
-	_game_data.set("weaponPosition", 1)
 	_game_data.set("firemode", 1)
 	_game_data.set("freeze", false)
 	_game_data.set("isDead", false)

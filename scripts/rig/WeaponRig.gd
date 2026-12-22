@@ -55,7 +55,7 @@ class_name WeaponRig
 # Makes:  resources/AudioInstance2D.tscn players, one per sound (shots, tails and landed casings under the tree
 #         root so they outlive the rig; the rest as children of the rig)
 # Writes: GameData flags (isFiring, isReloading, isInspecting, isChecking, isClearing,
-#         inspectPosition, weaponPosition, firemode, weaponAction)
+#         inspectPosition, firemode, weaponAction)
 
 var gameData = preload("res://resources/GameData.tres")
 var audioLibrary = preload("res://resources/AudioLibrary.tres")
@@ -166,7 +166,6 @@ func _ready() -> void:
 	animator.set_process_callback(AnimationTree.ANIMATION_PROCESS_PHYSICS)
 
 	# Reset the shared flags that other scripts read.
-	gameData.weaponPosition = 1
 	gameData.inspectPosition = 1
 	gameData.isFiring = false
 	gameData.isReloading = false
@@ -323,11 +322,7 @@ func Firemode() -> void:
 # Decide whether a trigger pull becomes a shot. Mode 1 (semi) = one shot per click.
 # Mode 2 (auto) = shoots every `data.fireRate` seconds while held.
 func FireInput() -> void:
-	# Rule: you can only fire from the HIGH stance (weaponPosition 2), or while aiming/canted.
-	# From the LOW stance (default, mouse wheel down) the trigger does nothing. In GDScript `!a == 2` means
-	# `!(a == 2)`, so this reads "not high AND not aiming AND not canted".
-	if !gameData.weaponPosition == 2 && !gameData.isAiming && !gameData.isCanted:
-		return
+	# LONE-ASSET: the original blocked the trigger in its low stance; that stance is removed.
 	if !slotData.chamber:
 		return
 	if slotData.state == "Jammed":
@@ -577,7 +572,6 @@ func AmmoCheck() -> void:
 		gameData.isFiring = false
 		PlayAmmoCheck()
 		gameData.isChecking = true
-		gameData.weaponPosition = 2
 		animator["parameters/conditions/Ammo_Check"] = true
 		await get_tree().create_timer(0.5, false).timeout
 		animator["parameters/conditions/Ammo_Check"] = false

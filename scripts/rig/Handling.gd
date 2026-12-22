@@ -8,7 +8,7 @@ extends Node3D
 # Reads:  resources/GameData.tres flags (isAiming, isRunning, isInspecting, aimMode ...)
 #         owner.data (WeaponData) and owner.collision (RayCast3D) from the rig root script
 # Writes: GameData.isAiming / isCanted / isColliding
-# Input actions used: weapon_high, weapon_low, aim, canted, rail_movement (project.godot [input])
+# Input actions used: aim, canted (project.godot [input])
 # SANDBOX EDIT: original looked up /root/Map/Core/Controller to ignore the player in the wall
 # raycast; there is no player here, so that lookup is guarded.
 
@@ -57,36 +57,21 @@ func _ready():
 
 	position = Vector3(0.0, -0.5, -0.5)
 
-# _physics_process(): runs every physics tick (60/s). Guns use WeaponPosition + WeaponHandling;
+# _physics_process(): runs every physics tick (60/s). Guns use WeaponHandling;
 # knives, grenades and fishing rods use the simpler BasicHandling.
 func _physics_process(delta):
 
 	if data && data is WeaponData:
-		WeaponPosition()
 		WeaponHandling(delta)
 
 
 	if data && data is KnifeData || data is GrenadeData || data is FishingData:
 		BasicHandling(delta)
 
-# WeaponPosition(): reads the stance keys (mouse wheel). Wheel up sets gameData.weaponPosition = 2 (high),
-# wheel down sets 1 (low). Ignored while frozen, aiming, inspecting, placing, or holding rail_movement.
-func WeaponPosition():
-
-	if gameData.freeze || gameData.isAiming || gameData.isInspecting || gameData.isPlacing || Input.is_action_pressed("rail_movement"):
-		return
-
-
-	if Input.is_action_just_pressed("weapon_high"):
-		gameData.weaponPosition = 2
-
-
-	if Input.is_action_just_pressed("weapon_low"):
-		gameData.weaponPosition = 1
-
 # WeaponHandling(): the pose picker for guns. Runs top to bottom; the FIRST matching case sets the
 # target pose and returns. Order = priority: clearing jam > wall collision > placing > inspect >
-# running/reload/check > aiming (hold or toggle) > resting stance.
+# running/reload/check > aiming (hold or toggle) > resting (high) pose.
+# LONE-ASSET: the low stance is removed; guns always rest in the high pose. lowPosition is only for placing.
 func WeaponHandling(delta):
 
 	if gameData.freeze:
@@ -122,7 +107,6 @@ func WeaponHandling(delta):
 
 	# 3. Placing an item in the world: lowered pose.
 	if gameData.isPlacing:
-		gameData.weaponPosition = 1
 		targetPosition = data.lowPosition
 		targetRotation = data.lowRotation
 		return
@@ -135,28 +119,19 @@ func WeaponHandling(delta):
 		return
 
 
-	# 5. Running, checking ammo, or reloading: use the stance pose (low or high) and cancel aiming.
+	# 5. Running, checking ammo, or reloading: use the high pose and cancel aiming.
 	if gameData.isRunning || gameData.isChecking || (gameData.isReloading && data.weaponAction != "Manual"):
 
-		if gameData.weaponPosition == 1:
-			aimToggle = false
-			gameData.isAiming = false
-			gameData.isCanted = false
-			targetPosition = data.lowPosition
-			targetRotation = data.lowRotation
-			return
-
-		elif gameData.weaponPosition == 2:
-			aimToggle = false
-			gameData.isAiming = false
-			gameData.isCanted = false
-			targetPosition = data.highPosition
-			targetRotation = data.highRotation
-			return
+		aimToggle = false
+		gameData.isAiming = false
+		gameData.isCanted = false
+		targetPosition = data.highPosition
+		targetRotation = data.highRotation
+		return
 
 
 	# 6a. Aim mode 1 = HOLD the aim button. While held: canted pose if Q was pressed, otherwise ADS.
-	# Release: fall back to the stance pose.
+	# Release: fall back to the high pose.
 	if gameData.aimMode == 1:
 
 		if Input.is_action_pressed(("aim")):
@@ -194,13 +169,8 @@ func WeaponHandling(delta):
 			gameData.isCanted = false
 
 
-			if gameData.weaponPosition == 2:
-				targetPosition = data.highPosition
-				targetRotation = data.highRotation
-
-			elif gameData.weaponPosition == 1:
-				targetPosition = data.lowPosition
-				targetRotation = data.lowRotation
+			targetPosition = data.highPosition
+			targetRotation = data.highRotation
 
 
 	# 6b. Aim mode 2 = TOGGLE: each press of aim flips aimToggle, then the same poses as 6a apply.
@@ -243,13 +213,8 @@ func WeaponHandling(delta):
 			gameData.isCanted = false
 
 
-			if gameData.weaponPosition == 2:
-				targetPosition = data.highPosition
-				targetRotation = data.highRotation
-
-			elif gameData.weaponPosition == 1:
-				targetPosition = data.lowPosition
-				targetRotation = data.lowRotation
+			targetPosition = data.highPosition
+			targetRotation = data.highRotation
 
 # BasicHandling(): simple version for non-gun items. Same easing; poses: wall > inspect > placing/running
 # (low) > otherwise high. No aiming.

@@ -131,5 +131,4 @@ func _reset_flags() -> void:
 	gd.isChecking = false
 	gd.isClearing = false
 	gd.isScoped = false
-	gd.weaponPosition = 1
 	gd.firemode = 1  # a new SlotData always starts at mode 1 (semi); a stale 2 would apply the auto recoil profile

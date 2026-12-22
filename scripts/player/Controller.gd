@@ -112,7 +112,7 @@ func _ready():
 	# LONE-ASSET SEAM (Task 4): the guard stack reads health/exposure here.
 	# get_node_or_null: the nodes are attached at runtime by
 	# PlayerDamageBridge.ensure_on (arena spawn / tests), so the verbatim
-	# scene (and the -s sandbox suites, which compile without autoload
+	# scene (and scripts run with -s, which compile without autoload
 	# singletons) run without them.
 	health = get_node_or_null("HealthComponent")
 	exposure = get_node_or_null("ExposureComponent")
@@ -785,7 +785,7 @@ func PlayMovementGear():
 # sample points that follow the stand/crouch capsule). Guard rules are unchanged.
 # health/exposure stay UNTYPED on purpose: naming the HealthComponent /
 # ExposureComponent classes here would force compiling them (and the EventBus /
-# Log autoload singletons they use) in the -s sandbox suites, which compile
+# Log autoload singletons they use) in scripts run with -s, which compile
 # without autoloads. They hold those components at runtime (arena/tests attach
 # them via PlayerDamageBridge.ensure_on); the typed guard-side access still
 # resolves through the components' own classes.

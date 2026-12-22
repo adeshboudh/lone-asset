@@ -68,8 +68,7 @@ data/              What the kept systems read: missions, guard profiles, surface
                    inventory .tres retired with their systems (see the cut list)
 tests/unit         Pure-logic tests
 tests/scenarios    Tests on real scenes, incl. test_rehost_*.gd seam/parity suites
-tests/retired      Parked retired-subject tests, excluded from both runners (never silently deleted)
-tests/sandbox      Verbatim sandbox suite, run via tests/sandbox/run_all_repo.sh (baseline failures filed)
+tests/retired      Parked retired-subject tests, excluded from the runner (never silently deleted)
 tools/ci           CI scripts (tests, export, budgets)
 ```
 

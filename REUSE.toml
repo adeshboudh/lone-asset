@@ -164,13 +164,7 @@ SPDX-FileCopyrightText = "Dimitrios Savva, Charlotte Baglioni, Dario Barresi, Ri
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = ["scripts/**", "scenes/**", "weapons/**", "attachments/**", "audio/**", "character/**", "resources/**", "shaders/**", "textures/**", "tests/sandbox/**"]
+path = ["scripts/**", "scenes/**", "weapons/**", "attachments/**", "audio/**", "character/**", "resources/**", "shaders/**", "textures/**"]
 precedence = "override"
-SPDX-FileCopyrightText = "Unknown authors (sandbox character-stack scripts, scenes, rigs, attachments, audio, materials, shaders, textures and tests copied verbatim from rtv_sandbox/ at 15ffe8c; origin and terms unknown)"
+SPDX-FileCopyrightText = "Unknown authors (sandbox character-stack scripts, scenes, rigs, attachments, audio, materials, shaders and textures copied verbatim from rtv_sandbox/ at 15ffe8c; origin and terms unknown)"
 SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
-
-[[annotations]]
-path = "tests/sandbox/run_all_repo.sh"
-precedence = "override"
-SPDX-FileCopyrightText = "2026 Lone Asset contributors"
-SPDX-License-Identifier = "MIT"

@@ -14,7 +14,7 @@ extends RefCounted
 ## ExposureComponent (0.1 s, its own timer) and emits exactly one NoiseSystem
 ## event. Tails ride with the pair: PlayTail() emits nothing.
 ## -s safety: pure statics naming no autoload singletons; the NoiseSystem
-## lookup is dynamic and skipped when absent (the -s sandbox suites).
+## lookup is dynamic and skipped when absent (scripts run with -s).
 
 ## Quiet bargain, inside the existing 14–18 m suppressed band.
 const SUPPRESSED_RADIUS_M: float = 16.0

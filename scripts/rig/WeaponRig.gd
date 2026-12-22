@@ -670,8 +670,8 @@ func PlayFire():
 	# LONE-ASSET SEAM (Task 5): one gameplay noise per shot for the guard
 	# hearing path, plus muzzle-flash exposure on the shooter. The tail
 	# (PlayTail) rides with the pair and emits nothing. The bridge is pure
-	# statics with a dynamic NoiseSystem lookup (skipped when absent), so the
-	# -s sandbox suites, which run without autoload singletons, keep passing.
+	# statics with a dynamic NoiseSystem lookup (skipped when absent), so
+	# scripts run with -s, without autoload singletons, keep working.
 	SandboxExposureBridge.emit_shot(self)
 
 	if activeMuzzle != null:

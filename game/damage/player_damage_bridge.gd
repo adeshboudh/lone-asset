@@ -26,8 +26,8 @@ var _dead_announced: bool = false
 ## Attaches the whole Task 4 player-health stack to a sandbox Controller:
 ## HealthComponent + ExposureComponent + this bridge, and the "player" group
 ## the PerceptionScheduler and save flow look up. Idempotent. Called at runtime
-## (arena spawn, scenario tests) so scenes/core.tscn stays verbatim and the -s
-## sandbox suites (no autoload singletons) never see these nodes.
+## (arena spawn, scenario tests) so scenes/core.tscn stays verbatim and
+## scripts run with -s (no autoload singletons) never see these nodes.
 static func ensure_on(controller: Controller) -> PlayerDamageBridge:
 	if not controller.is_in_group(&"player"):
 		controller.add_to_group(&"player")

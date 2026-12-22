@@ -7,7 +7,7 @@
 ;   Controller  the body. Its chain Pelvis > Riser > Head > Bob > Impulse > Damage > Noise > Camera builds
 ;               the view position; every node adds one kind of motion.
 ; Points to: scripts/player/*.gd, scripts/rig/Impulse.gd (the same script the gun uses, with camera = true),
-; resources/CameraAttributes.tres. Used by: scenes/range.tscn, tests/test_player.gd.
+; resources/CameraAttributes.tres. Used by: scenes/range.tscn.
 ; Left out of the original: Detector, Placer, Interactor, Flashlight, muzzle flash lights, HUD and menus.
 ; Changed: collision layer / mask are the sandbox's (player layer 2, collides with ground layer 1).
 

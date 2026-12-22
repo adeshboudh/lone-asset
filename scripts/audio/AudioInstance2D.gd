@@ -3,7 +3,7 @@ extends AudioStreamPlayer
 # adds it to the tree and calls PlayInstance() with a sound event. It plays one clip and then frees itself.
 # Data: none of its own; the clips, volume and randomPitch come from the event (scripts/data/AudioEvent.gd).
 # Points to: scripts/data/AudioEvent.gd. Used by: resources/AudioInstance2D.tscn (which scripts/player/
-# Controller.gd and scripts/rig/WeaponRig.gd instance) and tests/test_base.gd (listen() records what it plays).
+# Controller.gd and scripts/rig/WeaponRig.gd instance).
 # Copied from the original Scripts/AudioInstance2D.gd. Changed lines are marked SANDBOX EDIT.
 
 # PlayInstance(): pick one of the event's clips at random and play it.

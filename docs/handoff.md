@@ -10,6 +10,8 @@ Last updated: 2026-12-22. Read `docs/architecture.md` first (rewritten for the r
 ## Status
 
 Sandbox-character rehost (Tasks 1–8): implemented on `feat/rtv-arsenal`, committed, waiting for developer playtest + approval to merge. Full gate green except recorded pre-existing items (see "Rehost gate" below). Everything below the rehost section is pre-rehost (M1) history.
+Muzzle effects (2026-12-22, `feat/rtv-arsenal`, committed, not merged): the rehost had dropped the muzzle flash and smoke. `WeaponRig` now adds one `MuzzleEffect` (`game/weapons/muzzle_effect.gd`) under every gun's `Muzzle` and plays it per shot; numbers in `data/weapons/muzzle_effect.tres`, smaller for pistols and dimmer when suppressed. Still not built: casing models and bullet impact marks.
+
 Low stance removed (developer decision, 2026-12-22, same state): guns always rest in the high pose and fire on the first click; `GameData.weaponPosition` is gone, also from saves (an old save's value is ignored). The wheel still turns the gun while inspecting and moves optics on the rail.
 
 

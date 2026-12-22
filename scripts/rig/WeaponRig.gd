@@ -18,7 +18,7 @@ class_name WeaponRig
 #   PlayAmmoCheck, PlayMalfunction, PlayMalfunctionClear, PlayInspectStart/Rotate/End, PlayFiremode,
 #   PlayRailMove. Which sound: the gun's own events come from `data` (linked by make add-audio GUN=...), the
 #   shared ones from resources/AudioLibrary.tres. A sound that was never imported is silent.
-# REMOVED (needs systems we do not have yet): muzzle flash/smoke/casing model/hit/blood effects, HUD,
+# REMOVED (needs systems we do not have yet): casing model/hit/blood effects, HUD,
 #   inventory (Interface), scopes/optics
 #   (variable-zoom scopes), Reload's Single-action branch (no shipped gun has weaponAction "Single" and no
 #   shipped rig sets the `cartridge` export it shows; checked in Task 9), Hammer, Magazine() inventory
@@ -71,7 +71,7 @@ var audioInstance2D = preload("res://resources/AudioInstance2D.tscn")
 @export var magazine: MeshInstance3D     # magazine mesh; visible = magazine is inserted. null = no magazine (tube-fed)
 @export var attachments: Node3D          # BoneAttachment3D holding every optic scene; all start hidden
 @export var raycast: RayCast3D           # bullet ray under References (mask 93, 400 m along +Z)
-@export var muzzle: Node3D               # barrel tip marker (future effects spawn here)
+@export var muzzle: Node3D               # barrel tip marker; carries the MuzzleEffect
 
 # SANDBOX EDIT (Task 7): per-gun settings the rig scene fills in (generated rigs: by tools/make_rig.py).
 @export_group("Materials")
@@ -110,6 +110,7 @@ var frontSightIndex := -1          # front iron sight bone index; -1 = none
 # lower the gun while aiming so the sight is centred.
 var activeOptic: Node3D = null
 var activeMuzzle: Node3D = null
+var muzzleEffect: MuzzleEffect      # LONE-ASSET: flash, smoke and light (game/weapons/muzzle_effect.gd)
 var muzzlePosition := Vector3.ZERO  # References/Muzzle rest position; UpdateMuzzlePosition adds 0.2 z when suppressed
 var aimOffset := 0.0
 var ocularOpacity := 0.0      # reticle fade 0..1, driven by ADS()
@@ -160,6 +161,9 @@ func _ready() -> void:
 	slotData.condition = 100   # 0-100; low condition makes the gun jam (Malfunction)
 	slotData.zoom = 1          # variable-zoom scopes: 1/2/3, changed with the wheel while aiming
 	muzzlePosition = muzzle.position  # rest position; fitting a suppressor pushes it 0.2 m forward
+
+	muzzleEffect = MuzzleEffect.new()
+	muzzle.add_child(muzzleEffect)
 
 	# Turn the AnimationTree on and make it tick with physics, like the original.
 	animator.active = true
@@ -361,7 +365,8 @@ func FireEvent() -> void:
 
 	recoil.ApplyRecoil()   # the Recoil wrapper layer kicks the whole gun
 
-	# REMOVED: MuzzleEffect() (flash and smoke).
+	# LONE-ASSET: replaces the original MuzzleEffect().
+	muzzleEffect.play(data.weaponType == "Pistol", SandboxExposureBridge.is_suppressed(self))
 	PlayFire()
 	PlayTail()
 

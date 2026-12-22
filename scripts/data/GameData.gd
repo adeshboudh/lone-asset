@@ -70,14 +70,13 @@ var playerVector = Vector3.ZERO
 
 # --- Camera and look settings ---
 # baseFOV = normal field of view; aimFOV = target FOV while aiming (WeaponRig.ADS sets it);
-# isScoped = looking through a magnified scope; headbob and the three sensitivities scale motion/mouse speed.
+# isScoped = looking through a magnified scope; headbob scales motion.
+# lookSensitivity = mouse sensitivity, 1.0 = standard (SettingsRules); Settings writes it and mouseMode.
 var baseFOV = 70.0
 var aimFOV = 70.0
 var isScoped = false
 var headbob = 1.0
 var lookSensitivity = 1.0
-var aimSensitivity = 1.0
-var scopeSensitivity = 1.0
 
 
 # --- UI open flags and control options ---
@@ -249,8 +248,6 @@ func Reset():
 	isScoped = false
 	headbob = 1.0
 	lookSensitivity = 1.0
-	aimSensitivity = 1.0
-	scopeSensitivity = 1.0
 
 
 	settings = false

@@ -62,7 +62,6 @@ var headbobVector = Vector2.ZERO
 var canStep = false
 
 
-var mouseSensitivity = 0.1
 var requireCapture = true   # SANDBOX EDIT: tests turn this off (no window can capture the mouse there)
 var movementDirection = Vector3.ZERO
 var inputDirection = Vector2.ZERO
@@ -122,8 +121,7 @@ func _ready():
 	lastVelocity.y = 0.0
 
 # _input(): mouse look. Left/right turns the whole body, up/down tilts only the Head (limited to
-# straight up and down). Sensitivity depends on the state: scoped, aiming or free look. mouseMode 2
-# inverts up/down.
+# straight up and down). mouseMode 2 inverts up/down.
 func _input(event):
 
 	if gameData.freeze || gameData.isCaching: return
@@ -133,34 +131,12 @@ func _input(event):
 
 
 	if event is InputEventMouseMotion && !gameData.freeze:
-		if gameData.isAiming && gameData.isScoped:
-			if gameData.mouseMode == 2:
-				rotate_y(deg_to_rad( - event.relative.x * clampf(gameData.scopeSensitivity, 0.1, 2.0) / 10))
-				head.rotate_x(deg_to_rad(event.relative.y * clampf(gameData.scopeSensitivity, 0.1, 2.0) / 10))
-				head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
-			else:
-				rotate_y(deg_to_rad( - event.relative.x * clampf(gameData.scopeSensitivity, 0.1, 2.0) / 10))
-				head.rotate_x(deg_to_rad( - event.relative.y * clampf(gameData.scopeSensitivity, 0.1, 2.0) / 10))
-				head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
-		else:
-			if gameData.isAiming:
-				if gameData.mouseMode == 2:
-					rotate_y(deg_to_rad( - event.relative.x * clampf(gameData.aimSensitivity, 0.1, 2.0) / 10))
-					head.rotate_x(deg_to_rad(event.relative.y * clampf(gameData.aimSensitivity, 0.1, 2.0) / 10))
-					head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
-				else:
-					rotate_y(deg_to_rad( - event.relative.x * clampf(gameData.aimSensitivity, 0.1, 2.0) / 10))
-					head.rotate_x(deg_to_rad( - event.relative.y * clampf(gameData.aimSensitivity, 0.1, 2.0) / 10))
-					head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
-			else:
-				if gameData.mouseMode == 2:
-					rotate_y(deg_to_rad( - event.relative.x * clampf(gameData.lookSensitivity, 0.1, 2.0) / 10))
-					head.rotate_x(deg_to_rad(event.relative.y * clampf(gameData.lookSensitivity, 0.1, 2.0) / 10))
-					head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
-				else:
-					rotate_y(deg_to_rad( - event.relative.x * clampf(gameData.lookSensitivity, 0.1, 2.0) / 10))
-					head.rotate_x(deg_to_rad( - event.relative.y * clampf(gameData.lookSensitivity, 0.1, 2.0) / 10))
-					head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
+		# LONE-ASSET: raw counts (screen_relative), so the window size does not change the speed; one sensitivity
+		# for hip, aim and scope (Settings > Controls).
+		var look: Vector2 = SettingsRules.look_degrees(event.screen_relative, gameData.lookSensitivity)
+		rotate_y(deg_to_rad(-look.x))
+		head.rotate_x(deg_to_rad(-SettingsRules.look_y(look.y, gameData.mouseMode == 2)))
+		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 
 # _physics_process(): the main loop, 60 times a second. Picks flying, swimming or normal movement, calls
 # each step in order, then reads the movement keys for the next tick.

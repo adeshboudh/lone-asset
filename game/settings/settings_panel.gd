@@ -40,9 +40,7 @@ func _ready() -> void:
 	_rows.add_child(_tabs)
 
 	_begin_tab("Controls")
-	_add_slider("Mouse sensitivity", SettingsRules.SENSITIVITY_MIN, SettingsRules.SENSITIVITY_MAX, 0.05,
-		func() -> float: return Settings.mouse_sensitivity_scale,
-		func(v: float) -> void: Settings.mouse_sensitivity_scale = v)
+	_add_sensitivity_input()
 	_add_check("Invert vertical look",
 		func() -> bool: return Settings.invert_y,
 		func(v: bool) -> void: Settings.invert_y = v)
@@ -107,6 +105,33 @@ func _begin_tab(tab_name: String) -> void:
 	_tab.name = tab_name
 	_tab.add_theme_constant_override(&"separation", 17)
 	_tabs.add_child(_tab)
+
+
+## Typed, not a slider, so high-DPI mice can use exact small values. Applied on Enter or when the field loses focus.
+func _add_sensitivity_input() -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	var label: Label = Label.new()
+	label.text = "Mouse sensitivity"
+	label.custom_minimum_size = Vector2(333.0, 0.0)
+	row.add_child(label)
+	var input: LineEdit = LineEdit.new()
+	input.name = "SensitivityInput"
+	input.text = String.num(Settings.mouse_sensitivity_scale, 3)
+	input.max_length = 8
+	input.select_all_on_focus = true
+	input.custom_minimum_size = Vector2(160.0, 40.0)
+	row.add_child(input)
+	var hint: Label = Label.new()
+	hint.text = "  %s = standard (%s to %s)" % [String.num(SettingsRules.SENSITIVITY_STANDARD, 2),
+		String.num(SettingsRules.SENSITIVITY_MIN, 2), String.num(SettingsRules.SENSITIVITY_MAX, 2)]
+	row.add_child(hint)
+	var apply: Callable = func() -> void:
+		Settings.mouse_sensitivity_scale = SettingsRules.parse_sensitivity(input.text, Settings.mouse_sensitivity_scale)
+		Settings.commit()
+		input.text = String.num(Settings.mouse_sensitivity_scale, 3)
+	input.text_submitted.connect(func(_text: String) -> void: input.release_focus())
+	input.focus_exited.connect(apply)
+	_tab.add_child(row)
 
 
 func _add_slider(label_text: String, low: float, high: float, step: float, getter: Callable, setter: Callable) -> void:

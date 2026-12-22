@@ -16,6 +16,8 @@ Low stance removed (developer decision, 2026-12-22, same state): guns always res
 
 Bullets (2026-12-22, same state): gun rays now also hit the `characters` layer (the sandbox mask 93 left it out, so shots passed through guards) and skip the player's own body; set once in `WeaponRig._ready`.
 
+Mouse sensitivity (2026-12-22, same state): it is a typed number in Settings > Controls: 1.0 = standard = 0.022 degrees per raw mouse count (`SettingsRules`), range 0.01-20, one value for hip, aim and scope, independent of window size. The old slider and "Invert vertical look" were never applied after the rehost; both work now. The setting is stored as `mouse_sensitivity`; the old `sensitivity` value is ignored.
+
 
 ## Sandbox-character rehost (2026-12-01, Tasks 1–8)
 

@@ -19,6 +19,8 @@ var _game_data: Resource
 
 
 func before_test() -> void:
+	# A clean machine has no saves folder yet; two tests write a save file directly.
+	DirAccess.make_dir_recursive_absolute(Saves.PATH.get_base_dir())
 	Saves.delete_checkpoint()
 	Saves.pending = {}
 	Mission.start(MissionDefinition.new())

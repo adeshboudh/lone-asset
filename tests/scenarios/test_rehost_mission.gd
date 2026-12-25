@@ -205,13 +205,11 @@ func test_checkpoint_load_restores_hud_ammo_chamber_mode() -> void:
 	# HUD-after-load via the min_hud read path (headless-safe: pure SlotData/GameData reads).
 	var hud := MinHud.new()
 	hud.bind(setup2[0])
-	assert_str(hud.ammo_text()).is_equal("17 / %d" % rig2.data.magazineSize)
+	assert_str(hud.ammo_text()).is_equal("17")
 	assert_int(rig2.slotData.amount).is_equal(17)
 	assert_bool(rig2.slotData.chamber).is_true()
 	assert_int(rig2.slotData.mode).is_equal(2)
-	assert_str(hud.status_text()).contains("AUTO")
-	assert_str(hud.status_text()).contains("CHAMBERED")
-	assert_str(hud.status_text()).contains("COND 42")
+	assert_str(hud.weapon_text()).is_equal("%s, auto, condition 42%%" % rig2.data.name)
 	hud.free()
 	_free_spawn(setup2)
 

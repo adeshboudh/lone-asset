@@ -14,7 +14,6 @@ const MISSION: MissionDefinition = preload("res://data/missions/m1_prototype.tre
 
 @onready var _core: PlayerCore = $Core
 
-var _readout: Label
 var _loadout: Loadout
 var _menu: LoadoutMenu
 var _hud: MinHud
@@ -22,12 +21,6 @@ var _interactor: Interactor
 
 
 func _ready() -> void:
-	var layer: CanvasLayer = CanvasLayer.new()
-	_readout = Label.new()
-	_readout.position = Vector2(16.0, 16.0)
-	_readout.modulate = Color(1.0, 1.0, 1.0, 0.8)
-	layer.add_child(_readout)
-	add_child(layer)
 	# Task 4: the sandbox core carries no health; attach one HP pool
 	# (HealthComponent + fall/bullet bridge) before mission/save wiring runs.
 	var controller: Controller = _core.get_node_or_null("Controller") as Controller
@@ -54,7 +47,7 @@ func _ready() -> void:
 	if hud_packed != null:
 		_hud = hud_packed.instantiate() as MinHud
 		add_child(_hud)
-		_hud.bind(_core)
+		_hud.bind(_core, _interactor)
 	var mission_node: Node = get_node_or_null("/root/Mission")
 	if mission_node != null:
 		mission_node.call("start", MISSION)
@@ -66,12 +59,3 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(_core) and _interactor != null:
 		_interactor.physics_update(_core.get_camera(), delta)
-
-
-func _process(_delta: float) -> void:
-	if not is_instance_valid(_core):
-		return
-	var p: Vector3 = _core.global_position
-	_readout.text = "Core at (%.1f, %.1f, %.1f)\nWASD move - Shift sprint - C crouch - Q/E lean - Space jump - LMB fire - RMB aim - R reload - F firemode - X inspect - V ammo check - T laser - G use - Tab loadout - F1 console" % [
-		p.x, p.y, p.z
-	]

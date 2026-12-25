@@ -62,7 +62,7 @@ game/benchmark     In-game benchmark
 game/debug         Debug console (F1) and debug views
 game/ui            Theme, palette, shared UI helpers (screens live in ui-min/)
 game/weapons       WeaponDefinition/SlotData-adjacent data classes, attachment + slide rules
-ui-min/            Title, pause, death, minimal HUD (ammo/chamber/mode/condition from SlotData)
+ui-min/            Title, pause, death, in-game HUD (`MinHud`; rules in `game/ui/hud/hud_rules.gd`, numbers in `data/ui/hud.tres`)
 data/              What the kept systems read: missions, guard profiles, surfaces,
                    damage numbers, interaction, audio bank, UI theme. Weapon/ammo/magazine/
                    inventory .tres retired with their systems (see the cut list)

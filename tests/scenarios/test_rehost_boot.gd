@@ -202,7 +202,6 @@ func _arena_instance(scene_path: String) -> Node3D:
 ## MinHud/PipPauseBridge do not exist yet, so they are loaded dynamically:
 ## a static reference would fail discovery instead of failing one test.
 const MIN_HUD_SCRIPT_PATH: String = "res://ui-min/min_hud.gd"
-const M1_MISSION: MissionDefinition = preload("res://data/missions/m1_prototype.tres")
 const AK12_RIG_SCENE: String = "res://weapons/ak12/ak12_rig.tscn"
 const GUARD_SCENE_PATH: String = "res://game/ai/guard/guard.tscn"
 
@@ -236,25 +235,14 @@ func test_hud_shows_slotdata_rounds_and_jam() -> void:
 	await _t6_ticks(3)
 	rig.slotData.amount = 29
 	await _t6_ticks(2)
-	assert_str(hud.ammo_text()).is_equal("29 / 30")
+	assert_str(hud.ammo_text()).is_equal("29")
 	rig.slotData.state = "Jammed"
 	await _t6_ticks(2)
-	assert_bool(hud.status_text().contains("JAMMED")).is_true()
+	assert_str(hud.ammo_prompt_text()).is_equal("[R]  Clear the jam")
 	# Health follows the Task 4 shared pool.
-	assert_str(hud.health_text()).is_equal(str(ceili(core.controller.health.health)))
-	# Objective formatting is a pure seam (no global Mission side effects).
-	var state: MissionState = MissionState.new()
-	state.start(M1_MISSION)
-	var first_active_text: String = ""
-	for objective: ObjectiveDefinition in M1_MISSION.objectives:
-		if state.status_of(objective.id) == MissionState.Status.ACTIVE:
-			first_active_text = objective.text
-			break
-	assert_bool(first_active_text.is_empty()).is_false()
-	assert_bool(hud.objective_text_for(state).contains(first_active_text)).is_true()
-	# Detection mapping, then live: no guards -> UNDETECTED.
-	assert_str(hud.detection_text_for(SuspicionRules.Band.COMBAT)).is_equal("COMBAT")
-	assert_str(hud.detection_text()).is_equal("UNDETECTED")
+	assert_float(hud.health_value()).is_equal(core.controller.health.health)
+	# No guards: nothing to warn about. Objective and alert rules: test_hud_rules.gd.
+	assert_bool(hud.is_spotted()).is_false()
 
 
 func test_tab_equip_swaps_rig_and_refills() -> void:

@@ -9,6 +9,8 @@ extends Node3D
 ## (G `interact_use`) from the sandbox view camera, the Loadout is grouped for
 ## the checkpoint flow, and Mission/Game wiring runs live (M1 objectives from
 ## data/missions/m1_prototype.tres, 4 s terminal hold, extraction end).
+## The player starts behind the south-west wall, out of sight of every patrol: a start in the open got the
+## player shot before the first input (test_combat_feedback.gd checks it).
 
 const MISSION: MissionDefinition = preload("res://data/missions/m1_prototype.tres")
 
@@ -21,6 +23,7 @@ var _interactor: Interactor
 
 
 func _ready() -> void:
+	add_child(ImpactEffects.new())
 	# Task 4: the sandbox core carries no health; attach one HP pool
 	# (HealthComponent + fall/bullet bridge) before mission/save wiring runs.
 	var controller: Controller = _core.get_node_or_null("Controller") as Controller

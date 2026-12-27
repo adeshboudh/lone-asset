@@ -407,8 +407,15 @@ func Raycast(spread: float) -> void:
 		var hit_collider: Object = raycast.get_collider()
 		var hit_point := raycast.get_collision_point()
 		var hit_distance := raycast.global_position.distance_to(hit_point)
+		# LONE-ASSET SEAM: the shooter goes along (kill count, hit marker, where guards look), and the level's
+		# ImpactEffects shows the hit. By group, so scripts run with -s and bare rigs work without one.
+		var shooter: Node = SandboxExposureBridge.shooter_of(self)
+		var hit_normal := raycast.get_collision_normal()
+		if hit_normal.is_zero_approx():   # the barrel is already inside the target
+			hit_normal = (raycast.global_position - raycast.to_global(raycast.target_position)).normalized()
+		get_tree().call_group(&"impact_effects", &"show_hit", hit_collider, hit_point, hit_normal, shooter)
 		if hit_collider != null and hit_collider.has_method("take_hit"):
-			hit_collider.take_hit(data.damage, hit_point, hit_distance)
+			hit_collider.take_hit(data.damage, hit_point, hit_distance, shooter)
 			shot_hit.emit(hit_collider, hit_point, hit_distance)
 
 # Jam chance grows as condition drops: <10 -> 10%, <25 -> 5%, <50 -> 2%, else 0%, 0 -> always.

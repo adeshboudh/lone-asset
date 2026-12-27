@@ -24,7 +24,7 @@ var _dead_announced: bool = false
 
 
 ## Attaches the whole Task 4 player-health stack to a sandbox Controller:
-## HealthComponent + ExposureComponent + this bridge, and the "player" group
+## HealthComponent + ExposureComponent + NoiseEmitterComponent + this bridge, and the "player" group
 ## the PerceptionScheduler and save flow look up. Idempotent. Called at runtime
 ## (arena spawn, scenario tests) so scenes/core.tscn stays verbatim and
 ## scripts run with -s (no autoload singletons) never see these nodes.
@@ -46,6 +46,11 @@ static func ensure_on(controller: Controller) -> PlayerDamageBridge:
 		exposure_node.unique_name_in_owner = true
 		controller.add_child(exposure_node)
 		controller.exposure = exposure_node
+	if controller.get_node_or_null("NoiseEmitter") == null:
+		var emitter: NoiseEmitterComponent = NoiseEmitterComponent.new()
+		emitter.name = "NoiseEmitter"
+		controller.add_child(emitter)
+		emitter.setup(controller)
 	var bridge: PlayerDamageBridge = controller.get_node_or_null("PlayerDamage") as PlayerDamageBridge
 	if bridge == null:
 		bridge = PlayerDamageBridge.new()

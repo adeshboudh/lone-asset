@@ -58,6 +58,7 @@ func _fire(origin: Vector3, direction: Vector3, weapon: WeaponDefinition) -> voi
 	var hit: Dictionary = space.intersect_ray(query)
 	if not hit.is_empty():
 		var collider: Object = hit["collider"]
+		_guard.get_tree().call_group(ImpactEffects.GROUP, &"show_hit", collider, hit["position"], hit["normal"], _guard)
 		var component: HealthComponent = HealthComponent.of(collider)
 		if component != null:
 			var info: DamageInfo = DamageInfo.new()

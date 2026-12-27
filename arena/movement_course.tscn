@@ -266,7 +266,7 @@ size = Vector3(0.8, 0.04, 0.8)
 material = ExtResource("arena_cover")
 
 [node name="Core" parent="." unique_id=1474034375 instance=ExtResource("3_core")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 20)
 
 [node name="Range" type="Node3D" parent="." unique_id=291938252]
 

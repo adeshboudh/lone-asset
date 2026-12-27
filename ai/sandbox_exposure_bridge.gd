@@ -74,14 +74,16 @@ static func motion_of(game_data: GameData) -> PerceptionRules.Motion:
 	return PerceptionRules.Motion.STILL
 
 
-## Who fired: the nearest Controller ancestor (the sandbox body, in group
-## "player" at runtime via PlayerDamageBridge), else the rig itself so the
-## event still carries a source in bare-rig tests.
+## Who fired: the sandbox body (Controller, in group "player" at runtime via PlayerDamageBridge). In core.tscn the
+## rig hangs under the camera, a sibling of the body, so the shared PlayerCore root is asked for it. Falls back to
+## the rig itself so the event still carries a source in bare-rig tests.
 static func shooter_of(rig: Node) -> Node:
 	var node: Node = rig
 	while node != null:
 		if node is Controller:
 			return node
+		if node is PlayerCore:
+			return (node as PlayerCore).controller
 		node = node.get_parent()
 	return rig
 

@@ -19,6 +19,13 @@ func _ready() -> void:
 	_health.died.connect(_on_died)
 
 
+## Same shape as Guard.take_hit: the dummy has the guard's body layout, so the same hit zones.
+func take_hit(damage: float, hit_point: Vector3, hit_distance: float, shooter: Node = null) -> void:
+	var info: DamageInfo = GuardTakeHit.convert(self, damage, hit_point, hit_distance)
+	info.source = shooter
+	_health.apply_damage(info)
+
+
 func _on_damaged(info: DamageInfo, amount: float) -> void:
 	var label: Label3D = Label3D.new()
 	label.text = "%d" % roundi(amount)

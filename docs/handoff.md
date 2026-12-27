@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Handoff and progress
 
-Last updated: 2026-12-22. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
+Last updated: 2026-12-26. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
 
 ## Status
 
@@ -18,6 +18,12 @@ Low stance removed (developer decision, 2026-12-22, same state): guns always res
 Bullets (2026-12-22, same state): gun rays now also hit the `characters` layer (the sandbox mask 93 left it out, so shots passed through guards) and skip the player's own body; set once in `WeaponRig._ready`.
 
 Mouse sensitivity (2026-12-22, same state): it is a typed number in Settings > Controls: 1.0 = standard = 0.022 degrees per raw mouse count (`SettingsRules`), range 0.01-20, one value for hip, aim and scope, independent of window size. The old slider and "Invert vertical look" were never applied after the rehost; both work now. The setting is stored as `mouse_sensitivity`; the old `sensitivity` value is ignored.
+
+Reconnected gameplay links (2026-12-26, `feat/hud-and-gameplay-links`, waiting for a playtest), pinned by `test_combat_feedback.gd`: the player starts at (-22, 20) behind the south-west wall (the old start was in guard A's view and an idle player died in about 9 s); footsteps and landings make noise for guards; shots carry the shooter, so kills count and guards know who hit them; `SandboxExposureBridge.shooter_of` now finds the player in `core.tscn` (it returned the gun, so muzzle flash never exposed the player); `ImpactEffects` shows holes, chips, puffs and sounds; `MinHud` has the use prompt with hold bar, hit marker, hurt flash and an arc toward the shooter; range dummies take damage again; the key list is a 15 s hint plus Settings > Controls. Stealth is harder than before because of the noise and flash links: tune in `data/noise/noise_profiles.tres`.
+
+In-game HUD (2026-12-26, `feat/hud-and-gameplay-links`, waiting for a playtest): `MinHud` is rebuilt to the approved design. An arc of thin lines around the centre points at each guard that has noticed something and fills from the middle with its suspicion (white "?" noticing, amber "?" searching, red "!" has seen the player, with a "Spotted" banner); the current objective is top left with a world marker and distance, which slides to the screen edge when out of view; health and stance are bottom left; rounds and spare magazines (`WeaponRig.reserveMagazines`) bottom right; reload, last-magazine and jam prompts show only when needed, and gun condition only at 50 or below. Rules: `HudRules` (`game/ui/hud/hud_rules.gd`); numbers: `data/ui/hud.tres`; tests: `test_hud_rules.gd`, `test_hud.gd`. The other designed screens (briefing, loading, pause, death, result, settings) are not built. The inventory is design only: it needs the "retired systems" rule in `docs/architecture.md` changed first.
+
+Tab loadout screen (2026-12-26, `feat/hud-and-gameplay-links`, waiting for a playtest): Tab now opens an inventory-style glass screen (`scripts/range/LoadoutMenu.gd`, cells in `game/ui/loadout/`, rules in `LoadoutScreenRules`): picture cells for all guns, optic/muzzle/laser slots, click or drag, EQUIP. It is still the one loadout menu, not an inventory system. It also no longer opens the pause menu: the old menu set `Input.mouse_mode` itself, which `Platform` reported as a lost capture and `Game` paused; mouse changes must go through `Platform.release_mouse()` / `capture_mouse()`.
 
 Sandbox suites removed (developer decision, 2026-12-22, same state): `tests/sandbox/` and its two runners are gone. All 12 suites failed in this repo (cut range scene and `Target`, untyped code under warnings-as-errors); they stay in git history (`ea0443f`). `tools/ci/run_tests.sh` is the only test runner.
 

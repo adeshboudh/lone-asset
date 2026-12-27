@@ -44,6 +44,7 @@ func _ready() -> void:
 	_add_check("Invert vertical look",
 		func() -> bool: return Settings.invert_y,
 		func(v: bool) -> void: Settings.invert_y = v)
+	_add_key_list()
 	_begin_tab("Video")
 	_add_option("Graphics quality", ["Low", "Medium", "High"],
 		func() -> int: return Settings.quality,
@@ -105,6 +106,19 @@ func _begin_tab(tab_name: String) -> void:
 	_tab.name = tab_name
 	_tab.add_theme_constant_override(&"separation", 17)
 	_tabs.add_child(_tab)
+
+
+func _add_key_list() -> void:
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override(&"h_separation", 24)
+	for entry: Array in ControlsText.ALL:
+		for i: int in 2:
+			var label: Label = Label.new()
+			label.text = entry[i]
+			label.theme_type_variation = &"AccentLabel" if i == 0 else &"MutedLabel"
+			grid.add_child(label)
+	_tab.add_child(grid)
 
 
 ## Typed, not a slider, so high-DPI mice can use exact small values. Applied on Enter or when the field loses focus.

@@ -97,6 +97,10 @@ var scanCycle = 0.2
 
 var sprintToggle = false
 
+# LONE-ASSET SEAM: a footstep or landing sound played. NoiseEmitterComponent turns them into noise guards hear.
+signal stepped
+signal landed
+
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var fallStartLevel = 0.0;
@@ -659,6 +663,8 @@ func SurfaceDetection(delta):
 # PlayFootstep(): play the step sound for the surface and season (plus gear and razor wire sounds).
 func PlayFootstep():
 
+	stepped.emit()   # LONE-ASSET SEAM
+
 	var footstep = audioInstance2D.instantiate()
 	add_child(footstep)
 
@@ -725,6 +731,8 @@ func PlayFootstepJump():
 
 # PlayFootstepLand(): the landing sound for the surface.
 func PlayFootstepLand():
+
+	landed.emit()   # LONE-ASSET SEAM
 
 	var footstep = audioInstance2D.instantiate()
 	add_child(footstep)

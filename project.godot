@@ -52,7 +52,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/gdUnit4/plugin.cfg", "res://addons/godot_mcp_bridge/plugin.cfg")
+enabled=PackedStringArray("res://addons/cosmo_tree_gen/plugin.cfg", "res://addons/gdUnit4/plugin.cfg", "res://addons/godot_mcp_bridge/plugin.cfg", "res://addons/proton_scatter/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
 
 [gui]
 

@@ -1,0 +1,63 @@
+extends GdUnitTestSuite
+## The door from the training course to the forest test area: loads it once, holds the player up, hides it again.
+
+const COURSE: PackedScene = preload("res://arena/movement_course.tscn")
+
+var _course: Node3D
+var _gate: ForestGate
+var _controller: Controller
+
+
+func before_test() -> void:
+	_course = COURSE.instantiate()
+	add_child(_course)
+	_course.get_node("Guards").process_mode = Node.PROCESS_MODE_DISABLED
+	_gate = _course.get_node("ForestGate")
+	_controller = (_course.get_node("Core") as PlayerCore).controller
+	await _ticks(5)
+
+
+func after_test() -> void:
+	_course.free()
+	Platform.release_mouse()
+
+
+func test_the_forest_loads_when_the_door_opens_and_hides_when_it_shuts() -> void:
+	assert_object(_gate.forest).is_null()
+	var door: Door = _gate.get_node("Door")
+	door.open(_controller)
+	await _ticks(3)
+	var forest: Node3D = _gate.forest
+	assert_object(forest).is_not_null()
+	assert_bool(forest.is_visible_in_tree()).is_true()
+	door.close(_controller)
+	await _ticks(int(door.swing_time_s * Engine.physics_ticks_per_second) + 10)
+	assert_bool(forest.visible).is_false()
+	door.open(_controller)
+	await _ticks(3)
+	assert_object(_gate.forest).is_same(forest)
+	assert_bool(forest.visible).is_true()
+
+
+## As when a checkpoint made in the forest is loaded: the door is shut and the player stands outside.
+func test_the_ground_holds_the_player_outside() -> void:
+	# On the path, where no rocks are placed.
+	_controller.global_position = Vector3(-60.0, 40.0, 35.7)
+	await _ticks(3)
+	var terrain: Terrain3D = _gate.forest.get_node("Terrain")
+	var height: float = terrain.data.get_height(Vector3(-60.0, 0.0, 35.7))
+	assert_bool(is_nan(height)).is_false()
+	_controller.global_position = Vector3(-60.0, height + 0.3, 35.7)
+	_controller.velocity = Vector3.ZERO
+	await _ticks(Engine.physics_ticks_per_second)
+	assert_float(_controller.global_position.y).is_equal_approx(height, 0.25)
+	assert_bool(_gate.forest.visible).is_true()
+	# Far from the player the ground is solid too.
+	var far: Vector3 = Vector3(-200.0, 0.0, -60.0)
+	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(far + Vector3.UP * 100.0, far + Vector3.DOWN * 50.0)
+	assert_dict(_course.get_world_3d().direct_space_state.intersect_ray(ray)).is_not_empty()
+
+
+func _ticks(count: int) -> void:
+	for i: int in count:
+		await get_tree().physics_frame

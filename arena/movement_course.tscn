@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" path="res://content/environment/props/city/sm_park_bench_short.tscn" id="prop_sm_park_bench_short"]
 [ext_resource type="PackedScene" path="res://content/environment/props/city/sm_street_light.tscn" id="prop_sm_street_light"]
 [ext_resource type="PackedScene" path="res://content/environment/props/city/sm_post_barrier.tscn" id="prop_sm_post_barrier"]
+[ext_resource type="Script" path="res://arena/forest/forest_gate.gd" id="forest_gate"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 
@@ -264,6 +265,12 @@ material = ExtResource("arena_wall")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 0.02, 22)
 size = Vector3(0.8, 0.04, 0.8)
 material = ExtResource("arena_cover")
+
+[node name="ForestDoorway" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 1.31, 20)
+operation = 2
+size = Vector3(1.4, 2.6, 2.02)
+material = ExtResource("hp_wall_mat")
 
 [node name="Core" parent="." unique_id=1474034375 instance=ExtResource("3_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 20)
@@ -626,3 +633,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26, 0, 11.5)
 
 [node name="PostBarrier" parent="Props" instance=ExtResource("prop_sm_post_barrier")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -21, 0, 12.8)
+
+[node name="ForestGate" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 20)
+script = ExtResource("forest_gate")
+
+[node name="Door" parent="ForestGate" instance=ExtResource("14_door")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+door_id = &"door_forest"
+
+[node name="Label" type="Label3D" parent="ForestGate"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.56, 3.1, 0)
+pixel_size = 0.006
+text = "FOREST TEST"
+font_size = 48
+outline_size = 10

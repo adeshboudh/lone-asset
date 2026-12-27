@@ -1,0 +1,2057 @@
+[gd_scene format=3]
+
+[ext_resource type="Terrain3DMaterial" path="res://arena/forest/terrain_material.tres" id="1_rj4qc"]
+[ext_resource type="Terrain3DAssets" path="res://arena/forest/terrain_assets.tres" id="2_68ams"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter.gd" id="3_lw65n"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="4_0y04f"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="5_76oos"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="6_2qsis"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="7_7gnbq"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="8_jv3rd"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter_item.gd" id="9_nvce8"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter_shape.gd" id="10_hvwqm"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="11_vysgr"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="12_l21g1"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_7ugh6"]
+height = 8.0
+radius = 0.24
+
+[sub_resource type="Resource" id="Resource_tmv70"]
+script = ExtResource("6_2qsis")
+amount = 130
+reference_frame = 1
+
+[sub_resource type="Resource" id="Resource_sh0p4"]
+script = ExtResource("7_7gnbq")
+rotation = Vector3(15, 360, 15)
+scale = Vector3(0.9, 0.9, 0.9)
+reference_frame = 2
+
+[sub_resource type="Resource" id="Resource_aynx4"]
+script = ExtResource("8_jv3rd")
+ray_length = 200.0
+ray_offset = 100.0
+
+[sub_resource type="Resource" id="Resource_rm22t"]
+script = ExtResource("4_0y04f")
+stack = Array[ExtResource("5_76oos")]([SubResource("Resource_tmv70"), SubResource("Resource_sh0p4"), SubResource("Resource_aynx4")])
+
+[sub_resource type="Resource" id="Resource_7jmur"]
+script = ExtResource("11_vysgr")
+size = Vector3(200, 4, 236)
+
+[sub_resource type="Resource" id="Resource_cvmyd"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_xqghj"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_fk7a7"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_hw5ec"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_t1ddb"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_bcy1s"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_xswp8"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_kkton"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_8x7js"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_glv36"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_3qnca"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_4dqud"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_7aai4"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_qgl8s"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_06gqw"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_anfi6"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_4tgga"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_rvpg5"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_ekvxy"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_r0vll"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_mbku6"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_ydnum"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_erxty"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_yttkp"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_xxir8"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="Resource" id="Resource_apipv"]
+script = ExtResource("12_l21g1")
+radius = 5.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_orowu"]
+size = Vector3(1, 120, 256)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4in3v"]
+size = Vector3(256, 120, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w6vdn"]
+size = Vector3(256, 120, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s16wl"]
+size = Vector3(1, 120, 97)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mf4b"]
+size = Vector3(1, 120, 97)
+
+[node name="Forest" type="Node3D" unique_id=1696321314]
+
+[node name="Terrain" type="Terrain3D" parent="." unique_id=1455857028]
+data_directory = "res://arena/forest/data"
+material = ExtResource("1_rj4qc")
+assets = ExtResource("2_68ams")
+collision_mode = 3
+mesh_lods = 5
+mesh_size = 16
+cast_shadows = 0
+displacement_sharpness = 0.5
+free_editor_textures = false
+top_level = true
+metadata/_edit_lock_ = true
+metadata/surface = &"grass"
+
+[node name="Trunks" type="StaticBody3D" parent="." unique_id=1761486990]
+metadata/surface = &"wood"
+
+[node name="@CollisionShape3D@150" type="CollisionShape3D" parent="Trunks" unique_id=1658517452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -107.763794, 5.5525875, 98.01076)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@151" type="CollisionShape3D" parent="Trunks" unique_id=2092934955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -158.86005, -3.806376, 1.754097)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@152" type="CollisionShape3D" parent="Trunks" unique_id=274782072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.19609, 13.250715, -114.76018)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@153" type="CollisionShape3D" parent="Trunks" unique_id=1625924034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.05057, 4.7961826, -66.605515)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@154" type="CollisionShape3D" parent="Trunks" unique_id=1584038820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.74283, 1.7807552, -49.689102)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@155" type="CollisionShape3D" parent="Trunks" unique_id=806819609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.54332, 24.780802, -0.44489288)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@156" type="CollisionShape3D" parent="Trunks" unique_id=24025096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -244.40767, 18.000793, 88.047485)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@157" type="CollisionShape3D" parent="Trunks" unique_id=641997390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.16528, 14.022364, -115.10513)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@158" type="CollisionShape3D" parent="Trunks" unique_id=1305858472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -177.40591, -3.5576224, 0.16808319)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@159" type="CollisionShape3D" parent="Trunks" unique_id=876328064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214.86055, 12.048861, 79.52287)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@160" type="CollisionShape3D" parent="Trunks" unique_id=2086427773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125.79167, 2.7908766, 69.234436)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@161" type="CollisionShape3D" parent="Trunks" unique_id=694933669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.84848, 22.921137, -78.57204)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@162" type="CollisionShape3D" parent="Trunks" unique_id=985317436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.79071, -0.562685, -6.1584167)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@163" type="CollisionShape3D" parent="Trunks" unique_id=647874948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120.84535, 5.226537, 68.96417)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@164" type="CollisionShape3D" parent="Trunks" unique_id=1039500309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.13498, 3.0517156, 56.723312)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@165" type="CollisionShape3D" parent="Trunks" unique_id=196027897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.22444, 3.8822718, -11.217361)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@166" type="CollisionShape3D" parent="Trunks" unique_id=2085217330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -174.28001, 6.771834, -89.37602)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@167" type="CollisionShape3D" parent="Trunks" unique_id=1511413214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.06401, 10.39851, 72.682144)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@168" type="CollisionShape3D" parent="Trunks" unique_id=2131586188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.905655, 5.367045, 70.20381)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@169" type="CollisionShape3D" parent="Trunks" unique_id=911255773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.633926, 20.40337, 115.57352)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@170" type="CollisionShape3D" parent="Trunks" unique_id=967119071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.58273, 2.1332524, 17.46202)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@171" type="CollisionShape3D" parent="Trunks" unique_id=1610289376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.994568, 3.0807524, 93.61255)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@172" type="CollisionShape3D" parent="Trunks" unique_id=832270708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.69519, 0.19037151, 73.75688)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@173" type="CollisionShape3D" parent="Trunks" unique_id=1420428517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.10237, 4.0764513, 0.3073883)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@174" type="CollisionShape3D" parent="Trunks" unique_id=1232548680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -159.02579, -5.0696297, 17.54158)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@175" type="CollisionShape3D" parent="Trunks" unique_id=2038467180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108.38928, 1.8277404, -55.83352)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@176" type="CollisionShape3D" parent="Trunks" unique_id=691830961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.50586, 11.963202, -117.65829)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@177" type="CollisionShape3D" parent="Trunks" unique_id=492207648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -233.97444, 24.067621, -72.21915)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@178" type="CollisionShape3D" parent="Trunks" unique_id=1439499934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.798828, 3.3316138, 42.873398)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@179" type="CollisionShape3D" parent="Trunks" unique_id=540439649]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -183.24619, 5.2540207, -30.840042)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@180" type="CollisionShape3D" parent="Trunks" unique_id=2144876413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.529816, 2.290432, 92.84912)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@181" type="CollisionShape3D" parent="Trunks" unique_id=843728596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0438538, 11.508599, -101.42769)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@182" type="CollisionShape3D" parent="Trunks" unique_id=1438205987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -173.41388, -1.303153, -26.578575)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@183" type="CollisionShape3D" parent="Trunks" unique_id=2062447169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99.51236, -1.1470914, 13.151047)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@184" type="CollisionShape3D" parent="Trunks" unique_id=1496316808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.47456, 3.060248, -61.23949)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@185" type="CollisionShape3D" parent="Trunks" unique_id=1648953945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105.49681, 14.779856, -95.87593)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@186" type="CollisionShape3D" parent="Trunks" unique_id=1597037607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.083725, 10.611868, 60.16646)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@187" type="CollisionShape3D" parent="Trunks" unique_id=1460514145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.57321, 2.7835705, -61.14158)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@188" type="CollisionShape3D" parent="Trunks" unique_id=1790410549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180.69089, 9.701752, -45.93779)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@189" type="CollisionShape3D" parent="Trunks" unique_id=1910765075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.505188, 5.946275, 75.60959)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@190" type="CollisionShape3D" parent="Trunks" unique_id=1745500833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.99716, 4.0999684, -81.887924)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@191" type="CollisionShape3D" parent="Trunks" unique_id=1073275010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.22853, 14.045236, -29.898956)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@192" type="CollisionShape3D" parent="Trunks" unique_id=1631659596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.683304, 3.2299654, -8.600418)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@193" type="CollisionShape3D" parent="Trunks" unique_id=355081741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.13292, 2.125671, 26.538132)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@194" type="CollisionShape3D" parent="Trunks" unique_id=1546165958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.89291, -1.7100301, 44.996002)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@195" type="CollisionShape3D" parent="Trunks" unique_id=872536750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.42493, 6.8914933, 112.11702)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@196" type="CollisionShape3D" parent="Trunks" unique_id=1168454393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -207.5835, 15.117774, 88.84526)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@197" type="CollisionShape3D" parent="Trunks" unique_id=513107121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.65805, -2.6790776, -50.03219)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@198" type="CollisionShape3D" parent="Trunks" unique_id=2054274645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.7687683, 0.6736486, -79.91426)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@199" type="CollisionShape3D" parent="Trunks" unique_id=997700810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.60101, 14.512039, 106.387955)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@200" type="CollisionShape3D" parent="Trunks" unique_id=1281977340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.68979, -3.8793535, -17.542816)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@201" type="CollisionShape3D" parent="Trunks" unique_id=366775087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.118546, 5.050277, -7.240341)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@202" type="CollisionShape3D" parent="Trunks" unique_id=1349719830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.76164, 1.7729324, 93.23703)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@203" type="CollisionShape3D" parent="Trunks" unique_id=743402075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.44986, 1.1025772, 81.277756)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@204" type="CollisionShape3D" parent="Trunks" unique_id=1250223354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -177.5043, 22.084934, 111.73563)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@205" type="CollisionShape3D" parent="Trunks" unique_id=1059650719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.39612, 12.98282, 0.05077362)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@206" type="CollisionShape3D" parent="Trunks" unique_id=169818181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.9129, 7.692771, -86.84362)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@207" type="CollisionShape3D" parent="Trunks" unique_id=557036456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.74533, 15.733654, -45.81907)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@208" type="CollisionShape3D" parent="Trunks" unique_id=1076731448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -240.68806, 15.568055, 51.44098)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@209" type="CollisionShape3D" parent="Trunks" unique_id=1544348770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.13336, 1.1957333, -57.344887)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@210" type="CollisionShape3D" parent="Trunks" unique_id=12928717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -142.72238, 5.5378475, 55.231613)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@211" type="CollisionShape3D" parent="Trunks" unique_id=1066961901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168.37228, 1.7777661, 86.39845)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@212" type="CollisionShape3D" parent="Trunks" unique_id=97971863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -216.28902, 9.131602, 23.495941)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@213" type="CollisionShape3D" parent="Trunks" unique_id=580476318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.368378, 8.351641, 57.54724)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@214" type="CollisionShape3D" parent="Trunks" unique_id=619058490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.468338, 6.081769, 20.7883)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@215" type="CollisionShape3D" parent="Trunks" unique_id=411682864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.5573, -0.5872698, -51.2761)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@216" type="CollisionShape3D" parent="Trunks" unique_id=151432412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.75975, -1.6278343, 54.14096)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@217" type="CollisionShape3D" parent="Trunks" unique_id=116583582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228.97296, 16.446808, 87.58148)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@218" type="CollisionShape3D" parent="Trunks" unique_id=1157654149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.424286, 6.07617, 60.96344)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@219" type="CollisionShape3D" parent="Trunks" unique_id=1415794227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -107.8797, 1.3766875, 7.7097473)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@220" type="CollisionShape3D" parent="Trunks" unique_id=1843531465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.85297, 9.402712, -33.081192)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@221" type="CollisionShape3D" parent="Trunks" unique_id=1639137985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.708084, 2.3924875, -1.5881271)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@222" type="CollisionShape3D" parent="Trunks" unique_id=1120411512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.755936, 7.4412246, -79.9222)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@223" type="CollisionShape3D" parent="Trunks" unique_id=821641977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.54596, -3.506895, 85.36801)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@224" type="CollisionShape3D" parent="Trunks" unique_id=2118161366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.403183, 7.727454, -62.22993)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@225" type="CollisionShape3D" parent="Trunks" unique_id=217464143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -249.31712, 21.53664, -69.15869)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@226" type="CollisionShape3D" parent="Trunks" unique_id=1208919959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -195.69646, 8.316197, 77.892654)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@227" type="CollisionShape3D" parent="Trunks" unique_id=325275721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93.70357, -3.8195896, -43.019035)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@228" type="CollisionShape3D" parent="Trunks" unique_id=1846870184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141.556, 5.1340303, 5.805893)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@229" type="CollisionShape3D" parent="Trunks" unique_id=396725668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105.48833, -1.9198713, -27.5542)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@230" type="CollisionShape3D" parent="Trunks" unique_id=21028410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168.89566, 12.14649, -108.04304)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@231" type="CollisionShape3D" parent="Trunks" unique_id=1369691006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -232.75378, 37.35524, 120.29288)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@232" type="CollisionShape3D" parent="Trunks" unique_id=748130206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -166.97397, -1.0105429, 46.887573)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@233" type="CollisionShape3D" parent="Trunks" unique_id=1284184157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.454605, 15.822893, 121.383224)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@234" type="CollisionShape3D" parent="Trunks" unique_id=2139116411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.22324, 46.73147, -121.20597)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@235" type="CollisionShape3D" parent="Trunks" unique_id=1791546087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -239.34679, 25.579203, -64.22)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@236" type="CollisionShape3D" parent="Trunks" unique_id=1103978758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.31314, -3.6731892, -9.669891)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@237" type="CollisionShape3D" parent="Trunks" unique_id=1657689666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128.1395, 10.859959, 48.143433)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@238" type="CollisionShape3D" parent="Trunks" unique_id=411618572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -242.99564, 22.429758, -52.95955)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@239" type="CollisionShape3D" parent="Trunks" unique_id=1533094094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.27562, 0.65501165, -6.8047485)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@240" type="CollisionShape3D" parent="Trunks" unique_id=1948332963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.92096, 11.353764, 39.9597)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@241" type="CollisionShape3D" parent="Trunks" unique_id=2003442637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.14862, -1.4212255, -37.85437)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@242" type="CollisionShape3D" parent="Trunks" unique_id=326897617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -238.72382, 20.88505, 2.5681229)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@243" type="CollisionShape3D" parent="Trunks" unique_id=1804189154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.872467, 4.8020425, 8.025925)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@244" type="CollisionShape3D" parent="Trunks" unique_id=535638368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -161.56027, -5.826926, 9.906631)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@245" type="CollisionShape3D" parent="Trunks" unique_id=753468326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.21703, 6.6343384, -78.11583)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@246" type="CollisionShape3D" parent="Trunks" unique_id=1598821095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.166473, 9.609884, -104.37395)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@247" type="CollisionShape3D" parent="Trunks" unique_id=29152716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192.29967, 16.953497, -117.3817)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@248" type="CollisionShape3D" parent="Trunks" unique_id=2077428815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.36995, 4.368602, -71.89972)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@249" type="CollisionShape3D" parent="Trunks" unique_id=1574468263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.22472, 7.266915, -61.59606)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@250" type="CollisionShape3D" parent="Trunks" unique_id=1252942629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.52751, 10.0395, -75.347855)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@251" type="CollisionShape3D" parent="Trunks" unique_id=1842571223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.98021, 8.910234, 48.224808)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@252" type="CollisionShape3D" parent="Trunks" unique_id=1671107861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -221.14935, 8.541961, 38.88626)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@253" type="CollisionShape3D" parent="Trunks" unique_id=1154580195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -199.40297, 3.3788874, 33.74974)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@254" type="CollisionShape3D" parent="Trunks" unique_id=576512772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.20459, -0.6471486, -45.731438)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@255" type="CollisionShape3D" parent="Trunks" unique_id=1324701193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.762497, 3.648779, -41.25345)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@256" type="CollisionShape3D" parent="Trunks" unique_id=1122654782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -234.5726, 24.115326, -57.732796)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@257" type="CollisionShape3D" parent="Trunks" unique_id=1154269885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.49393, -1.9412332, 19.008698)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@258" type="CollisionShape3D" parent="Trunks" unique_id=1240280688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -167.53723, -3.4841218, 28.711548)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@259" type="CollisionShape3D" parent="Trunks" unique_id=1627600083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -189.075, 9.078539, -45.560432)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@260" type="CollisionShape3D" parent="Trunks" unique_id=526577791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147.23013, 10.514108, -25.908127)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@261" type="CollisionShape3D" parent="Trunks" unique_id=338400069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.699585, 6.2654715, 47.85367)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@262" type="CollisionShape3D" parent="Trunks" unique_id=367242930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.96036, 1.117801, -29.93985)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@263" type="CollisionShape3D" parent="Trunks" unique_id=1653904003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.64972, 10.812855, -101.48663)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@264" type="CollisionShape3D" parent="Trunks" unique_id=155627969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141.8868, 1.1505334, -54.17334)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@265" type="CollisionShape3D" parent="Trunks" unique_id=1570419846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.21266, 2.9551294, -37.201385)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@266" type="CollisionShape3D" parent="Trunks" unique_id=369853945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.226, 2.045518, 10.980682)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@267" type="CollisionShape3D" parent="Trunks" unique_id=578863166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.99513, 0.26801753, 42.970688)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@268" type="CollisionShape3D" parent="Trunks" unique_id=647426663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -115.62431, 6.2177963, 65.66818)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@269" type="CollisionShape3D" parent="Trunks" unique_id=1001790375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.10239, 10.20904, 59.25595)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@270" type="CollisionShape3D" parent="Trunks" unique_id=2043384589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180.91464, 0.20266247, 81.172226)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@271" type="CollisionShape3D" parent="Trunks" unique_id=816083233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -180.4029, -1.7132034, 5.547821)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@272" type="CollisionShape3D" parent="Trunks" unique_id=1946140005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.90886, 12.223972, -96.45351)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@273" type="CollisionShape3D" parent="Trunks" unique_id=910420831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.20758, 19.279217, 120.050156)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@274" type="CollisionShape3D" parent="Trunks" unique_id=147114639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -189.0427, 7.508677, -58.891182)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@275" type="CollisionShape3D" parent="Trunks" unique_id=98543550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.024368, -0.17023778, -71.406006)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@276" type="CollisionShape3D" parent="Trunks" unique_id=337812881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -216.50761, 9.0680485, 35.994904)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@277" type="CollisionShape3D" parent="Trunks" unique_id=1293747797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.403366, 7.4470243, -56.989075)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@278" type="CollisionShape3D" parent="Trunks" unique_id=1687372073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -224.055, 30.055779, -94.45546)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@279" type="CollisionShape3D" parent="Trunks" unique_id=854020164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -193.19434, 5.358489, -87.41922)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@280" type="CollisionShape3D" parent="Trunks" unique_id=641907608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -152.4906, -3.2865353, 36.564194)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@281" type="CollisionShape3D" parent="Trunks" unique_id=1604580329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124.24634, 9.719976, 28.82959)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@282" type="CollisionShape3D" parent="Trunks" unique_id=668332105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.352936, 6.3772774, 18.705536)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@283" type="CollisionShape3D" parent="Trunks" unique_id=373870381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.442566, 14.797252, 114.851425)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@284" type="CollisionShape3D" parent="Trunks" unique_id=701140486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141.41302, 4.8976674, -1.7222214)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@285" type="CollisionShape3D" parent="Trunks" unique_id=932755144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.130356, 1.0665102, 4.8760376)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@286" type="CollisionShape3D" parent="Trunks" unique_id=1810924470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -194.5251, 10.465651, -104.24762)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@287" type="CollisionShape3D" parent="Trunks" unique_id=1148704129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.27687, 11.501059, 104.22922)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@288" type="CollisionShape3D" parent="Trunks" unique_id=276257867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.882, 11.078587, -86.24579)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@289" type="CollisionShape3D" parent="Trunks" unique_id=825321583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93.62572, -3.8065548, -20.978653)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@290" type="CollisionShape3D" parent="Trunks" unique_id=200236907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.1251, 16.836227, 71.64586)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@291" type="CollisionShape3D" parent="Trunks" unique_id=1333187068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.75064, 6.3852744, 41.179993)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@292" type="CollisionShape3D" parent="Trunks" unique_id=842813727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.80821, 1.869652, -55.08275)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@293" type="CollisionShape3D" parent="Trunks" unique_id=187419358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -226.37666, 14.684642, 16.514511)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@294" type="CollisionShape3D" parent="Trunks" unique_id=850956298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -201.67482, 5.84294, -81.943436)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@295" type="CollisionShape3D" parent="Trunks" unique_id=1100926665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.60588, 2.9819736, -48.74005)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@296" type="CollisionShape3D" parent="Trunks" unique_id=2079932556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.668854, 18.987461, 121.785095)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@297" type="CollisionShape3D" parent="Trunks" unique_id=1764518676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -186.01184, 4.90121, -23.503036)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@298" type="CollisionShape3D" parent="Trunks" unique_id=2055213960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.416397, 6.224185, 59.896805)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@299" type="CollisionShape3D" parent="Trunks" unique_id=566221323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -131.71194, 3.3023794, 98.56081)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@300" type="CollisionShape3D" parent="Trunks" unique_id=546031601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.58844, 2.842865, -82.39799)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@301" type="CollisionShape3D" parent="Trunks" unique_id=104155390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.051605, 10.457271, -72.95955)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@302" type="CollisionShape3D" parent="Trunks" unique_id=874958278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -163.74367, 8.329231, -42.12568)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@303" type="CollisionShape3D" parent="Trunks" unique_id=1122384948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168.38895, 7.982506, -95.63034)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@304" type="CollisionShape3D" parent="Trunks" unique_id=82197928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200.11491, 11.101677, -38.96206)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@305" type="CollisionShape3D" parent="Trunks" unique_id=190547018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.3901, 0.7297547, 67.40968)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@306" type="CollisionShape3D" parent="Trunks" unique_id=1047652029]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -139.58444, 4.344326, 28.813782)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@307" type="CollisionShape3D" parent="Trunks" unique_id=1148367138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.976974, -2.625393, -39.57309)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@308" type="CollisionShape3D" parent="Trunks" unique_id=1060820573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.84198, 12.564953, 108.28168)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@309" type="CollisionShape3D" parent="Trunks" unique_id=981912532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.71588, -2.5976377, -35.765656)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@310" type="CollisionShape3D" parent="Trunks" unique_id=975675089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.578537, 4.081819, 4.0968246)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@311" type="CollisionShape3D" parent="Trunks" unique_id=1284267948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.07964, 39.05438, -105.91075)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@312" type="CollisionShape3D" parent="Trunks" unique_id=616225368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -249.36383, 24.621143, 6.678665)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@313" type="CollisionShape3D" parent="Trunks" unique_id=1372254210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -231.59442, 20.641043, -24.929283)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@314" type="CollisionShape3D" parent="Trunks" unique_id=1504455896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.50415, 1.2755182, 90.4613)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@315" type="CollisionShape3D" parent="Trunks" unique_id=945258806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -237.62611, 21.817467, -51.29309)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@316" type="CollisionShape3D" parent="Trunks" unique_id=872221957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.253647, -3.0369658, 79.65822)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@317" type="CollisionShape3D" parent="Trunks" unique_id=1392966191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.54344, 18.704865, 79.59633)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@318" type="CollisionShape3D" parent="Trunks" unique_id=1330277806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.970215, 9.778441, -96.43762)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@319" type="CollisionShape3D" parent="Trunks" unique_id=1934727579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -224.20526, 8.038852, 58.827087)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@320" type="CollisionShape3D" parent="Trunks" unique_id=1426498582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200.30043, 7.946644, -99.86994)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@321" type="CollisionShape3D" parent="Trunks" unique_id=1743102094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.60233, 3.9801903, 61.70752)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@322" type="CollisionShape3D" parent="Trunks" unique_id=1158656956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -231.85938, 12.207404, 37.415924)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@323" type="CollisionShape3D" parent="Trunks" unique_id=1401392811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.01454, 2.268507, -63.502148)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@324" type="CollisionShape3D" parent="Trunks" unique_id=1484600481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185.68924, 7.4842587, -37.73156)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@325" type="CollisionShape3D" parent="Trunks" unique_id=152407781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.89099, 24.93348, 11.9479065)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@326" type="CollisionShape3D" parent="Trunks" unique_id=1073542696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.583786, 6.2784214, 48.337585)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@327" type="CollisionShape3D" parent="Trunks" unique_id=1135759216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.889786, 14.56209, 111.18268)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@328" type="CollisionShape3D" parent="Trunks" unique_id=1115552635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.1607, 8.010012, 52.064743)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@329" type="CollisionShape3D" parent="Trunks" unique_id=2061895416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.77103, 2.8317156, -62.283836)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@330" type="CollisionShape3D" parent="Trunks" unique_id=1321330244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.15532, -5.474085, -42.7164)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@331" type="CollisionShape3D" parent="Trunks" unique_id=1767574144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -246.61395, 19.145912, -45.085297)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@332" type="CollisionShape3D" parent="Trunks" unique_id=1821047322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -127.7253, 2.926782, -80.250015)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@333" type="CollisionShape3D" parent="Trunks" unique_id=1261050232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.92886, 9.614793, 51.284744)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@334" type="CollisionShape3D" parent="Trunks" unique_id=1730302249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.49135, 5.4915037, 26.272522)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@335" type="CollisionShape3D" parent="Trunks" unique_id=1044737549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.77098, 3.7021987, 91.61099)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@336" type="CollisionShape3D" parent="Trunks" unique_id=569956159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.26782, -4.2867985, -29.124)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@337" type="CollisionShape3D" parent="Trunks" unique_id=938674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -139.43488, 4.8040676, -40.916924)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@338" type="CollisionShape3D" parent="Trunks" unique_id=821576338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102.61125, 4.5962405, 97.73291)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@339" type="CollisionShape3D" parent="Trunks" unique_id=1183853831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -195.73209, 7.4701796, -93.68193)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@340" type="CollisionShape3D" parent="Trunks" unique_id=674575252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.09305, 4.1726217, 91.009094)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@341" type="CollisionShape3D" parent="Trunks" unique_id=832464810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -199.68149, 6.0148864, -69.03757)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@342" type="CollisionShape3D" parent="Trunks" unique_id=1761480663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.202225, 21.339687, -117.758865)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@343" type="CollisionShape3D" parent="Trunks" unique_id=1289730963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -237.35641, 19.19071, 19.61795)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@344" type="CollisionShape3D" parent="Trunks" unique_id=1668158375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.06557, 12.48365, 88.03348)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@345" type="CollisionShape3D" parent="Trunks" unique_id=138347600]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132.16376, 13.291981, 114.69298)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@346" type="CollisionShape3D" parent="Trunks" unique_id=854782531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229.34157, 9.528044, 43.814545)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@347" type="CollisionShape3D" parent="Trunks" unique_id=1654974017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96.469635, 8.082087, -69.627815)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@348" type="CollisionShape3D" parent="Trunks" unique_id=1604487534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -206.19746, 7.0666246, 47.12007)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@349" type="CollisionShape3D" parent="Trunks" unique_id=1358781330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -152.93593, 8.087254, -72.142654)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@350" type="CollisionShape3D" parent="Trunks" unique_id=2145570829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.50878, -2.9968505, -61.045647)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@351" type="CollisionShape3D" parent="Trunks" unique_id=308983414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.72148, 1.5479674, -18.93264)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@352" type="CollisionShape3D" parent="Trunks" unique_id=2088144064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.070343, 9.207712, -92.909904)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@353" type="CollisionShape3D" parent="Trunks" unique_id=490431226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.793793, 10.2576065, 100.08801)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@354" type="CollisionShape3D" parent="Trunks" unique_id=651034702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.758865, 3.3717563, 41.61653)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@355" type="CollisionShape3D" parent="Trunks" unique_id=1339152878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -119.15039, 10.236902, 46.003616)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@356" type="CollisionShape3D" parent="Trunks" unique_id=2042654126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -244.5706, 20.05165, -21.600266)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@357" type="CollisionShape3D" parent="Trunks" unique_id=1189968737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147.88028, -1.9084349, 96.262375)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@358" type="CollisionShape3D" parent="Trunks" unique_id=892528135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -183.93488, 9.5379925, -51.58133)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@359" type="CollisionShape3D" parent="Trunks" unique_id=1115101838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.3772, 11.435192, 110.01634)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@360" type="CollisionShape3D" parent="Trunks" unique_id=1552675884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -135.55087, 3.3025737, 101.00899)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@361" type="CollisionShape3D" parent="Trunks" unique_id=758891609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92.751175, 9.532911, 105.51233)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@362" type="CollisionShape3D" parent="Trunks" unique_id=1633340770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.124146, 3.5876691, 45.05156)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@363" type="CollisionShape3D" parent="Trunks" unique_id=1003274136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.00104, -0.22216225, -70.93108)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@364" type="CollisionShape3D" parent="Trunks" unique_id=2079300056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -151.89944, -4.223894, 24.08696)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@365" type="CollisionShape3D" parent="Trunks" unique_id=1224655560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200.5808, 2.6466036, -12.55336)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@366" type="CollisionShape3D" parent="Trunks" unique_id=1131550700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.913406, -1.6367869, -25.783096)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@367" type="CollisionShape3D" parent="Trunks" unique_id=2121839869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2517548, 13.380248, -108.35376)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@368" type="CollisionShape3D" parent="Trunks" unique_id=893442129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -226.00616, 12.030309, 33.351074)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@369" type="CollisionShape3D" parent="Trunks" unique_id=1759692742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168.90018, -1.4325666, -22.95948)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@370" type="CollisionShape3D" parent="Trunks" unique_id=964546554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200.00407, 11.570542, 65.78665)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@371" type="CollisionShape3D" parent="Trunks" unique_id=929858281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.7648, -2.067727, 74.92061)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@372" type="CollisionShape3D" parent="Trunks" unique_id=292775839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160.17604, 11.80057, -52.079132)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@373" type="CollisionShape3D" parent="Trunks" unique_id=1430109790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -221.23862, 10.217296, 64.87071)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@374" type="CollisionShape3D" parent="Trunks" unique_id=1270359311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -194.22932, 6.291382, -72.68707)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@375" type="CollisionShape3D" parent="Trunks" unique_id=659154842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.29593, 1.715268, 23.184647)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@376" type="CollisionShape3D" parent="Trunks" unique_id=102160563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.84384, -3.6640768, -12.777809)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@377" type="CollisionShape3D" parent="Trunks" unique_id=381141227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125.96047, 12.572692, -115.31479)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@378" type="CollisionShape3D" parent="Trunks" unique_id=336435413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.930237, 14.8334675, 112.846375)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@379" type="CollisionShape3D" parent="Trunks" unique_id=1611798165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.83406, 7.4970574, -58.083344)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@380" type="CollisionShape3D" parent="Trunks" unique_id=1533953168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.627014, 9.357234, 59.60881)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@381" type="CollisionShape3D" parent="Trunks" unique_id=324403944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -155.04785, 8.4812355, -80.38342)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@382" type="CollisionShape3D" parent="Trunks" unique_id=1596797588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.543198, -0.6539998, 88.30696)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@383" type="CollisionShape3D" parent="Trunks" unique_id=495165971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.844894, 1.5804572, 11.49324)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@384" type="CollisionShape3D" parent="Trunks" unique_id=979240701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -199.10625, 11.230623, -49.037483)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@385" type="CollisionShape3D" parent="Trunks" unique_id=1335846077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.85071, 7.687297, -54.267235)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@386" type="CollisionShape3D" parent="Trunks" unique_id=691615306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.235596, 3.60175, 40.831436)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@387" type="CollisionShape3D" parent="Trunks" unique_id=1299845218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.764908, 3.4713786, 80.85843)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@388" type="CollisionShape3D" parent="Trunks" unique_id=229893774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -211.74672, 10.333386, 72.34065)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@389" type="CollisionShape3D" parent="Trunks" unique_id=687753549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.75624, 3.3776894, -57.299217)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@390" type="CollisionShape3D" parent="Trunks" unique_id=993693349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -91.834656, 12.264595, 68.91135)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@391" type="CollisionShape3D" parent="Trunks" unique_id=1961593946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.27321, 3.0337248, -0.6405716)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@392" type="CollisionShape3D" parent="Trunks" unique_id=435211317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.181381, 4.3947344, 48.92473)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@393" type="CollisionShape3D" parent="Trunks" unique_id=212891930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.026764, -2.787675, -41.36199)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@394" type="CollisionShape3D" parent="Trunks" unique_id=852257862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.61395, 3.2291136, -8.094078)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@395" type="CollisionShape3D" parent="Trunks" unique_id=2019196889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -212.78172, 7.6218095, 31.328613)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@396" type="CollisionShape3D" parent="Trunks" unique_id=1900793829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.359146, 7.666459, 78.863434)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@397" type="CollisionShape3D" parent="Trunks" unique_id=620981704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.93065, 7.9130745, -60.16287)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@398" type="CollisionShape3D" parent="Trunks" unique_id=1946715159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124.497345, 7.4275002, -14.848579)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@399" type="CollisionShape3D" parent="Trunks" unique_id=1628345637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.353714, 3.659402, 9.850342)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@400" type="CollisionShape3D" parent="Trunks" unique_id=802697687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -81.73724, 10.848843, 69.982666)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@401" type="CollisionShape3D" parent="Trunks" unique_id=783655894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.84401, 8.285042, 63.79956)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@402" type="CollisionShape3D" parent="Trunks" unique_id=608480317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.408585, 9.085199, 68.47452)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@403" type="CollisionShape3D" parent="Trunks" unique_id=607396032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.753647, 7.37338, 61.000168)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@404" type="CollisionShape3D" parent="Trunks" unique_id=165391936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.75299, 13.919203, -121.160774)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@405" type="CollisionShape3D" parent="Trunks" unique_id=408447697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -201.68762, 8.466592, 46.472443)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@406" type="CollisionShape3D" parent="Trunks" unique_id=695018404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.37448, 0.96516705, 47.853302)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@407" type="CollisionShape3D" parent="Trunks" unique_id=1683939477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160.4296, 1.9456525, 58.75145)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@408" type="CollisionShape3D" parent="Trunks" unique_id=1169757260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.28496, 3.3875394, -74.982445)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@409" type="CollisionShape3D" parent="Trunks" unique_id=770999371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.78691, 12.883921, 94.010544)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@410" type="CollisionShape3D" parent="Trunks" unique_id=391232278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.42735, 1.7008274, 2.9258652)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@411" type="CollisionShape3D" parent="Trunks" unique_id=1278980920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.644424, 14.992259, -102.23775)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@412" type="CollisionShape3D" parent="Trunks" unique_id=52385243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -238.39754, 41.98154, -114.2251)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@413" type="CollisionShape3D" parent="Trunks" unique_id=886905856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -175.79271, 8.7294445, -41.806488)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@414" type="CollisionShape3D" parent="Trunks" unique_id=1269402196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -189.6999, 14.2232275, -109.93605)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@415" type="CollisionShape3D" parent="Trunks" unique_id=1851088660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.64615, 9.110523, 63.25798)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@416" type="CollisionShape3D" parent="Trunks" unique_id=884979930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.54677, 11.285382, -6.574562)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@417" type="CollisionShape3D" parent="Trunks" unique_id=1862276727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.14058, 3.5300734, 7.493408)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@418" type="CollisionShape3D" parent="Trunks" unique_id=1587091643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.118835, 10.142835, -90.20416)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@419" type="CollisionShape3D" parent="Trunks" unique_id=905691698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.26303, 4.135895, 25.987747)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@420" type="CollisionShape3D" parent="Trunks" unique_id=1810797340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -141.02429, -3.7737756, 93.728455)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@421" type="CollisionShape3D" parent="Trunks" unique_id=1396725012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -149.9017, 13.388662, -92.84044)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@422" type="CollisionShape3D" parent="Trunks" unique_id=1784646730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.281143, 8.476822, -92.28398)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@423" type="CollisionShape3D" parent="Trunks" unique_id=114486947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.313507, 4.427118, -5.5277557)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@424" type="CollisionShape3D" parent="Trunks" unique_id=1327071841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.457108, 2.680654, -13.174149)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@425" type="CollisionShape3D" parent="Trunks" unique_id=1866264642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.70892, 12.159097, 117.12154)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@426" type="CollisionShape3D" parent="Trunks" unique_id=123768689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -241.46266, 14.628183, 58.796417)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@427" type="CollisionShape3D" parent="Trunks" unique_id=1755210583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -122.44465, 8.765141, -91.94919)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@428" type="CollisionShape3D" parent="Trunks" unique_id=129759633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.6507, -3.2397866, 40.383255)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@429" type="CollisionShape3D" parent="Trunks" unique_id=1584553223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.342087, 4.627899, -59.27848)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@430" type="CollisionShape3D" parent="Trunks" unique_id=501639300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -154.28464, -1.3042407, 74.49048)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@431" type="CollisionShape3D" parent="Trunks" unique_id=2045710573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.732224, 21.412271, 114.53859)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@432" type="CollisionShape3D" parent="Trunks" unique_id=1434098920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.07782, 2.836578, -74.58651)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@433" type="CollisionShape3D" parent="Trunks" unique_id=1440223523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -203.74283, 5.7873745, -77.388535)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@434" type="CollisionShape3D" parent="Trunks" unique_id=334185913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -209.65598, 17.126328, -108.28685)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@435" type="CollisionShape3D" parent="Trunks" unique_id=1105217693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.41095, 17.965633, 118.29004)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@436" type="CollisionShape3D" parent="Trunks" unique_id=1808462980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.436844, 4.4959645, 46.787537)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@437" type="CollisionShape3D" parent="Trunks" unique_id=1947619311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.62758, 3.8600595, 31.492447)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@438" type="CollisionShape3D" parent="Trunks" unique_id=857374118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -71.135376, -0.7521839, -42.189194)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@439" type="CollisionShape3D" parent="Trunks" unique_id=147557354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108.15686, 10.661453, -82.00461)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@440" type="CollisionShape3D" parent="Trunks" unique_id=22626088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.56845, -0.8191662, -55.124596)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@441" type="CollisionShape3D" parent="Trunks" unique_id=1204391923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.811066, -1.4341397, 87.80888)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@442" type="CollisionShape3D" parent="Trunks" unique_id=276222108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.565216, 4.426087, 61.108353)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@443" type="CollisionShape3D" parent="Trunks" unique_id=781829472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -229.97359, 16.985432, 8.20546)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@444" type="CollisionShape3D" parent="Trunks" unique_id=16182519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168.09564, -4.46285, 14.404907)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@445" type="CollisionShape3D" parent="Trunks" unique_id=1665896683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130.47655, 10.510637, -102.33137)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@446" type="CollisionShape3D" parent="Trunks" unique_id=1675447383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -186.6288, 6.6809473, 64.609634)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@447" type="CollisionShape3D" parent="Trunks" unique_id=178425705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.77089, 8.023002, 59.95363)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@448" type="CollisionShape3D" parent="Trunks" unique_id=215796876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.341248, 5.4897785, 46.836227)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@449" type="CollisionShape3D" parent="Trunks" unique_id=750130292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.399353, 4.381702, -51.183212)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@450" type="CollisionShape3D" parent="Trunks" unique_id=1533780983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -219.66203, 22.212694, -84.90207)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@451" type="CollisionShape3D" parent="Trunks" unique_id=1370819829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.169647, 6.281066, -89.60077)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@452" type="CollisionShape3D" parent="Trunks" unique_id=949273042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.049774, 16.459084, -119.270515)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@453" type="CollisionShape3D" parent="Trunks" unique_id=512565836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -157.8628, 10.078749, -47.856247)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@454" type="CollisionShape3D" parent="Trunks" unique_id=518942771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.290558, 3.3690414, -44.505287)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@455" type="CollisionShape3D" parent="Trunks" unique_id=978279977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.38077, 3.0634465, 89.867004)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@456" type="CollisionShape3D" parent="Trunks" unique_id=567102222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.695953, 0.5434556, -34.27855)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@457" type="CollisionShape3D" parent="Trunks" unique_id=979111210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.29523, 16.377108, -90.47235)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@458" type="CollisionShape3D" parent="Trunks" unique_id=110293131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.79433, 12.736383, -108.262115)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@459" type="CollisionShape3D" parent="Trunks" unique_id=2091319882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.831696, 1.6561091, 23.477219)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@460" type="CollisionShape3D" parent="Trunks" unique_id=1872126342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -155.2684, 2.504819, 58.235474)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@461" type="CollisionShape3D" parent="Trunks" unique_id=1561548431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -194.78741, 8.696232, -55.292015)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@462" type="CollisionShape3D" parent="Trunks" unique_id=798760765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.36972, 2.8334706, 66.93173)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@463" type="CollisionShape3D" parent="Trunks" unique_id=1831878441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.25809, 13.901827, -97.63692)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@464" type="CollisionShape3D" parent="Trunks" unique_id=734357643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -191.30405, 8.261747, 61.48703)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@465" type="CollisionShape3D" parent="Trunks" unique_id=1684894223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -152.54765, 12.45364, -105.274925)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@466" type="CollisionShape3D" parent="Trunks" unique_id=1196730624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -247.31357, 15.192659, 59.925842)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@467" type="CollisionShape3D" parent="Trunks" unique_id=2040975894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.941559, 3.275312, -39.09388)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@468" type="CollisionShape3D" parent="Trunks" unique_id=727694667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.299667, 2.495627, -40.992844)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@469" type="CollisionShape3D" parent="Trunks" unique_id=694746778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.14853, 1.4206636, 11.817368)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@470" type="CollisionShape3D" parent="Trunks" unique_id=628171607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -174.44098, 10.559513, -104.11795)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@471" type="CollisionShape3D" parent="Trunks" unique_id=878188285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230.5696, 18.434786, -29.719612)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@472" type="CollisionShape3D" parent="Trunks" unique_id=1086417401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.73564, -0.35796595, -67.08442)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@473" type="CollisionShape3D" parent="Trunks" unique_id=796836613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.21716, 12.098088, -115.00835)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@474" type="CollisionShape3D" parent="Trunks" unique_id=99671509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.03693, 7.2143865, -86.25109)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@475" type="CollisionShape3D" parent="Trunks" unique_id=74207562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.01712, 1.3208272, 0.12844849)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@476" type="CollisionShape3D" parent="Trunks" unique_id=1721211697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.7386, 12.738248, 16.236816)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@477" type="CollisionShape3D" parent="Trunks" unique_id=294048815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98.77687, 1.8170309, 4.014221)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@478" type="CollisionShape3D" parent="Trunks" unique_id=14252003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124.7583, 8.179144, 52.943115)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@479" type="CollisionShape3D" parent="Trunks" unique_id=875959731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -174.08505, -0.60679245, 82.4229)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@480" type="CollisionShape3D" parent="Trunks" unique_id=91427587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.49498, 13.275436, -120.20489)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@481" type="CollisionShape3D" parent="Trunks" unique_id=460137683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.47304, 9.404564, 47.538834)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@482" type="CollisionShape3D" parent="Trunks" unique_id=763247093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.525513, 6.3392634, 21.7798)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@483" type="CollisionShape3D" parent="Trunks" unique_id=1392783742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -197.84805, 27.78749, 120.41377)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@484" type="CollisionShape3D" parent="Trunks" unique_id=1998158763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.266663, 3.8248227, -41.94374)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@485" type="CollisionShape3D" parent="Trunks" unique_id=177131400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.593582, 1.0911658, -7.5610275)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@486" type="CollisionShape3D" parent="Trunks" unique_id=1379483491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -155.21979, 10.035631, -89.75009)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@487" type="CollisionShape3D" parent="Trunks" unique_id=45372955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.83447, 15.874469, -117.31856)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@488" type="CollisionShape3D" parent="Trunks" unique_id=585324860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.859085, 8.872145, -92.781784)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@489" type="CollisionShape3D" parent="Trunks" unique_id=1235856954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.614334, -0.8712616, -48.935143)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@490" type="CollisionShape3D" parent="Trunks" unique_id=1680697834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -238.61066, 26.535292, -79.10979)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@491" type="CollisionShape3D" parent="Trunks" unique_id=160666610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.46257, 2.6237736, 84.37964)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@492" type="CollisionShape3D" parent="Trunks" unique_id=85915701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.33368, 15.93085, 116.205246)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@493" type="CollisionShape3D" parent="Trunks" unique_id=1133836347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.07716, -6.0522146, -24.442894)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@494" type="CollisionShape3D" parent="Trunks" unique_id=796878486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.41658, 5.579653, -74.46603)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@495" type="CollisionShape3D" parent="Trunks" unique_id=632080112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -241.41414, 20.865585, 8.992004)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@496" type="CollisionShape3D" parent="Trunks" unique_id=1583694003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -228.62018, 18.36044, -41.871986)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@497" type="CollisionShape3D" parent="Trunks" unique_id=985642093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.77199, 8.516513, 56.760956)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@498" type="CollisionShape3D" parent="Trunks" unique_id=1003275365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.9633, 6.015753, 77.35123)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@499" type="CollisionShape3D" parent="Trunks" unique_id=894259502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -224.35611, 17.773182, -23.790817)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@500" type="CollisionShape3D" parent="Trunks" unique_id=2086219502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.21283, 22.201302, 116.981674)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@501" type="CollisionShape3D" parent="Trunks" unique_id=2142144346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -244.93555, 26.549215, -82.80861)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@502" type="CollisionShape3D" parent="Trunks" unique_id=191238281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.608505, 5.3487477, 63.50273)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@503" type="CollisionShape3D" parent="Trunks" unique_id=241134592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.23178, 10.501112, 77.01369)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@504" type="CollisionShape3D" parent="Trunks" unique_id=1678766169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.68726, 9.743792, -47.001762)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@505" type="CollisionShape3D" parent="Trunks" unique_id=500248814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -176.65903, 2.7818305, 42.82312)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@506" type="CollisionShape3D" parent="Trunks" unique_id=1445712738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -188.7307, 17.766514, 104.36922)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@507" type="CollisionShape3D" parent="Trunks" unique_id=1109902068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.95201, -1.9464502, -29.992699)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@508" type="CollisionShape3D" parent="Trunks" unique_id=1621978190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.1288, -1.0771728, 58.59482)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@509" type="CollisionShape3D" parent="Trunks" unique_id=151639915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92.08362, 11.954455, 117.27379)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@510" type="CollisionShape3D" parent="Trunks" unique_id=1504561501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.889893, 2.6991892, 76.98509)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@511" type="CollisionShape3D" parent="Trunks" unique_id=1783904912]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.99733, 5.8265142, 43.80661)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@512" type="CollisionShape3D" parent="Trunks" unique_id=1090238105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.882935, 5.5084863, -64.074524)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@513" type="CollisionShape3D" parent="Trunks" unique_id=1507824101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.11546, 8.201414, -83.31857)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@514" type="CollisionShape3D" parent="Trunks" unique_id=1245700167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.7923, 4.289054, -70.486084)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@515" type="CollisionShape3D" parent="Trunks" unique_id=547606767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.59616, 10.350216, 73.92334)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@516" type="CollisionShape3D" parent="Trunks" unique_id=1851831870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.32892, 4.58686, 37.64975)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@517" type="CollisionShape3D" parent="Trunks" unique_id=827371062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.809601, 3.6845942, -38.38707)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@518" type="CollisionShape3D" parent="Trunks" unique_id=1977131477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -193.52428, 7.735843, -61.755833)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@519" type="CollisionShape3D" parent="Trunks" unique_id=1527979017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -242.41927, 24.40885, -7.042221)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@520" type="CollisionShape3D" parent="Trunks" unique_id=326381558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -227.56978, 18.759678, 93.636765)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@521" type="CollisionShape3D" parent="Trunks" unique_id=1478606593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -114.58931, -4.5697575, -43.686523)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@522" type="CollisionShape3D" parent="Trunks" unique_id=1196871703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -131.76743, 6.557074, 1.6668777)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@523" type="CollisionShape3D" parent="Trunks" unique_id=363637363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.068817, -2.1985025, -35.754013)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@524" type="CollisionShape3D" parent="Trunks" unique_id=599285802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -234.19746, 21.632013, -9.77845)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@525" type="CollisionShape3D" parent="Trunks" unique_id=2097432472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -231.30475, 20.353315, 96.49652)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@526" type="CollisionShape3D" parent="Trunks" unique_id=1599980020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -223.57909, 8.960937, 53.57248)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@527" type="CollisionShape3D" parent="Trunks" unique_id=1072226213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.598434, 6.7348394, -85.69234)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@528" type="CollisionShape3D" parent="Trunks" unique_id=1704146250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99.58234, 16.94832, -97.958855)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@529" type="CollisionShape3D" parent="Trunks" unique_id=1539637018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.844986, 4.084244, -45.865395)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@530" type="CollisionShape3D" parent="Trunks" unique_id=490843326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -194.94376, 10.531773, 70.17876)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@531" type="CollisionShape3D" parent="Trunks" unique_id=551958064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.065384, 4.7565546, 52.867706)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@532" type="CollisionShape3D" parent="Trunks" unique_id=359131210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.737335, 6.5240993, 92.58629)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@533" type="CollisionShape3D" parent="Trunks" unique_id=2134351420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.411118, 10.361757, -97.68205)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@534" type="CollisionShape3D" parent="Trunks" unique_id=356247120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -231.4413, 20.332819, -5.723564)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@535" type="CollisionShape3D" parent="Trunks" unique_id=1499651466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.6456, -3.292674, 24.1707)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@536" type="CollisionShape3D" parent="Trunks" unique_id=1903310712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.68652, 6.5043325, 58.22046)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@537" type="CollisionShape3D" parent="Trunks" unique_id=1949525066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -160.08286, 5.5931726, -81.57412)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@538" type="CollisionShape3D" parent="Trunks" unique_id=1725554113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -207.09769, 9.159626, -48.4364)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@539" type="CollisionShape3D" parent="Trunks" unique_id=406527309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.55246, 13.653119, 74.456696)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@540" type="CollisionShape3D" parent="Trunks" unique_id=494896850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185.59235, 4.225951, -84.73054)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@541" type="CollisionShape3D" parent="Trunks" unique_id=835798943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -97.36847, 10.703792, -77.828186)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@542" type="CollisionShape3D" parent="Trunks" unique_id=853688368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -198.85262, 5.737484, -77.495316)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@543" type="CollisionShape3D" parent="Trunks" unique_id=375715550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.126938, 13.263831, 110.69528)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@544" type="CollisionShape3D" parent="Trunks" unique_id=1592366810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.962006, 11.355038, 99.19148)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@545" type="CollisionShape3D" parent="Trunks" unique_id=2112457882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -156.81082, -3.0973425, 9.626709)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@546" type="CollisionShape3D" parent="Trunks" unique_id=1669353088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.063156, 12.025407, -106.18821)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@547" type="CollisionShape3D" parent="Trunks" unique_id=891605937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -190.86473, 12.804102, 90.426254)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@548" type="CollisionShape3D" parent="Trunks" unique_id=364781621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -185.80743, -0.18706703, 15.148651)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@549" type="CollisionShape3D" parent="Trunks" unique_id=631425293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -124.900795, 9.374172, -22.759483)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@550" type="CollisionShape3D" parent="Trunks" unique_id=846982168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -249.73483, 15.547606, 65.19313)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@551" type="CollisionShape3D" parent="Trunks" unique_id=1745426015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -113.4884, 6.677211, 55.904785)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@552" type="CollisionShape3D" parent="Trunks" unique_id=331995707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.74457, 2.7759814, -69.08501)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@553" type="CollisionShape3D" parent="Trunks" unique_id=1935070486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -230.43776, 40.459908, -119.65575)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@554" type="CollisionShape3D" parent="Trunks" unique_id=1325248628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.462967, 8.618206, -99.44201)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@555" type="CollisionShape3D" parent="Trunks" unique_id=1739510647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.50308, -2.6513424, -31.62024)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@556" type="CollisionShape3D" parent="Trunks" unique_id=1194295562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.104523, 18.252327, 118.81741)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@557" type="CollisionShape3D" parent="Trunks" unique_id=748775732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93.60153, 2.1121652, 8.00827)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@558" type="CollisionShape3D" parent="Trunks" unique_id=848699256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.62195, 12.811253, -121.06327)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@559" type="CollisionShape3D" parent="Trunks" unique_id=629407537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.58711, 11.517243, 60.660126)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@560" type="CollisionShape3D" parent="Trunks" unique_id=308171085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.70941, 9.36462, 84.378525)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@561" type="CollisionShape3D" parent="Trunks" unique_id=1899475043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -152.93756, 14.620366, 115.385284)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@562" type="CollisionShape3D" parent="Trunks" unique_id=1170748418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -206.8989, 10.316139, 77.9229)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@563" type="CollisionShape3D" parent="Trunks" unique_id=1901985971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3366394, 6.986374, 92.11754)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@564" type="CollisionShape3D" parent="Trunks" unique_id=1573229896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.785767, 1.835706, 75.5849)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@565" type="CollisionShape3D" parent="Trunks" unique_id=118023762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -130.35164, -1.6652641, 85.81093)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@566" type="CollisionShape3D" parent="Trunks" unique_id=268815952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -171.38603, -5.5626135, -0.10424805)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@567" type="CollisionShape3D" parent="Trunks" unique_id=1814322551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.90976, 6.799261, 23.52919)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@568" type="CollisionShape3D" parent="Trunks" unique_id=1406303972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -238.37906, 16.743242, 70.79947)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="@CollisionShape3D@569" type="CollisionShape3D" parent="Trunks" unique_id=1218241858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118.450455, -3.860519, -48.072083)
+shape = SubResource("CylinderShape3D_7ugh6")
+
+[node name="Rocks" type="Node3D" parent="." unique_id=778383515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -146, 0, 0)
+script = ExtResource("3_lw65n")
+global_seed = 12
+keep_static_colliders = true
+modifier_stack = SubResource("Resource_rm22t")
+Performance/use_chunks = true
+Performance/chunk_dimensions = Vector3(15, 15, 15)
+
+[node name="Rock" type="Node3D" parent="Rocks" unique_id=538886192]
+script = ExtResource("9_nvce8")
+visibility_range_end = 130.0
+lod_generate = false
+path = "res://arena/forest/rock.tscn"
+
+[node name="Area" type="Node3D" parent="Rocks" unique_id=719398192]
+script = ExtResource("10_hvwqm")
+shape = SubResource("Resource_7jmur")
+
+[node name="Path0" type="Node3D" parent="Rocks" unique_id=164350315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 21.52437)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_cvmyd")
+
+[node name="Path1" type="Node3D" parent="Rocks" unique_id=752193312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 27.863756)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_xqghj")
+
+[node name="Path2" type="Node3D" parent="Rocks" unique_id=1599962977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 34.730682)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_fk7a7")
+
+[node name="Path3" type="Node3D" parent="Rocks" unique_id=1446902760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 36.80369)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_hw5ec")
+
+[node name="Path4" type="Node3D" parent="Rocks" unique_id=63462573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 36.779747)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_t1ddb")
+
+[node name="Path5" type="Node3D" parent="Rocks" unique_id=780922046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 34.943634)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_bcy1s")
+
+[node name="Path6" type="Node3D" parent="Rocks" unique_id=2106601581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 31.367517)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_xswp8")
+
+[node name="Path7" type="Node3D" parent="Rocks" unique_id=804283385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 0, 26.266897)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_kkton")
+
+[node name="Path8" type="Node3D" parent="Rocks" unique_id=2029179622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 19.982841)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_8x7js")
+
+[node name="Path9" type="Node3D" parent="Rocks" unique_id=979962537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 12.953906)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_glv36")
+
+[node name="Path10" type="Node3D" parent="Rocks" unique_id=1606554744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 5.6800036)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_3qnca")
+
+[node name="Path11" type="Node3D" parent="Rocks" unique_id=1486568405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, -1.3187755)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_4dqud")
+
+[node name="Path12" type="Node3D" parent="Rocks" unique_id=1108134520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -7.545004)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_7aai4")
+
+[node name="Path13" type="Node3D" parent="Rocks" unique_id=898712252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.56489)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_qgl8s")
+
+[node name="Path14" type="Node3D" parent="Rocks" unique_id=1130523373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -16.044012)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_06gqw")
+
+[node name="Path15" type="Node3D" parent="Rocks" unique_id=2032862961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -17.774862)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_anfi6")
+
+[node name="Path16" type="Node3D" parent="Rocks" unique_id=2124796839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -17.693947)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_4tgga")
+
+[node name="Path17" type="Node3D" parent="Rocks" unique_id=822403405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 0, -15.887008)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_rvpg5")
+
+[node name="Path18" type="Node3D" parent="Rocks" unique_id=1451758724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -12.581964)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_ekvxy")
+
+[node name="Path19" type="Node3D" parent="Rocks" unique_id=1312884381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 0, -8.130135)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_r0vll")
+
+[node name="Path20" type="Node3D" parent="Rocks" unique_id=1704796112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, -2.9773068)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_mbku6")
+
+[node name="Path21" type="Node3D" parent="Rocks" unique_id=236484930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, 2.3729925)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_ydnum")
+
+[node name="Path22" type="Node3D" parent="Rocks" unique_id=242618114]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 7.4009695)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_erxty")
+
+[node name="Path23" type="Node3D" parent="Rocks" unique_id=2143761264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, 11.613381)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_yttkp")
+
+[node name="Path24" type="Node3D" parent="Rocks" unique_id=1795880521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, 14.584165)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_xxir8")
+
+[node name="Path25" type="Node3D" parent="Rocks" unique_id=1418041902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 0, 15.9895315)
+script = ExtResource("10_hvwqm")
+negative = true
+shape = SubResource("Resource_apipv")
+
+[node name="Edges" type="StaticBody3D" parent="." unique_id=1887878657]
+
+[node name="@CollisionShape3D@570" type="CollisionShape3D" parent="Edges" unique_id=1774348407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -252, 30, 0)
+shape = SubResource("BoxShape3D_orowu")
+
+[node name="@CollisionShape3D@571" type="CollisionShape3D" parent="Edges" unique_id=379016508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 30, 124)
+shape = SubResource("BoxShape3D_4in3v")
+
+[node name="@CollisionShape3D@572" type="CollisionShape3D" parent="Edges" unique_id=1947330295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 30, -124)
+shape = SubResource("BoxShape3D_w6vdn")
+
+[node name="@CollisionShape3D@573" type="CollisionShape3D" parent="Edges" unique_id=1749762037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 30, 79)
+shape = SubResource("BoxShape3D_s16wl")
+
+[node name="@CollisionShape3D@574" type="CollisionShape3D" parent="Edges" unique_id=1184407534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 30, -79)
+shape = SubResource("BoxShape3D_7mf4b")

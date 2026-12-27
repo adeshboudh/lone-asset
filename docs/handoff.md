@@ -5,7 +5,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Handoff and progress
 
-Last updated: 2026-12-26. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
+Last updated: 2026-12-28. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
 
 ## Status
 
@@ -18,6 +18,26 @@ Low stance removed (developer decision, 2026-12-22, same state): guns always res
 Bullets (2026-12-22, same state): gun rays now also hit the `characters` layer (the sandbox mask 93 left it out, so shots passed through guards) and skip the player's own body; set once in `WeaponRig._ready`.
 
 Mouse sensitivity (2026-12-22, same state): it is a typed number in Settings > Controls: 1.0 = standard = 0.022 degrees per raw mouse count (`SettingsRules`), range 0.01-20, one value for hip, aim and scope, independent of window size. The old slider and "Invert vertical look" were never applied after the rehost; both work now. The setting is stored as `mouse_sensitivity`; the old `sensitivity` value is ignored.
+
+Reloading and keys (2026-12-27, waiting for a playtest): a gun whose magazine and chamber are empty reloads by itself when a spare magazine is left; bolt guns and the shotgun chamber the next round after each shot, and load rounds by themselves when empty. R tops up a bolt gun or the shotgun until it is full; R or fire stops the loading. `GameData.isReloading` now lasts for the whole magazine reload (it was cleared at once), so the gun lowers and aims again afterwards; working a bolt or pump does not set it, so snipers stay in the scope. Decision: `ReloadRules`; delays: `data/weapons/reload.tres`; tests: `test_reload_rules.gd`, `test_auto_reload.gd`. Use is now F (was G) and fire mode X (was F). Reserved for later (developer decision): B for binoculars, T for thermal vision; the laser is on T until then and has to move. The actions `prepare`, `insert`, `binoculars`, `zoom_in` and `zoom_out` are gone.
+
+Forest test (2026-12-27, waiting for a playtest): the door marked FOREST TEST in the training course's west wall, 8 m from the start, opens onto a 256 x 256 m test area (`arena/forest/`): Terrain3D land with a path, 420 firs made with Cosmo Tree Gen (two meshes and a flat picture far away), grass, and 130 rocks placed by ProtonScatter. `ForestGate` loads it when the door first opens (about 1 s) and hides it when the door is shut and the player is inside. `arena/forest/build_forest.gd` makes everything and overwrites hand edits. Known gaps: no guards or navigation outside, and light volumes and the mission ignore it. Terrain3D needs `collision_mode` FULL_GAME, or the ground is only solid near the player.
+
+Crosshair (2026-12-27, waiting for a playtest): a plus instead of a dot. Its gap covers where a shot can land from the hip: the drift of the gun for the current way of moving, plus recoil and turning as they happen (`HudRules.crosshair_gap`, numbers under Crosshair in `data/ui/hud.tres`). Bullets themselves are unchanged. Within a few metres shots land a little further off, because the muzzle sits beside the eye.
+
+Vision and world research (2026-12-27, waiting for the developer's answers): story, operation rules and the first base are in `docs/design/game-vision.md` (open questions in its section 7); tools and assets are in `docs/design/world-tools-and-assets.md`. Nothing from that list is installed in the game. Terrain3D and ProtonScatter were tested in a separate project (section 6 there): both work, but a small forest scene ran at 26 to 38 fps on the laptop, so trees need levels of detail and the minimum computer must be decided.
+
+Empty gun and casing sounds (2026-12-27, waiting for a playtest): the trigger on an empty or jammed gun clicks (`WeaponRig.PlayDryFire`; separate sounds for rifles, pistols and SMGs, and bolt guns with the shotgun, in `audio/effects/dry_fire/`), and the M28 and M28 MOD drop their casing when the bolt works (`clip_events` in their rigs; it was empty). On hard ground rifle, pistol and shotgun casings have their own sounds (`*_Concrete` in `audio/effects/casings/`). These sounds were generated with ElevenLabs; check that the plan used allows a commercial release.
+
+Pace (2026-12-27, waiting for a playtest): movement, stance, lean, gun poses and reloads are faster, all in `data/player/pace.tres` (walk 3.2, sprint 6.0, crouch 1.6 m/s; reload clips and their sounds x1.2). Gun poses, aiming included, follow a critically damped spring (`AdsRules.spring_vector`): they ease in and out. Head bob, gun bob and footsteps follow the speed (`PaceRules.step_rate`). `WeaponRig` advances its AnimationTree itself. Guards run at 5.2 and search at 2.4 m/s to keep up.
+
+Ammo that counts (2026-12-27, waiting for a playtest): EQUIP on the Tab screen no longer refills. The same gun keeps its exact state; another gun gets the share of its full kit that the old one has left (`Loadout.equip(..., keep_ammo)`, `AmmoRules`). Spare magazines keep their own rounds (`WeaponRig.magazines`, also in checkpoints as the optional key `magazines`): a reload takes the fullest one and puts the old one back, and R does nothing when no spare has more rounds. The HUD shows how full each spare is. Bolt guns do 110 damage, one torso hit for a 100 health guard. Starting spares: `data/weapons/reload.tres`.
+
+Esc key (2026-12-27, waiting for a playtest): Esc pauses, resumes from the pause menu, and closes the top screen first (Settings returns to the menu below it, the loadout returns to play). `Game._unhandled_input` handles pause and resume; a screen on top takes the key in its own `_input`. The end screen ignores Esc. Tests: `test_escape_key.gd`.
+
+Gun position (2026-12-27, waiting for a playtest): a gun that is not aimed sits further right, lower and slightly further away, so the centre of the view stays clear. One offset for all guns, `hip_offset` in `data/weapons/gun_pose.tres`, is added to each gun's `highPosition` in `Handling.gd`; aimed, canted and wall poses do not use it.
+
+Inspect removed (developer decision, 2026-12-27): no `inspect`, `weapon_high` or `weapon_low` actions, no `isInspecting` flag. The rig scenes still hold the unused inspect clips and states (generated by the gun tools); nothing can start them.
 
 Reconnected gameplay links (2026-12-26, `feat/hud-and-gameplay-links`, waiting for a playtest), pinned by `test_combat_feedback.gd`: the player starts at (-22, 20) behind the south-west wall (the old start was in guard A's view and an idle player died in about 9 s); footsteps and landings make noise for guards; shots carry the shooter, so kills count and guards know who hit them; `SandboxExposureBridge.shooter_of` now finds the player in `core.tscn` (it returned the gun, so muzzle flash never exposed the player); `ImpactEffects` shows holes, chips, puffs and sounds; `MinHud` has the use prompt with hold bar, hit marker, hurt flash and an arc toward the shooter; range dummies take damage again; the key list is a 15 s hint plus Settings > Controls. Stealth is harder than before because of the noise and flash links: tune in `data/noise/noise_profiles.tres`.
 

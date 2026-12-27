@@ -118,7 +118,6 @@ var knife = false
 var grenade1 = false
 var grenade2 = false
 var weaponAction: String
-var inspectPosition = 1
 var firemode = 1
 var jammed = false
 var PIP = false
@@ -150,7 +149,6 @@ var isCanted = false
 var isFiring = false
 var isColliding = false
 var isReloading = false
-var isInspecting = false
 var isInserting = false
 var isChecking = false
 var isClearing = false
@@ -279,7 +277,6 @@ func Reset():
 	grenade1 = false
 	grenade2 = false
 	weaponAction = ""
-	inspectPosition = 1
 	firemode = 1
 	jammed = false
 	PIP = false
@@ -307,7 +304,6 @@ func Reset():
 	isFiring = false
 	isColliding = false
 	isReloading = false
-	isInspecting = false
 	isInserting = false
 	isChecking = false
 	isClearing = false

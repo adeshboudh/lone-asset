@@ -66,3 +66,19 @@ func test_marker_stays_on_the_target_or_slides_to_its_edge() -> void:
 	# Behind the camera the projection is mirrored: a point on the left means the target is to the right.
 	assert_vector(HudRules.marker_point(Vector2(500, 500), true, AREA)).is_equal_approx(Vector2(1820, 500), Vector2.ONE)
 	assert_vector(HudRules.marker_point(AREA.get_center(), true, AREA)).is_equal_approx(Vector2(960, 900), Vector2.ONE)
+
+
+func test_crosshair_opens_at_once_and_eases_shut() -> void:
+	var settings: HudSettings = HudSettings.new()
+	assert_float(HudRules.crosshair_gap(0.0, 0.0, settings, 0.016)).is_equal(settings.cross_min_gap)
+	var open: float = HudRules.crosshair_gap(5.0, 40.0, settings, 0.016)
+	assert_float(open).is_equal(settings.cross_min_gap + 40.0)
+	var closing: float = HudRules.crosshair_gap(open, 0.0, settings, 0.016)
+	assert_float(closing).is_between(settings.cross_min_gap + 0.1, open - 0.1)
+	assert_float(HudRules.crosshair_gap(5.0, 9999.0, settings, 0.016)).is_equal(settings.cross_max_gap)
+
+
+func test_an_angle_becomes_pixels_on_the_screen() -> void:
+	# Half the field of view is half the screen height.
+	assert_float(HudRules.angle_to_pixels(deg_to_rad(35.0), deg_to_rad(70.0), 1080.0)).is_equal_approx(540.0, 0.01)
+	assert_float(HudRules.angle_to_pixels(0.0, deg_to_rad(70.0), 1080.0)).is_equal(0.0)

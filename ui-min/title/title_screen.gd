@@ -7,8 +7,8 @@ const MISSION: MissionDefinition = preload("res://data/missions/m1_prototype.tre
 const TIPS: PackedStringArray = [
 	"Use cover and the dark: guards react to light, noise and what they see.",
 	"Crouch to move quietly. Doors and walls muffle sound.",
-	"Tab opens the loadout. Equipping a gun refills it from the sandbox reserve.",
-	"A tactical reload keeps the round in the chamber.",
+	"Tab opens the loadout. Changing guns does not refill your ammo.",
+	"Reloading early keeps the rounds left in the old magazine.",
 	"Scoped optics render picture-in-picture; pausing drops the scope picture.",
 ]
 

@@ -11,7 +11,7 @@ The project name is:
 
 The player downloads a zip, unzips it and runs the game; no installer. (Milestone 1 started as a browser game; on 2026-11-02 the project moved to desktop only for better graphics and performance. See Section 36.)
 
-This document describes the technical and gameplay direction only. Story, characters, narrative, dialogue, and specific missions are intentionally excluded.
+This document describes the technical and gameplay direction only. Story, characters and the operations are in [game-vision.md](game-vision.md); tools and assets for the world are in [world-tools-and-assets.md](world-tools-and-assets.md).
 
 The project is **open source** and built with a **zero budget**: free and open-source tools only, and every third-party asset recorded in the licence ledger (see [Milestone 1 technical design](m1-technical-design.md), §17.4).
 

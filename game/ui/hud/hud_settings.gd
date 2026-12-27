@@ -2,6 +2,17 @@ class_name HudSettings
 extends Resource
 ## Tunable numbers of the in-game HUD (data/ui/hud.tres). Pixels are 1080p pixels.
 
+@export_group("Crosshair")
+## Smallest space between the centre and each line.
+@export var cross_min_gap: float = 5.0
+@export var cross_max_gap: float = 110.0
+@export var cross_length: float = 10.0
+@export var cross_width: float = 2.0
+## The cross opens at once and closes this fast (1/s).
+@export var cross_close_rate: float = 12.0
+## How much of the gun's drift strength the barrel really wanders (it seldom goes further).
+@export var cross_drift_reach: float = 0.5
+
 @export_group("Stealth arcs")
 ## A guard below this suspicion (0-100) shows no arc.
 @export var min_suspicion: float = 3.0

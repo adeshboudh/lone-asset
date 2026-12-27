@@ -48,3 +48,17 @@ static func spring_step(value: float, velocity: float, target: float, omega: flo
 		x += v * dt
 		left -= dt
 	return [x, v]
+
+
+## The same spring for a position or a rotation, critically damped: eases in and out and never overshoots.
+## Returns [value, velocity].
+static func spring_vector(value: Vector3, velocity: Vector3, target: Vector3, omega: float, delta: float) -> Array[Vector3]:
+	var x: Vector3 = value
+	var v: Vector3 = velocity
+	var left: float = delta
+	while left > 0.0:
+		var dt: float = minf(left, MAX_STEP_S)
+		v += (omega * omega * (target - x) - 2.0 * omega * v) * dt
+		x += v * dt
+		left -= dt
+	return [x, v]

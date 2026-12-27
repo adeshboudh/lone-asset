@@ -37,6 +37,11 @@ var headbobIndex = 0.0
 var headbobIntensity = 0.0
 var headbobVector = Vector2.ZERO
 var bobLerpSpeed = 5.0
+# LONE-ASSET: the gun bobs in step with the head at the speeds of data/player/pace.tres.
+var pace: PaceSettings = preload("res://data/player/pace.tres")
+var walkRate := PaceRules.step_rate(pace.walk_speed, PaceRules.ANIMATED_WALK)
+var sprintRate := PaceRules.step_rate(pace.sprint_speed, PaceRules.ANIMATED_SPRINT)
+var crouchRate := PaceRules.step_rate(pace.crouch_speed, PaceRules.ANIMATED_CROUCH)
 
 
 # armMultiplier grows when armStamina is low while aiming, making the shake worse.
@@ -53,27 +58,27 @@ func _physics_process(delta):
 
 		if gameData.isAiming && !gameData.isCrouching && !gameData.isRunning:
 			headbobIntensity = 0.004
-			headbobIndex += 10.0 * delta
+			headbobIndex += 10.0 * walkRate * delta
 
 		elif gameData.isAiming && gameData.isCrouching && !gameData.isRunning:
 			headbobIntensity = 0.005
-			headbobIndex += 8.0 * delta
+			headbobIndex += 8.0 * crouchRate * delta
 
 		elif gameData.isAiming && gameData.isRunning:
 			headbobIntensity = 0.01
-			headbobIndex += 15.0 * delta
+			headbobIndex += 15.0 * sprintRate * delta
 
 		elif gameData.isWalking:
 			headbobIntensity = 0.005
-			headbobIndex += 10.0 * delta
+			headbobIndex += 10.0 * walkRate * delta
 
 		elif gameData.isRunning:
 			headbobIntensity = 0.01
-			headbobIndex += 15.0 * delta
+			headbobIndex += 15.0 * sprintRate * delta
 
 		elif gameData.isCrouching:
 			headbobIntensity = 0.005
-			headbobIndex += 8.0 * delta
+			headbobIndex += 8.0 * crouchRate * delta
 
 
 		# Horizontal bob at half the vertical rate makes a figure-eight path; vertical bob is doubled.

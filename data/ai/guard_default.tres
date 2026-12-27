@@ -5,6 +5,9 @@
 
 [resource]
 script = ExtResource("1_profile")
+run_speed = 5.2
+investigate_speed = 2.4
+search_speed = 2.4
 weapon = ExtResource("2_weapon")
 drop_magazine = null
 drop_ammo = null

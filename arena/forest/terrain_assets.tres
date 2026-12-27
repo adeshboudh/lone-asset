@@ -1,0 +1,68 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="PackedScene" path="res://arena/forest/pine_a.tscn" id="1_ft22o"]
+[ext_resource type="PackedScene" path="res://arena/forest/pine_b.tscn" id="2_8wgvi"]
+[ext_resource type="Material" path="res://arena/forest/m_grass.tres" id="3_5o1s0"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_rock_albedo.res" id="4_ntoyf"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_rock_normal.res" id="5_rdiv1"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_needles_albedo.res" id="6_kcnt7"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_needles_normal.res" id="7_l73bn"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_dirt_albedo.res" id="8_m2x25"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_dirt_normal.res" id="9_8hosa"]
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_8no6c"]
+name = "pine_a"
+scene_file = ExtResource("1_ft22o")
+density = 0.01
+last_lod = 2
+last_shadow_lod = 1
+lod0_range = 26.0
+lod1_range = 60.0
+lod2_range = 320.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_luork"]
+name = "pine_b"
+id = 1
+scene_file = ExtResource("2_8wgvi")
+density = 0.017922767
+last_lod = 2
+last_shadow_lod = 1
+lod0_range = 26.0
+lod1_range = 60.0
+lod2_range = 320.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_wnlwg"]
+name = "grass"
+id = 2
+generated_type = 1
+height_offset = 0.28
+density = 10.0
+cast_shadows = 0
+material_override = ExtResource("3_5o1s0")
+generated_size = Vector2(0.9, 0.6)
+last_lod = 0
+last_shadow_lod = 0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_suw3l"]
+name = "rock"
+albedo_texture = ExtResource("4_ntoyf")
+normal_texture = ExtResource("5_rdiv1")
+uv_scale = 0.12
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_xm8ie"]
+name = "needles"
+id = 1
+albedo_texture = ExtResource("6_kcnt7")
+normal_texture = ExtResource("7_l73bn")
+uv_scale = 0.3
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_3hp04"]
+name = "dirt"
+id = 2
+albedo_texture = ExtResource("8_m2x25")
+normal_texture = ExtResource("9_8hosa")
+uv_scale = 0.2
+
+[resource]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_8no6c"), SubResource("Terrain3DMeshAsset_luork"), SubResource("Terrain3DMeshAsset_wnlwg")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_suw3l"), SubResource("Terrain3DTextureAsset_xm8ie"), SubResource("Terrain3DTextureAsset_3hp04")])

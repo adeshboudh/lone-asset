@@ -41,6 +41,12 @@
 [ext_resource type="Resource" path="res://audio/effects/casings/Shell_Hard.tres" id="31"]
 [ext_resource type="Resource" path="res://audio/effects/casings/Shell_Soft.tres" id="32"]
 [ext_resource type="Resource" path="res://audio/effects/malfunctions/Malfunction.tres" id="33"]
+[ext_resource type="Resource" path="res://audio/effects/dry_fire/Dry_Fire_Rifle.tres" id="dryFireRifle"]
+[ext_resource type="Resource" path="res://audio/effects/dry_fire/Dry_Fire_Pistol.tres" id="dryFirePistol"]
+[ext_resource type="Resource" path="res://audio/effects/dry_fire/Dry_Fire_Bolt.tres" id="dryFireBolt"]
+[ext_resource type="Resource" path="res://audio/effects/casings/Casing_Rifle_Concrete.tres" id="casingRifleConcrete"]
+[ext_resource type="Resource" path="res://audio/effects/casings/Casing_Pistol_Concrete.tres" id="casingPistolConcrete"]
+[ext_resource type="Resource" path="res://audio/effects/casings/Shell_Concrete.tres" id="shellConcrete"]
 [ext_resource type="Resource" path="res://audio/effects/malfunctions/Malfunction_Clear_Pistol.tres" id="34"]
 [ext_resource type="Resource" path="res://audio/effects/malfunctions/Malfunction_Clear_Rifle.tres" id="35"]
 [ext_resource type="Resource" path="res://audio/effects/water/Swim_Submerged.tres" id="36"]
@@ -82,6 +88,12 @@ casingWood = ExtResource("30")
 shellHard = ExtResource("31")
 shellSoft = ExtResource("32")
 malfunction = ExtResource("33")
+dryFireRifle = ExtResource("dryFireRifle")
+dryFirePistol = ExtResource("dryFirePistol")
+dryFireBolt = ExtResource("dryFireBolt")
+casingRifleConcrete = ExtResource("casingRifleConcrete")
+casingPistolConcrete = ExtResource("casingPistolConcrete")
+shellConcrete = ExtResource("shellConcrete")
 malfunctionClearPistol = ExtResource("34")
 malfunctionClearRifle = ExtResource("35")
 swimSubmerged = ExtResource("36")

@@ -82,6 +82,37 @@ func test_equips_the_picked_gun_and_reopens_on_it() -> void:
 	assert_str(_menu.selection["optic"]).is_equal("Kobra")
 
 
+func test_equip_never_refills() -> void:
+	# The same gun with another sight keeps its exact state.
+	var rig: WeaponRig = _loadout.current_rig
+	rig.slotData.amount = 7
+	rig.slotData.condition = 60
+	rig.magazines = [30, 4]
+	_equip_with("ak12", "Kobra")
+	rig = _loadout.current_rig
+	assert_int(rig.slotData.amount).is_equal(7)
+	assert_int(rig.slotData.condition).is_equal(60)
+	assert_array(rig.magazines).is_equal([30, 4])
+	# 42 of 121 rounds are left: about a third of the kit for any other gun, and the same back again.
+	for id: String in ["mosin", "glock17", "m4a1", "ak12"]:
+		_equip_with(id)
+		rig = _loadout.current_rig
+		assert_int(rig.TotalRounds()).is_equal(floori(42.0 / 121.0 * rig.FullKit() + 0.001))
+	assert_int(rig.TotalRounds()).is_equal(42)
+	# Out of ammo stays out of ammo.
+	rig.SetRounds(0)
+	for id: String in ["mosin", "ak12"]:
+		_equip_with(id)
+		assert_int(_loadout.current_rig.TotalRounds()).is_equal(0)
+
+
+func _equip_with(id: String, optic: String = "") -> void:
+	_menu.open()
+	_menu.selection = {"optic": optic, "muzzle": "", "laser": ""}
+	_menu.select_gun(id)
+	_menu.equip_selected()
+
+
 ## Every gun and attachment has a picture, and the fullest gun fits 1920x1080 inside the 67 px margin.
 func test_every_gun_has_pictures_and_fits_the_screen() -> void:
 	_menu.open()

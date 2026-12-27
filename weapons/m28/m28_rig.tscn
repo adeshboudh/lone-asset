@@ -263,7 +263,7 @@ selector_bone = ""
 back_sight_bone = ""
 front_sight_bone = ""
 ; [clip, time in seconds, WeaponRig method, args] from the original clips' method tracks
-clip_events = []
+clip_events = [["M28_Reload", 0.5, "CasingEject", []]]
 
 ; THE SIX MOTION LAYERS + Holder
 [node name="Handling" type="Node3D" parent="."]

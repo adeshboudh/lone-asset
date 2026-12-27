@@ -89,6 +89,13 @@ func _ready() -> void:
 	UiSounds.wire(self)
 
 
+## Esc closes only this screen, before Game reads the key as "resume". `ui_cancel` and not `pause`: P is also `pause`.
+func _input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed(&"ui_cancel"):
+		close()
+		get_viewport().set_input_as_handled()
+
+
 func open() -> void:
 	visible = true
 	_tabs.current_tab = 0

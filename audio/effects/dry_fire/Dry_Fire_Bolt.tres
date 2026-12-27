@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3]
+
+; SOUND EVENT: the trigger pulled on an empty or jammed gun. Not from the sandbox; see content/LICENSES.md.
+; Used by resources/AudioLibrary.tres, played by scripts/rig/WeaponRig.gd.
+
+[ext_resource type="AudioStream" path="res://audio/effects/dry_fire/Dry_Fire_Bolt_01.wav" id="1"]
+[ext_resource type="AudioStream" path="res://audio/effects/dry_fire/Dry_Fire_Bolt_02.wav" id="2"]
+[ext_resource type="AudioStream" path="res://audio/effects/dry_fire/Dry_Fire_Bolt_03.wav" id="3"]
+[ext_resource type="AudioStream" path="res://audio/effects/dry_fire/Dry_Fire_Bolt_04.wav" id="4"]
+[ext_resource type="Script" path="res://scripts/data/AudioEvent.gd" id="5"]
+
+[resource]
+script = ExtResource("5")
+audioClips = [ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")]
+volume = -8.0
+randomPitch = true

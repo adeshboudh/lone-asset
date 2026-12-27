@@ -35,9 +35,9 @@ func _input(event):
 		relativeInput.y = SettingsRules.look_y(relativeInput.y, gameData.mouseMode == 2)
 
 # _physics_process(): turn the stored mouse movement into a target rotation, ease toward it, then clear the input.
-# Skipped while frozen or inspecting.
+# Skipped while frozen.
 func _physics_process(delta):
-	if gameData.freeze || gameData.isInspecting:
+	if gameData.freeze:
 		return
 
 	# Pick the sway strength by state: scoped ADS > normal ADS > canted aim (rolls instead of turning) > hip.

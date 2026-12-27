@@ -39,9 +39,11 @@ var audioInstance2D = preload("res://resources/AudioInstance2D.tscn")
 
 # Speeds in metres per second. currentSpeed eases toward the one for the current state.
 var currentSpeed = 0.0
-var walkSpeed = 2.5
-var sprintSpeed = 5.0
-var crouchSpeed = 1.0
+# LONE-ASSET: from data/player/pace.tres (the original: 2.5, 5.0 and 1.0).
+var pace: PaceSettings = preload("res://data/player/pace.tres")
+var walkSpeed = pace.walk_speed
+var sprintSpeed = pace.sprint_speed
+var crouchSpeed = pace.crouch_speed
 var swimSpeed = 2.0
 var lerpSpeed = 5.0
 var inertia = 1.0
@@ -217,7 +219,7 @@ func MovementStates(delta):
 			gameData.isCrouching = true
 			gameData.isWalking = false
 			gameData.isRunning = false
-			currentSpeed = lerp(currentSpeed, crouchSpeed, delta * 2.5)
+			currentSpeed = lerp(currentSpeed, crouchSpeed, delta * pace.walk_ease)
 
 
 		else:
@@ -227,14 +229,14 @@ func MovementStates(delta):
 
 
 				if Input.is_action_pressed("sprint"):
-					currentSpeed = lerp(currentSpeed, sprintSpeed, delta * 1.0)
+					currentSpeed = lerp(currentSpeed, sprintSpeed, delta * pace.sprint_ease)
 					gameData.isWalking = false
 					gameData.isRunning = true
 					gameData.isCrouching = false
 
 
 				else:
-					currentSpeed = lerp(currentSpeed, walkSpeed, delta * 2.5)
+					currentSpeed = lerp(currentSpeed, walkSpeed, delta * pace.walk_ease)
 					gameData.isWalking = true
 					gameData.isRunning = false
 					gameData.isCrouching = false
@@ -248,14 +250,14 @@ func MovementStates(delta):
 
 
 				if sprintToggle:
-					currentSpeed = lerp(currentSpeed, sprintSpeed, delta * 1.0)
+					currentSpeed = lerp(currentSpeed, sprintSpeed, delta * pace.sprint_ease)
 					gameData.isRunning = true
 					gameData.isWalking = false
 					gameData.isCrouching = false
 
 
 				else:
-					currentSpeed = lerp(currentSpeed, walkSpeed, delta * 2.5)
+					currentSpeed = lerp(currentSpeed, walkSpeed, delta * pace.walk_ease)
 					gameData.isWalking = true
 					gameData.isRunning = false
 					gameData.isCrouching = false
@@ -278,7 +280,7 @@ func Movement(delta):
 	if is_on_floor():
 		gameData.isGrounded = true
 		velocityMultiplier = 1.0
-		movementDirection = lerp(movementDirection, (transform.basis * Vector3(inputDirection.x, 0, inputDirection.y)).normalized(), delta * lerpSpeed)
+		movementDirection = lerp(movementDirection, (transform.basis * Vector3(inputDirection.x, 0, inputDirection.y)).normalized(), delta * pace.direction_ease)
 
 	else:
 		gameData.isGrounded = false
@@ -348,9 +350,9 @@ func Crouch(delta):
 				crouchCollider.disabled = true
 
 	if gameData.isCrouching:
-		pelvis.position.y = lerp(pelvis.position.y, 0.5, delta * 5.0)
+		pelvis.position.y = lerp(pelvis.position.y, 0.5, delta * pace.stance_ease)
 	else:
-		pelvis.position.y = lerp(pelvis.position.y, 1.0, delta * 5.0)
+		pelvis.position.y = lerp(pelvis.position.y, 1.0, delta * pace.stance_ease)
 
 # Jump(): jump from the floor (not while crouched); uses 10 stamina.
 func Jump(_delta):
@@ -376,13 +378,13 @@ func Headbob(delta):
 
 	if gameData.isWalking:
 		headbobIntensity = headbobWalkIntensity * gameData.headbob
-		headbobIndex += headbobWalkSpeed * delta
+		headbobIndex += headbobWalkSpeed * PaceRules.step_rate(walkSpeed, PaceRules.ANIMATED_WALK) * delta
 	elif gameData.isRunning:
 		headbobIntensity = headbobSprintIntensity * gameData.headbob
-		headbobIndex += headbobSprintSpeed * delta
+		headbobIndex += headbobSprintSpeed * PaceRules.step_rate(sprintSpeed, PaceRules.ANIMATED_SPRINT) * delta
 	elif gameData.isCrouching:
 		headbobIntensity = headbobCrouchIntensity * gameData.headbob
-		headbobIndex += headbobCrouchSpeed * delta
+		headbobIndex += headbobCrouchSpeed * PaceRules.step_rate(crouchSpeed, PaceRules.ANIMATED_CROUCH) * delta
 	elif gameData.isSwimming:
 		headbobIntensity = headbobSwimIntensity * gameData.headbob
 		headbobIndex += headbobSwimSpeed * delta

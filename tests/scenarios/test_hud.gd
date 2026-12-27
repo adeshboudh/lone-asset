@@ -51,7 +51,7 @@ func test_spare_magazines_and_reload_prompt() -> void:
 	rig.slotData.amount = 2
 	assert_str(_hud.ammo_prompt_text()).is_equal("[R]  Reload")
 	var before: int = rig.reserveMagazines
-	rig.GetMagazine(true)
+	rig.GetMagazine(false)  # as after an empty magazine: nothing goes back
 	await _frames(2)
 	assert_int(_hud._spare).is_equal(before - 1)
 	assert_int(_hud._spare_max).is_equal(before)
@@ -68,6 +68,22 @@ func test_marker_moves_to_the_next_objective() -> void:
 	EventBus.interaction_completed.emit(&"terminal_01", _core.controller)
 	await _frames(2)
 	assert_object(_hud._marker_target).is_same(_course.get_node("ExtractionZone"))
+
+
+## The cross covers where a shot can land: steady while standing still, wider with the kick of a shot, then back.
+func test_crosshair_opens_with_recoil() -> void:
+	await _ticks(90)
+	var rested: float = _hud._cross_gap
+	await _ticks(90)
+	assert_float(_hud._cross_gap).is_equal_approx(rested, 2.0)
+	(_course.get("_loadout") as Loadout).current_rig.recoil.ApplyRecoil()
+	var widest: float = 0.0
+	for i: int in 20:
+		await _ticks(1)
+		widest = maxf(widest, _hud._cross_gap)
+	assert_float(widest).is_greater(rested + 3.0)
+	await _ticks(90)
+	assert_float(_hud._cross_gap).is_equal_approx(rested, 2.0)
 
 
 ## Fullest state: a long gun line, a failed bonus, spotted, low ammo.
@@ -99,3 +115,10 @@ func test_everything_stays_inside_the_margin() -> void:
 func _frames(count: int) -> void:
 	for i: int in count:
 		await get_tree().process_frame
+
+
+## Physics ticks: the gun layers move on these, and headless drawing runs much faster.
+func _ticks(count: int) -> void:
+	for i: int in count:
+		await get_tree().physics_frame
+	await get_tree().process_frame

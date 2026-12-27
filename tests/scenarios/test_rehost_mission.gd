@@ -32,7 +32,6 @@ func before_test() -> void:
 	_game_data.set("isFiring", false)
 	_game_data.set("isReloading", false)
 	_game_data.set("isClearing", false)
-	_game_data.set("isInspecting", false)
 	_game_data.set("isChecking", false)
 	_game_data.set("isInserting", false)
 	_game_data.set("firemode", 1)
@@ -124,7 +123,7 @@ func test_checkpoint_restores_jammed_but_clearable() -> void:
 	assert_object(rig1).is_not_null()
 	rig1.slotData.state = "Jammed"
 	rig1.slotData.condition = 5
-	rig1.reserveMagazines = 2
+	rig1.magazines = [30, 11]
 	rig1.reserveAmmo = 47
 	# Snapshot mid-jam-clear: the flag is up, the jam is not yet cleared.
 	_game_data.set("isClearing", true)
@@ -140,6 +139,7 @@ func test_checkpoint_restores_jammed_but_clearable() -> void:
 	assert_str(rig2.slotData.state).is_equal("Jammed")
 	assert_int(rig2.slotData.condition).is_equal(5)
 	assert_int(rig2.reserveMagazines).is_equal(2)
+	assert_array(rig2.magazines).is_equal([30, 11])
 	assert_int(rig2.reserveAmmo).is_equal(47)
 	assert_bool(bool(_game_data.get("isClearing"))).is_false()
 	# Pressing R clears it for real.

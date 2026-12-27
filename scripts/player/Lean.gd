@@ -8,7 +8,7 @@ extends Node3D
 var gameData = preload("res://resources/GameData.tres")
 
 
-var leanSpeed = 5.0
+var leanSpeed: float = (load("res://data/player/pace.tres") as PaceSettings).lean_ease  # LONE-ASSET: was 5.0
 var leanAngle = 15.0
 var leanOffset = 0.2
 

@@ -52,8 +52,13 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Esc: pauses the game, and resumes it from the pause menu. A screen on top (settings, loadout) takes the
+	# key first in its own _input() and closes itself.
 	if event.is_action_pressed(&"pause"):
-		pause()
+		if state == GameStateMachine.State.PAUSED:
+			resume()
+		else:
+			pause()
 		get_viewport().set_input_as_handled()
 
 

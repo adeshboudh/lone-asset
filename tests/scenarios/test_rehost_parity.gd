@@ -28,14 +28,13 @@ var _game_data: Resource
 
 func before_test() -> void:
 	_game_data = load("res://resources/GameData.tres")
-	# At rest: no aim, run, reload, check, inspect or freeze, so
+	# At rest: no aim, run, reload, check or freeze, so
 	# WeaponHandling() holds the high pose (Handling.gd priority order).
 	_game_data.set("isAiming", false)
 	_game_data.set("isCanted", false)
 	_game_data.set("isRunning", false)
 	_game_data.set("isReloading", false)
 	_game_data.set("isChecking", false)
-	_game_data.set("isInspecting", false)
 	_game_data.set("isClearing", false)
 	_game_data.set("freeze", false)
 
@@ -59,11 +58,23 @@ func test_settled_handling_pose_matches_live_data_pose() -> void:
 	var rig: WeaponRig = await _settle_start_rig()
 	var high_pose: Vector3 = rig.data.get("highPosition")
 	# Expected runtime pose derived FROM THE LIVE DATA (mirrored under the
-	# Manager mount), not from a second literal.
+	# Manager mount), not from a second literal. Every resting gun is also
+	# moved by the shared hip offset, so it covers less of the view.
+	var pose: GunPoseSettings = load("res://data/weapons/gun_pose.tres")
+	high_pose += pose.hip_offset
 	var expected := Vector3(-high_pose.x, high_pose.y, -high_pose.z)
 	var handling: Node3D = rig.get_node("Handling") as Node3D
 	assert_object(handling).is_not_null()
 	assert_vector(handling.position).is_equal_approx(expected, RUNTIME_TOLERANCE)
+
+
+func test_aimed_gun_ignores_the_hip_offset() -> void:
+	var rig: WeaponRig = await _settle_start_rig()
+	var handling: Node3D = rig.get_node("Handling") as Node3D
+	assert_float(absf(handling.position.x)).is_greater(0.05)
+	Input.action_press(&"aim")
+	await _ticks(SETTLE_TICKS)
+	assert_float(handling.position.x).is_equal_approx(0.0, 0.005)
 
 
 func test_rig_scale_and_camera_fov_preserve_apparent_size() -> void:

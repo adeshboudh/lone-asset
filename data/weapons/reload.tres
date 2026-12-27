@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ReloadSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/weapons/reload_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+spare_magazines = 3
+spare_rounds = 60
+auto_reload_delay_s = 0.35
+auto_cycle_delay_s = 0.15

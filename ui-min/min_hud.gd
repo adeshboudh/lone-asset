@@ -3,6 +3,7 @@ extends CanvasLayer
 ## The in-game HUD. Reads the equipped rig's SlotData and spare counters, the shared HP pool, the Mission objectives
 ## and every guard's suspicion each frame, and changes none of them.
 ## Corners: objective top left, health and stance bottom left, rounds and spare magazines bottom right.
+## The plus-shaped crosshair covers where a shot can land: it opens with recoil, turning and running.
 ## Around the screen centre: an arc toward each guard that has noticed something ("?" noticing or searching, "!" has
 ## seen the player), and further out a red arc toward whoever just hit the player.
 ## Decisions are in HudRules, numbers in data/ui/hud.tres.
@@ -11,6 +12,8 @@ const SETTINGS: HudSettings = preload("res://data/ui/hud.tres")
 const PALETTE: UiPalette = preload("res://data/ui/palette.tres")
 const FONT_BOLD: Font = preload("res://content/ui/fonts/Rajdhani-Bold.ttf")
 const MARGIN: int = 67
+## The layer of every gun rig that moves the gun with breathing and tired arms (scripts/rig/Noise.gd).
+const DRIFT_LAYER: NodePath = ^"Handling/Sway/Noise"
 const PIP_SIZE: Vector2 = Vector2(12.0, 30.0)
 ## More spare magazines than this are written as a number.
 const MAX_PIPS: int = 8
@@ -39,12 +42,15 @@ var _vignette: TextureRect
 var _overlay: Control
 
 var _spare: int = 0
+## How full each spare magazine is (0-1), fullest first.
+var _spare_fill: Array[float] = []
 ## Most spare magazines seen with the gun in hand, so used ones stay visible as empty outlines.
 var _spare_max: int = 0
 var _spare_rig: WeaponRig
 ## One per guard that shows an arc: {"alert": HudRules.Alert, "angle": screen angle, "fill": 0-1}.
 var _alerts: Array[Dictionary] = []
 var _marker_target: Node3D
+var _cross_gap: float = 0.0
 var _hit_marker_remaining: float = 0.0
 var _hit_marker_killed: bool = false
 ## 1 right after being hurt, fading to 0.
@@ -91,6 +97,7 @@ func _process(delta: float) -> void:
 	_update_health()
 	_update_objective()
 	_update_alerts()
+	_update_crosshair(delta)
 	_prompt.text = prompt_text()
 	_hold_bar.visible = _interactor != null and _interactor.hold_progress > 0.0
 	_hold_bar.value = _interactor.hold_progress if _interactor != null else 0.0
@@ -107,7 +114,7 @@ func _process(delta: float) -> void:
 
 # --- What the HUD says --------------------------------------------------------------------------------
 
-## "[G]  Open" for what the player is looking at, "Hold [G]  Download data" for a timed use.
+## "[F]  Open" for what the player is looking at, "Hold [F]  Download data" for a timed use.
 func prompt_text() -> String:
 	if _interactor == null or not is_instance_valid(_interactor.focus):
 		return ""
@@ -135,15 +142,17 @@ func ammo_prompt_text() -> String:
 	var rig: WeaponRig = _rig()
 	if rig == null or rig.slotData == null or rig.data == null:
 		return ""
-	if bool(_game_data.get("isReloading")) or bool(_game_data.get("isClearing")):
+	if bool(_game_data.get("isReloading")) or bool(_game_data.get("isInserting")) or bool(_game_data.get("isClearing")):
 		return ""
-	var manual: bool = rig.data.weaponAction == "Manual"
-	match HudRules.ammo_notice(rig.slotData.amount, _capacity(rig), rig.reserveAmmo if manual else rig.reserveMagazines,
+	var manual: bool = rig.IsManual()
+	# Only a spare magazine with more rounds than the one in the gun is worth a reload.
+	var useful: int = rig.reserveAmmo if manual else maxi(AmmoRules.best_spare(rig.magazines) - rig.slotData.amount, 0)
+	match HudRules.ammo_notice(rig.slotData.amount, rig.Capacity(), useful,
 			rig.slotData.state == "Jammed", SETTINGS.low_ammo_fraction):
 		HudRules.AmmoNotice.JAMMED:
 			return "[%s]  Clear the jam" % _key_name(&"reload")
 		HudRules.AmmoNotice.RELOAD:
-			return "[%s]  Load rounds" % _key_name(&"prepare") if manual else "[%s]  Reload" % _key_name(&"reload")
+			return ("[%s]  Load rounds" if manual else "[%s]  Reload") % _key_name(&"reload")
 		HudRules.AmmoNotice.LAST_MAGAZINE:
 			return "Last rounds" if manual else "Last magazine"
 		HudRules.AmmoNotice.NO_MAGAZINES:
@@ -176,16 +185,42 @@ func _update_ammo() -> void:
 		_spare_max = 0
 		_spare_count.text = ""
 	else:
-		var manual: bool = rig.data.weaponAction == "Manual"
+		var manual: bool = rig.IsManual()
 		if rig != _spare_rig:
 			_spare_max = 0
 		_spare = 0 if manual else rig.reserveMagazines
+		_spare_fill.clear()
+		if not manual:
+			for rounds: int in rig.magazines:
+				_spare_fill.append(clampf(float(rounds) / rig.Capacity(), 0.0, 1.0))
+			_spare_fill.sort()
+			_spare_fill.reverse()
 		_spare_max = maxi(_spare_max, _spare)
 		_spare_count.text = "+%d" % rig.reserveAmmo if manual else ("+%d" % _spare if _spare_max > MAX_PIPS else "")
 	_spare_rig = rig
 	_pips.visible = _spare_max > 0 and _spare_max <= MAX_PIPS
 	_pips.custom_minimum_size = Vector2(_spare_max * (PIP_SIZE.x + 6.0), PIP_SIZE.y)
 	_pips.queue_redraw()
+
+
+## Bullets fly straight out of the barrel, so the cross covers where the barrel can point: the slow drift of the gun
+## (steady for each way of moving, so the cross does not pulse), plus recoil and turning as they happen.
+## Not counted: the muzzle sits beside the eye, so within a few metres shots land a little further off.
+func _update_crosshair(delta: float) -> void:
+	var camera: Camera3D = _core.get_camera()
+	var rig: WeaponRig = _rig()
+	if camera == null or rig == null or rig.raycast == null:
+		_cross_gap = HudRules.crosshair_gap(_cross_gap, 0.0, SETTINGS, delta)
+		return
+	var ray: RayCast3D = rig.raycast
+	var drift: Node3D = rig.get_node(DRIFT_LAYER)
+	var turn: float = (drift.get_parent() as Node3D).global_basis.z.angle_to(-camera.global_basis.z)
+	var kick: float = drift.global_basis.z.angle_to((ray.get_parent() as Node3D).global_basis.z)
+	var off: float = float(drift.get("finalAmplitude")) * SETTINGS.cross_drift_reach + turn + kick
+	if rig.data != null and rig.data.weaponType == "Shotgun":
+		off += deg_to_rad(WeaponRig.PELLET_SPREAD_DEG)
+	_cross_gap = HudRules.crosshair_gap(_cross_gap,
+		HudRules.angle_to_pixels(off, deg_to_rad(camera.fov), _overlay.size.y), SETTINGS, delta)
 
 
 func _update_health() -> void:
@@ -252,8 +287,7 @@ func _draw_overlay() -> void:
 	var center: Vector2 = _overlay.size * 0.5
 	var aiming: bool = bool(_game_data.get("isAiming"))
 	if not aiming:
-		_overlay.draw_circle(center, 3.5, Color(0.0, 0.0, 0.0, 0.5))
-		_overlay.draw_circle(center, 2.5, PALETTE.text)
+		_draw_crosshair(center)
 	if _hit_marker_remaining > 0.0:
 		var color: Color = DANGER_TEXT if _hit_marker_killed else Color.WHITE
 		for diagonal: Vector2 in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
@@ -269,6 +303,14 @@ func _draw_overlay() -> void:
 		var angle: float = HudRules.screen_angle(-camera.global_basis.z, (hit["position"] as Vector3) - camera.global_position)
 		var fade: float = 1.0 - float(hit["age"]) / SETTINGS.hurt_arc_time_s
 		_draw_ticks(center, SETTINGS.hurt_arc_radius, angle, SETTINGS.tick_length, 1.0, Color(1.0, 0.1, 0.1, fade))
+
+
+func _draw_crosshair(center: Vector2) -> void:
+	for direction: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
+		var from: Vector2 = center + direction * _cross_gap
+		var to: Vector2 = from + direction * SETTINGS.cross_length
+		_overlay.draw_line(from - direction, to + direction, Color(0.0, 0.0, 0.0, 0.5), SETTINGS.cross_width + 2.0)
+		_overlay.draw_line(from, to, PALETTE.text, SETTINGS.cross_width)
 
 
 func _draw_alert(center: Vector2, alert: Dictionary) -> void:
@@ -326,10 +368,12 @@ func _draw_pips() -> void:
 	for i: int in _spare_max:
 		var box: Rect2 = Rect2(Vector2(i * (PIP_SIZE.x + 6.0), 0.0), PIP_SIZE)
 		_pips.draw_rect(box, Color(0.0, 0.0, 0.0, 0.45))
-		if i < _spare:
-			_pips.draw_rect(box, PALETTE.text)
-		else:
+		if i >= _spare or _spare_fill[i] < 1.0:
 			_pips.draw_rect(box.grow(-1.0), Color(PALETTE.text, 0.7), false, 2.0)
+		if i < _spare:
+			# Filled from the bottom with the rounds left in that magazine.
+			var height: float = maxf(PIP_SIZE.y * _spare_fill[i], 3.0)
+			_pips.draw_rect(Rect2(box.position + Vector2(0.0, PIP_SIZE.y - height), Vector2(PIP_SIZE.x, height)), PALETTE.text)
 
 
 # --- Internals ----------------------------------------------------------------------------------------
@@ -355,11 +399,6 @@ func _rig() -> WeaponRig:
 		if rig != null:
 			return rig
 	return null
-
-
-## A manual gun's tube holds data.maxAmount, not magazineSize (see WeaponRig).
-func _capacity(rig: WeaponRig) -> int:
-	return rig.data.maxAmount if rig.data.weaponAction == "Manual" and rig.data.maxAmount > 0 else rig.data.magazineSize
 
 
 func _key_name(action: StringName) -> String:

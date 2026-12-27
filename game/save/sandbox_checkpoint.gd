@@ -112,6 +112,7 @@ static func _rig_of(loadout: Loadout) -> Dictionary:
 		"position": float(slot.position),
 		"zoom": int(slot.zoom),
 		"reserve_magazines": int(rig.reserveMagazines),
+		"magazines": rig.magazines.duplicate(),
 		"reserve_ammo": int(rig.reserveAmmo),
 	}
 
@@ -146,6 +147,9 @@ static func _apply_rig(rig: WeaponRig, rig_data: Dictionary) -> void:
 	slot.position = float(rig_data.get("position", slot.position))
 	slot.zoom = int(rig_data.get("zoom", slot.zoom))
 	rig.reserveMagazines = int(rig_data.get("reserve_magazines", rig.reserveMagazines))
+	# Rounds per spare magazine; saves from before 2026-12-27 have only the count above.
+	if rig_data.get("magazines") is Array:
+		rig.magazines.assign((rig_data["magazines"] as Array).map(func(rounds: Variant) -> int: return int(rounds)))
 	rig.reserveAmmo = int(rig_data.get("reserve_ammo", rig.reserveAmmo))
 
 
@@ -159,7 +163,6 @@ static func _reset_transients(crouched: bool, gamedata: Dictionary) -> void:
 	GAME_DATA.set("isFiring", false)
 	GAME_DATA.set("isReloading", false)
 	GAME_DATA.set("isClearing", false)
-	GAME_DATA.set("isInspecting", false)
 	GAME_DATA.set("isChecking", false)
 	GAME_DATA.set("isInserting", false)
 	GAME_DATA.set("isDrawing", false)

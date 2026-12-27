@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AudioEvent" format=3]
+
+; SOUND EVENT: a spent casing landing on hard ground. Not from the sandbox; see content/LICENSES.md.
+; Used by resources/AudioLibrary.tres, played by scripts/rig/WeaponRig.gd.
+
+[ext_resource type="AudioStream" path="res://audio/effects/casings/Casing_Pistol_Concrete_01.wav" id="1"]
+[ext_resource type="AudioStream" path="res://audio/effects/casings/Casing_Pistol_Concrete_02.wav" id="2"]
+[ext_resource type="AudioStream" path="res://audio/effects/casings/Casing_Pistol_Concrete_03.wav" id="3"]
+[ext_resource type="AudioStream" path="res://audio/effects/casings/Casing_Pistol_Concrete_04.wav" id="4"]
+[ext_resource type="Script" path="res://scripts/data/AudioEvent.gd" id="5"]
+
+[resource]
+script = ExtResource("5")
+audioClips = [ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")]
+randomPitch = true

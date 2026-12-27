@@ -82,7 +82,6 @@ func FOV(delta):
 
 	if (gameData.isAiming
 	&& !gameData.isRunning
-	&& !gameData.isInspecting
 	&& !gameData.isColliding
 	&& !gameData.isReloading
 	&& (gameData.weaponAction != "Manual")):
@@ -91,7 +90,6 @@ func FOV(delta):
 
 	elif (gameData.isAiming
 	&& !gameData.isRunning
-	&& !gameData.isInspecting
 	&& !gameData.isColliding
 	&& (gameData.weaponAction == "Manual")):
 		camera.fov = lerp(camera.fov, gameData.aimFOV, delta * 50.0)
@@ -106,10 +104,10 @@ func DOF(delta):
 	if (gameData.settings || gameData.interface):
 		UIDOF(delta)
 
-	elif gameData.aimFOV < 50 && gameData.isScoped && gameData.isAiming && !gameData.isColliding && !gameData.isInspecting && !gameData.isReloading:
+	elif gameData.aimFOV < 50 && gameData.isScoped && gameData.isAiming && !gameData.isColliding && !gameData.isReloading:
 		ScopeDOF(delta)
 
-	elif gameData.isScoped && gameData.isAiming && !gameData.isColliding && !gameData.isInspecting:
+	elif gameData.isScoped && gameData.isAiming && !gameData.isColliding:
 		ScopeDOF(delta)
 
 	else:

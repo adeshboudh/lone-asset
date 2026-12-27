@@ -67,6 +67,15 @@ func test_sandbox_raycast_damages_guard_through_shim() -> void:
 	assert_float(guard.health.health).is_equal_approx(before - 40.0, 0.01)
 
 
+func test_one_bolt_gun_round_to_the_torso_kills_a_guard() -> void:
+	for id: String in ["mosin", "m28", "m28mod"]:
+		var guard: Guard = await _spawn_guard(Vector3.ZERO)
+		var data: WeaponData = load(Loadout.GUNS[id]["data"])
+		guard.take_hit(data.damage, guard.global_position + Vector3(0.0, 1.19, 0.0), 60.0)
+		assert_bool(guard.is_dead).override_failure_message(id).is_true()
+		guard.free()
+
+
 ## The whole path: the fire action, the rig's own ray and mask, the guard's shapes. The ray starts at the barrel
 ## inside the player's reach, so this also proves the player's own body does not stop the bullet.
 func test_firing_the_gun_kills_a_guard() -> void:

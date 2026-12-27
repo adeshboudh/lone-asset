@@ -1,11 +1,11 @@
 extends Node3D
 # HANDLING (outermost wrapper layer). Moves the whole gun between hand poses: low, high,
-# aim-down-sights (ADS), canted (tilted aim), inspect, and "pushed back" when the muzzle
+# aim-down-sights (ADS), canted (tilted aim), and "pushed back" when the muzzle
 # touches a wall. Poses come from WeaponData (weapons/ak12/AK-12.tres Handling group):
 # lowPosition/lowRotation, highPosition, aimPosition, cantedPosition, collisionPosition...
 # Each physics frame it picks targetPosition/targetRotation from GameData flags, then lerps
 # this node there (handlingSpeed = how fast). Child layers (Sway, Noise, ...) add motion on top.
-# Reads:  resources/GameData.tres flags (isAiming, isRunning, isInspecting, aimMode ...)
+# Reads:  resources/GameData.tres flags (isAiming, isRunning, aimMode ...)
 #         owner.data (WeaponData) and owner.collision (RayCast3D) from the rig root script
 # Writes: GameData.isAiming / isCanted / isColliding
 # Input actions used: aim, canted (project.godot [input])
@@ -14,6 +14,14 @@ extends Node3D
 
 
 var gameData = preload("res://resources/GameData.tres")
+# LONE-ASSET: how fast the gun moves between poses, and the state of that spring. The rotation is kept here because
+# reading rotation_degrees back can return the same turn as other angles.
+var pace: PaceSettings = preload("res://data/player/pace.tres")
+var poseVelocity := Vector3.ZERO
+var poseRotation := Vector3.ZERO
+var turnVelocity := Vector3.ZERO
+# LONE-ASSET: moves every resting gun right and down so it covers less of the view (game/weapons/gun_pose_settings.gd).
+var gunPose: GunPoseSettings = preload("res://data/weapons/gun_pose.tres")
 
 
 # --- References, filled in _ready() from the rig root (WeaponRig.gd) ---
@@ -69,7 +77,7 @@ func _physics_process(delta):
 		BasicHandling(delta)
 
 # WeaponHandling(): the pose picker for guns. Runs top to bottom; the FIRST matching case sets the
-# target pose and returns. Order = priority: clearing jam > wall collision > placing > inspect >
+# target pose and returns. Order = priority: clearing jam > wall collision > placing >
 # running/reload/check > aiming (hold or toggle) > resting (high) pose.
 # LONE-ASSET: the low stance is removed; guns always rest in the high pose. lowPosition is only for placing.
 func WeaponHandling(delta):
@@ -80,10 +88,15 @@ func WeaponHandling(delta):
 
 	# Move toward last frame's target. Position x and z are negated because the rig sits under the 180-degree
 	# Manager node. Rotation is in degrees, per axis.
-	position = lerp(position, Vector3( - targetPosition.x, targetPosition.y, - targetPosition.z), delta * handlingSpeed)
-	rotation_degrees.x = lerp(rotation_degrees.x, targetRotation.x, delta * handlingSpeed)
-	rotation_degrees.y = lerp(rotation_degrees.y, targetRotation.y, delta * handlingSpeed)
-	rotation_degrees.z = lerp(rotation_degrees.z, targetRotation.z, delta * handlingSpeed)
+	# LONE-ASSET: a spring instead of the original lerp, which jumped to full speed and only eased out.
+	var omega := AdsRules.spring_omega(pace.pose_time_s)
+	var move := AdsRules.spring_vector(position, poseVelocity, Vector3( - targetPosition.x, targetPosition.y, - targetPosition.z), omega, delta)
+	position = move[0]
+	poseVelocity = move[1]
+	var turn := AdsRules.spring_vector(poseRotation, turnVelocity, targetRotation, omega, delta)
+	poseRotation = turn[0]
+	turnVelocity = turn[1]
+	rotation_degrees = poseRotation
 
 
 	# 1. Clearing a jam: hold the collision pose (gun tilted away while the hands work).
@@ -112,25 +125,18 @@ func WeaponHandling(delta):
 		return
 
 
-	# 4. Inspecting the gun: hold the inspect pose (the animation clip does the turning).
-	if gameData.isInspecting:
-		targetPosition = data.inspectPosition
-		targetRotation = data.inspectRotation
-		return
-
-
-	# 5. Running, checking ammo, or reloading: use the high pose and cancel aiming.
+	# 4. Running, checking ammo, or reloading: use the high pose and cancel aiming.
 	if gameData.isRunning || gameData.isChecking || (gameData.isReloading && data.weaponAction != "Manual"):
 
 		aimToggle = false
 		gameData.isAiming = false
 		gameData.isCanted = false
-		targetPosition = data.highPosition
+		targetPosition = data.highPosition + gunPose.hip_offset
 		targetRotation = data.highRotation
 		return
 
 
-	# 6a. Aim mode 1 = HOLD the aim button. While held: canted pose if Q was pressed, otherwise ADS.
+	# 5a. Aim mode 1 = HOLD the aim button. While held: canted pose if Q was pressed, otherwise ADS.
 	# Release: fall back to the high pose.
 	if gameData.aimMode == 1:
 
@@ -169,11 +175,11 @@ func WeaponHandling(delta):
 			gameData.isCanted = false
 
 
-			targetPosition = data.highPosition
+			targetPosition = data.highPosition + gunPose.hip_offset
 			targetRotation = data.highRotation
 
 
-	# 6b. Aim mode 2 = TOGGLE: each press of aim flips aimToggle, then the same poses as 6a apply.
+	# 5b. Aim mode 2 = TOGGLE: each press of aim flips aimToggle, then the same poses as 5a apply.
 	elif gameData.aimMode == 2:
 
 		if Input.is_action_just_pressed(("aim")):
@@ -213,10 +219,10 @@ func WeaponHandling(delta):
 			gameData.isCanted = false
 
 
-			targetPosition = data.highPosition
+			targetPosition = data.highPosition + gunPose.hip_offset
 			targetRotation = data.highRotation
 
-# BasicHandling(): simple version for non-gun items. Same easing; poses: wall > inspect > placing/running
+# BasicHandling(): simple version for non-gun items. Same easing; poses: wall > placing/running
 # (low) > otherwise high. No aiming.
 func BasicHandling(delta):
 	position = lerp(position, Vector3( - targetPosition.x, targetPosition.y, - targetPosition.z), delta * handlingSpeed)
@@ -232,12 +238,6 @@ func BasicHandling(delta):
 		return
 	else:
 		gameData.isColliding = false
-
-
-	if gameData.isInspecting:
-		targetPosition = data.inspectPosition
-		targetRotation = data.inspectRotation
-		return
 
 
 	if gameData.isPlacing || gameData.isRunning:

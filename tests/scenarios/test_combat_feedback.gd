@@ -123,9 +123,9 @@ func test_prompt_names_the_key_and_the_action() -> void:
 	var interactor: Interactor = _course.get("_interactor")
 	assert_str(_hud.prompt_text()).is_empty()
 	interactor.focus = _course.get_node("Compound/DoorSouth").find_child("Interactable")
-	assert_str(_hud.prompt_text()).is_equal("[G]  Open")
+	assert_str(_hud.prompt_text()).is_equal("[F]  Open")
 	interactor.focus = _course.get_node("Compound/Terminal01").find_child("Interactable")
-	assert_str(_hud.prompt_text()).is_equal("Hold [G]  Download data")
+	assert_str(_hud.prompt_text()).is_equal("Hold [F]  Download data")
 	interactor.focus = null
 
 

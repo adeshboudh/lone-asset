@@ -90,7 +90,7 @@ func toggle_part(slot: String, part: String) -> void:
 
 
 func equip_selected() -> void:
-	loadout.equip(selected_gun, selection["optic"], selection["muzzle"], selection["laser"])
+	loadout.equip(selected_gun, selection["optic"], selection["muzzle"], selection["laser"], true)
 	close()
 
 
@@ -261,7 +261,7 @@ func _build_selected(box: VBoxContainer) -> void:
 	box.add_child(spacer)
 	_equip_button = GlassButton.new()
 	_equip_button.title = "Equip"
-	_equip_button.subtitle = "Full magazine. Tab or Esc closes without changes"
+	_equip_button.subtitle = "Keeps your remaining ammo. Tab or Esc closes without changes"
 	_equip_button.highlighted = true
 	_equip_button.focus_mode = Control.FOCUS_NONE
 	_equip_button.custom_minimum_size = Vector2(0, 80)

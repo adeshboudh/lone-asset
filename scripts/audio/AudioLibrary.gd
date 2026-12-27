@@ -87,6 +87,10 @@ class_name AudioLibrary
 @export var casingWood: AudioEvent
 @export var shellHard: AudioEvent
 @export var shellSoft: AudioEvent
+# LONE-ASSET: hard ground, by kind of casing. They replace casingHard, and shellHard except on wood.
+@export var casingRifleConcrete: AudioEvent
+@export var casingPistolConcrete: AudioEvent
+@export var shellConcrete: AudioEvent
 
 @export_subgroup("Explosions")
 @export var explosionIndoorNear: AudioEvent
@@ -115,6 +119,10 @@ class_name AudioLibrary
 
 @export_subgroup("Malfunctions")
 @export var malfunction: AudioEvent
+# LONE-ASSET: trigger on an empty or jammed gun, by kind of gun.
+@export var dryFireRifle: AudioEvent
+@export var dryFirePistol: AudioEvent
+@export var dryFireBolt: AudioEvent
 @export var malfunctionClearPistol: AudioEvent
 @export var malfunctionClearRifle: AudioEvent
 

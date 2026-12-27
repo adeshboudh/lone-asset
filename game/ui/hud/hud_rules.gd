@@ -37,6 +37,18 @@ static func tick_lit(index: int, count: int, fill: float) -> float:
 	return clampf(fill * (half + 1.0) - _tick_offset(index, count) * half, 0.0, 1.0)
 
 
+## Space between the screen centre and the lines of the crosshair when a shot can land `reach` pixels off the centre.
+## Opens at once, eases shut.
+static func crosshair_gap(gap: float, reach: float, settings: HudSettings, delta: float) -> float:
+	var target: float = clampf(settings.cross_min_gap + reach, settings.cross_min_gap, settings.cross_max_gap)
+	return maxf(target, lerpf(gap, target, 1.0 - exp(-settings.cross_close_rate * delta)))
+
+
+## How far off the centre something `angle` away from the view direction is drawn, on a screen `height` pixels high.
+static func angle_to_pixels(angle: float, fov: float, height: float) -> float:
+	return tan(clampf(angle, 0.0, 1.5)) / tan(fov * 0.5) * height * 0.5
+
+
 ## 0 for the middle line, 1 for the two outermost.
 static func _tick_offset(index: int, count: int) -> float:
 	var half: float = (count - 1) * 0.5

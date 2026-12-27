@@ -29,3 +29,6 @@
 # Source models and packs kept out of git and out of Godot (see assets_src/.gdignore)
 /assets_src/
 __pycache__/
+
+# Raw sound candidates; the chosen ones are trimmed into audio/
+/samples/

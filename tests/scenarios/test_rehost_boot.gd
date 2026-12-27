@@ -18,14 +18,16 @@ func test_core_boots_with_sandbox_camera_and_mixer() -> void:
 	for i: int in 60:
 		await get_tree().physics_frame
 	assert_float((core.get_node("Camera") as Camera3D).fov).is_equal_approx(70.0, 0.5)
-	assert_bool(InputMap.has_action(&"inspect")).is_true()
+	assert_bool(InputMap.has_action(&"inspect")).is_false()
 	assert_bool(InputMap.has_action(&"interact_use")).is_true()
-	# Fix round 1 (controller ruling): interact_use lives on G (physical 71),
+	# Fix round 1 (controller ruling): interact_use lives on F (physical 70; G until 2026-12-27),
 	# NOT on E — sandbox lean_R owns E (physical 69) and must be the only E consumer.
 	assert_bool(InputMap.has_action(&"lean_R")).is_true()
-	assert_bool(_uses_key(InputMap.action_get_events(&"interact_use"), KEY_G)).is_true()
+	assert_bool(_uses_key(InputMap.action_get_events(&"interact_use"), KEY_F)).is_true()
 	assert_bool(_uses_key(InputMap.action_get_events(&"interact_use"), KEY_E)).is_false()
 	assert_bool(_uses_key(InputMap.action_get_events(&"lean_R"), KEY_E)).is_true()
+	assert_bool(_uses_key(InputMap.action_get_events(&"firemode"), KEY_X)).is_true()
+	assert_bool(_uses_key(InputMap.action_get_events(&"firemode"), KEY_F)).is_false()
 
 
 ## True when any event in the action binds the given physical keycode.

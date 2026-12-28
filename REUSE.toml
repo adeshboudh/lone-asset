@@ -193,3 +193,21 @@ path = "addons/cosmo_tree_gen/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 CosmonautFrog (Cosmo Tree Gen)"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "game/ai/guard/soldier/guard_rifle.res"
+precedence = "override"
+SPDX-FileCopyrightText = "Unknown authors (sandbox character-stack scripts, scenes, rigs, attachments, audio, materials, shaders and textures copied verbatim from rtv_sandbox/ at 15ffe8c; origin and terms unknown)"
+SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
+
+[[annotations]]
+path = ["game/ai/guard/soldier/t_soldier_*.res", "game/ai/guard/soldier/m_soldier_*.tres"]
+precedence = "override"
+SPDX-FileCopyrightText = "buh (Sketchfab)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "game/ai/guard/soldier/soldier_clips.res"
+precedence = "override"
+SPDX-FileCopyrightText = "The developer, generated with NVIDIA Kimodo"
+SPDX-License-Identifier = "LicenseRef-NVIDIA-Open-Model-generated"

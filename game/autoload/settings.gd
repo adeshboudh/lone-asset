@@ -38,7 +38,7 @@ func load_from_disk() -> void:
 	master_volume = clampf(file.get_value(SECTION, "master", master_volume), 0.0, 1.0)
 	music_volume = clampf(file.get_value(SECTION, "music", music_volume), 0.0, 1.0)
 	sfx_volume = clampf(file.get_value(SECTION, "sfx", sfx_volume), 0.0, 1.0)
-	quality = clampi(file.get_value(SECTION, "quality", quality), SettingsRules.Quality.LOW, SettingsRules.Quality.HIGH)
+	quality = clampi(file.get_value(SECTION, "quality", quality), SettingsRules.Quality.LOW, SettingsRules.Quality.ULTRA)
 	render_scale = SettingsRules.clamp_render_scale(file.get_value(SECTION, "render_scale", render_scale))
 
 
@@ -90,7 +90,7 @@ func apply_graphics() -> void:
 	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if values["fxaa"] else Viewport.SCREEN_SPACE_AA_DISABLED
 	RenderingServer.directional_shadow_atlas_set_size(int(values["shadow_size"]), true)
 	var soft: RenderingServer.ShadowQuality = [RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW,
-		RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM][int(values["soft_shadows"])]
+		RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, RenderingServer.SHADOW_QUALITY_SOFT_HIGH][int(values["soft_shadows"])]
 	RenderingServer.directional_soft_shadow_filter_set_quality(soft)
 	RenderingServer.positional_soft_shadow_filter_set_quality(soft)
 	for node: Node in get_tree().root.find_children("*", "WorldEnvironment", true, false):
@@ -98,6 +98,9 @@ func apply_graphics() -> void:
 		if environment != null:
 			environment.ssao_enabled = values["ssao"]
 			environment.glow_enabled = values["glow"]
+			environment.ssr_enabled = values["ssr"]
+			environment.ssil_enabled = values["ssil"]
+			environment.sdfgi_enabled = values["sdfgi"]
 
 
 func _set_bus(bus_name: StringName, linear: float) -> void:

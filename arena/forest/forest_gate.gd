@@ -4,6 +4,7 @@ extends Node3D
 ## time the door opens and hidden while the door is shut and the player is inside, so the course runs as fast as before.
 
 const FOREST_PATH: String = "res://arena/forest/forest.tscn"
+const POST_PATH: String = "res://arena/guard_post/guard_post.tscn"
 
 var forest: Node3D
 
@@ -18,9 +19,12 @@ func _physics_process(_delta: float) -> void:
 		forest = (load(FOREST_PATH) as PackedScene).instantiate()
 		# The land is laid out around the course's centre, not around this door.
 		forest.top_level = true
+		forest.add_child((load(POST_PATH) as PackedScene).instantiate())
 		add_child(forest)
 	if forest != null and forest.visible != needed:
 		forest.visible = needed
+		# Nobody walks, listens or shoots in a forest that is not there.
+		forest.get_node("GuardPost/People").process_mode = PROCESS_MODE_INHERIT if needed else PROCESS_MODE_DISABLED
 
 
 ## Outside is anywhere beyond the course's walls.

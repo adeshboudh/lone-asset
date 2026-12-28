@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://bxyf25wwner1w" path="res://game/ai/stealth/light_volume.gd" id="8_volume"]
 [ext_resource type="PackedScene" path="res://game/ai/stealth/noise_sensor.tscn" id="9_sensor"]
 [ext_resource type="NavigationMesh" path="res://arena/movement_course_navmesh.tres" id="10_navmesh"]
-[ext_resource type="PackedScene" path="res://game/ai/guard/guard.tscn" id="11_guard"]
+[ext_resource type="PackedScene" path="res://game/ai/guard/soldier/guard_soldier.tscn" id="11_guard"]
 [ext_resource type="Script" uid="uid://vejd863cksmt" path="res://game/ai/navigation/patrol_route.gd" id="12_route"]
 [ext_resource type="Script" uid="uid://bown80ybnaun" path="res://game/ai/navigation/patrol_point.gd" id="13_point"]
 [ext_resource type="PackedScene" path="res://game/interaction/door.tscn" id="14_door"]
@@ -42,6 +42,8 @@
 [ext_resource type="PackedScene" path="res://content/environment/props/city/sm_street_light.tscn" id="prop_sm_street_light"]
 [ext_resource type="PackedScene" path="res://content/environment/props/city/sm_post_barrier.tscn" id="prop_sm_post_barrier"]
 [ext_resource type="Script" path="res://arena/forest/forest_gate.gd" id="forest_gate"]
+[ext_resource type="Script" path="res://game/world/night_mood.gd" id="night_mood"]
+[ext_resource type="Resource" path="res://data/world/night.tres" id="night_settings"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 
@@ -634,6 +636,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26, 0, 11.5)
 [node name="PostBarrier" parent="Props" instance=ExtResource("prop_sm_post_barrier")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -21, 0, 12.8)
 
+[node name="NightMood" type="Node" parent="." node_paths=PackedStringArray("world", "sun")]
+script = ExtResource("night_mood")
+world = NodePath("../WorldEnvironment")
+sun = NodePath("../Sun")
+settings = ExtResource("night_settings")
+
 [node name="ForestGate" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 20)
 script = ExtResource("forest_gate")
@@ -645,6 +653,6 @@ door_id = &"door_forest"
 [node name="Label" type="Label3D" parent="ForestGate"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.56, 3.1, 0)
 pixel_size = 0.006
-text = "FOREST TEST"
+text = "FOREST AND GUARD POST"
 font_size = 48
 outline_size = 10

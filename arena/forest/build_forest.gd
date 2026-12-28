@@ -46,6 +46,8 @@ func _ready() -> void:
 		_own(child, forest)
 	var packed: PackedScene = PackedScene.new()
 	packed.pack(forest)
+	print("Guard post centre: ", Vector3(PostSite.CENTER_X, land_height(PostSite.CENTER_X, path_z(PostSite.CENTER_X)),
+		path_z(PostSite.CENTER_X)))
 	print("Forest saved: ", error_string(ResourceSaver.save(packed, DIR + "forest.tscn")))
 	_link_land()
 	get_tree().quit()
@@ -70,6 +72,19 @@ func path_z(x: float) -> float:
 
 
 func land_height(x: float, z: float) -> float:
+	var post_z: float = path_z(PostSite.CENTER_X)
+	var weight: float = PostSite.level_weight(x, z, post_z)
+	if weight <= 0.0:
+		return _wild_height(x, z)
+	return lerpf(_wild_height(x, z), _wild_height(PostSite.CENTER_X, post_z), weight)
+
+
+## True on the guard post's level ground and `margin` metres around it.
+func _at_post(at: Vector2, margin: float) -> bool:
+	return maxf(absf(at.x - PostSite.CENTER_X), absf(at.y - path_z(PostSite.CENTER_X))) < PostSite.HALF + margin
+
+
+func _wild_height(x: float, z: float) -> float:
 	var outside: float = maxf(-x - COURSE_HALF, absf(z) - COURSE_HALF)
 	if outside < 0.0:
 		return -0.05 if outside > -1.0 else -0.5  # hidden under the course's floor
@@ -275,7 +290,7 @@ func _plant(forest: Node3D, terrain: Terrain3D, pines: Array[String]) -> void:
 		tries += 1
 		var at: Vector2 = Vector2(_rng.randf_range(-250.0, -4.0), _rng.randf_range(-122.0, 122.0))
 		var clear: float = maxf(-at.x - COURSE_HALF, absf(at.y) - COURSE_HALF)
-		if clear < 7.0 or absf(at.y - path_z(at.x)) < 4.0 or _steep(at) > 0.75:
+		if clear < 7.0 or absf(at.y - path_z(at.x)) < 4.0 or _steep(at) > 0.75 or _at_post(at, 0.0):
 			continue
 		# Groups and clearings rather than an even spread.
 		if _bumps.get_noise_2d(at.x * 0.3 + 500.0, at.y * 0.3) < _rng.randf_range(-0.5, 0.25):
@@ -297,7 +312,8 @@ func _plant(forest: Node3D, terrain: Terrain3D, pines: Array[String]) -> void:
 	var tufts: Array[Transform3D] = []
 	while tufts.size() < GRASS:
 		var at: Vector2 = Vector2(_rng.randf_range(-250.0, -2.0), _rng.randf_range(-124.0, 124.0))
-		if maxf(-at.x - COURSE_HALF, absf(at.y) - COURSE_HALF) < 0.7 or absf(at.y - path_z(at.x)) < 1.8 or _steep(at) > 0.8:
+		if maxf(-at.x - COURSE_HALF, absf(at.y) - COURSE_HALF) < 0.7 or absf(at.y - path_z(at.x)) < 1.8 or _steep(at) > 0.8 \
+				or _at_post(at, -3.0):
 			continue
 		if _bumps.get_noise_2d(at.x * 1.5, at.y * 1.5) < _rng.randf_range(-0.6, 0.3):
 			continue
@@ -406,6 +422,13 @@ func _scatter_rocks(forest: Node3D) -> void:
 		free.shape.radius = 5.5
 		free.position = Vector3(x + 146.0, 0.0, path_z(x))
 		scatter.add_child(free)
+	var post: ProtonScatterShape = ProtonScatterShape.new()
+	post.name = "GuardPost"
+	post.negative = true
+	post.shape = load(SHAPES + "box_shape.gd").new()
+	post.shape.size = Vector3(PostSite.HALF * 2.0, 60.0, PostSite.HALF * 2.0)
+	post.position = Vector3(PostSite.CENTER_X + 146.0, 0.0, path_z(PostSite.CENTER_X))
+	scatter.add_child(post)
 	forest.add_child(scatter)
 
 

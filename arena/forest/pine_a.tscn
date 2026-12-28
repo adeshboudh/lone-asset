@@ -4,13 +4,13 @@
 [ext_resource type="ArrayMesh" path="res://arena/forest/pine_a_lod1.res" id="2_0cpxy"]
 [ext_resource type="QuadMesh" path="res://arena/forest/pine_a_lod2.res" id="3_3walg"]
 
-[node name="PineA" type="Node3D" unique_id=620076283]
+[node name="PineA" type="Node3D" unique_id=1266758146]
 
-[node name="PineALOD0" type="MeshInstance3D" parent="." unique_id=1793426731]
+[node name="PineALOD0" type="MeshInstance3D" parent="." unique_id=2111773044]
 mesh = ExtResource("1_juk2o")
 
-[node name="PineALOD1" type="MeshInstance3D" parent="." unique_id=2003762635]
+[node name="PineALOD1" type="MeshInstance3D" parent="." unique_id=72887481]
 mesh = ExtResource("2_0cpxy")
 
-[node name="PineALOD2" type="MeshInstance3D" parent="." unique_id=915275226]
+[node name="PineALOD2" type="MeshInstance3D" parent="." unique_id=271750725]
 mesh = ExtResource("3_3walg")

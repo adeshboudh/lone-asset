@@ -52,7 +52,7 @@ func test_presets_get_more_expensive_from_low_to_high() -> void:
 	assert_int(int(low["shadow_size"])).is_less(int(high["shadow_size"]))
 	assert_bool(low["ssao"]).is_false()
 	assert_bool(high["ssao"]).is_true()
-	assert_dict(SettingsRules.preset(99)).is_equal(high)
+	assert_dict(SettingsRules.preset(99)).is_equal(SettingsRules.preset(SettingsRules.Quality.ULTRA))
 
 
 func test_render_scale_is_clamped() -> void:

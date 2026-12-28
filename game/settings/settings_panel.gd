@@ -46,7 +46,7 @@ func _ready() -> void:
 		func(v: bool) -> void: Settings.invert_y = v)
 	_add_key_list()
 	_begin_tab("Video")
-	_add_option("Graphics quality", ["Low", "Medium", "High"],
+	_add_option("Graphics quality", ["Low", "Medium", "High", "Ultra"],
 		func() -> int: return Settings.quality,
 		func(v: int) -> void: Settings.quality = v)
 	_add_slider("Render scale", SettingsRules.RENDER_SCALE_MIN, SettingsRules.RENDER_SCALE_MAX, 0.05,

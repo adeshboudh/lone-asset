@@ -5,7 +5,65 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Handoff and progress
 
-Last updated: 2026-12-29. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
+Last updated: 2026-12-30. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
+
+## Next up (2026-12-30, start here on the Windows machine)
+
+Work continues on `fix/general-fixes` on the Windows laptop with the 5050 card. No pull request into `dev` is open yet; open one when the developer asks. This list replaces the older "Where we stopped", "Tomorrow" and "Next steps" sections below, which are history. Items marked *proposed* are suggestions the developer has not approved yet: confirm before building them.
+
+### 1. Set up
+
+1. `git switch fix/general-fixes`, `git pull`, then `git lfs pull` (models and sounds are in Git LFS).
+2. `make import`, then `make run`. The Makefile expects Godot 4.7.2 at `%USERPROFILE%/tools/godot/`; otherwise add `GODOT=<path>`. Close a running game first: an open game keeps the old code.
+3. `make test` (353 tests passed on Linux on 2026-12-29; not yet run on Windows).
+
+### 2. Playtest what is waiting
+
+- Hip fire at 5 to 10 m and through the fence at the start, then scopes at the farthest target. Hip drift is `hip_drift` in `data/weapons/gun_pose.tres` (0 removes it); sight distances are `zero_m` in `data/weapons/bullets.tres`.
+- Guard hits on vest, helmet and leg, and the sound of being hit. The arm and leg sound is the weakest: one recording at three pitches.
+- Material hits, bounces, passing bullets, wall chips and guard muzzle flash.
+- Guard deaths, flinching, searching and reloading; the guard post at night.
+- Everything else marked "waiting for a playtest" under Status.
+
+### 3. Measure and optimise on the 5050
+
+- Measure Low, Medium, High and Ultra, in the course and at the guard post, with `--print-fps --disable-vsync` after the Godot command. Note resolution and render scale. The only figures so far are from the Intel laptop (see "Graphics levels").
+- `make benchmark` covers only the course. Add a route through the forest and guard post, then store results in `docs/benchmarks/`.
+- Look at frame spikes: opening the forest door the first time, many bullets hitting walls, several bodies falling at once.
+- Retune the quality levels from the numbers and decide the minimum computer.
+- Shrink the build: about 689 MB against the 250 MB limit.
+
+### 4. Guards (*proposed*, the suggested next feature)
+
+- Hit areas that follow the moving body; today the hit shapes do not follow the animation.
+- Different reactions to hits from the left and the right.
+- Dead bodies that react to shots, and blood marks.
+- Guards that hear bullets land near them.
+- Feet that follow slopes.
+
+### 5. World reactions (*proposed*)
+
+- Breaking glass (the booth glass does not react) and lamps that can be shot out.
+- Visible casings, drums and crates that move, doors and targets that react.
+- Rain sound. Water has a hit sound, but no level has water yet.
+
+### 6. Known faults to fix
+
+- A guard killed at the post is alive again after loading a checkpoint, because the forest loads after the save is applied.
+- The first opening of the forest door probably freezes the game for a moment; measure it first.
+- The laser is on T, which is reserved for thermal vision, so it has to move.
+
+### 7. Sounds
+
+- ElevenLabs works only for simple single sounds (thud, click, knock). Its ricochet was not good and is not used; look for a real recording for complicated sounds.
+- If the arm and leg sound is weak, try the prompt "Single heavy punch on a thick jacket, close, dry".
+- Before any public release: check that the ElevenLabs plan allows commercial use, and settle the sounds of unknown licence listed in `content/LICENSES.md`.
+
+### 8. Waiting for the developer
+
+- The story and build order questions in `docs/design/game-vision.md`, section 7. They decide the first real base.
+- Permission to download Poly Haven assets.
+- Whether to improve the reload animations in Blender.
 
 ## Status
 
@@ -114,7 +172,7 @@ First-person arms: `FpsArms` (`game/player/fps_arms.gd`, model `content/characte
 
 All tests pass in CI. Acceptance rows 6, 10, 11, 13 and 16 are automated. `main` is protected.
 
-## Where we stopped (resume here on another machine)
+## Where we stopped (history, November; see "Next up" at the top)
 
 Branch `fix/pistol-grip-scale` (from `dev`), not merged, nothing pending in the working tree. Everything below is committed.
 
@@ -149,7 +207,7 @@ Controls: WASD move, Shift sprint, C crouch, Q/E lean, Space jump, mouse aim, le
 
 Prototype mission on the graybox course: reach the compound, download data at the terminal (hold F), reach the extraction zone. Optional stealth objective: stay undetected. Checkpoints are saved at each objective; the title screen has Continue.
 
-## Tomorrow: Windows test checklist
+## Windows test checklist (history, November)
 
 1. Download the `preview` release (wait for PR #14 to merge and the release to refresh if you want the newest docs; the game build is identical).
 2. Launch `LoneAsset.exe`. Note renderer (Vulkan or OpenGL) from the log.
@@ -215,7 +273,7 @@ Debug-only spawn for the playtest, no loadout UI: F1 opens `DebugConsole` (debug
 
 Needs eyes in the playtest: ADS alignment per gun (especially RK62/RK95 6.4 cm, MP7 6.6 cm, Jatimatic 5.6 cm, AKS-74U 6.5 cm through its baked-in optic - all straight from the art); slide direction/sign; suppressor visuals; red-dot mounting; pistol ADS (-0.0295 vs the old -0.02). Gate: 77 suites, 648 cases, 643 green; 5 pre-existing failures from tasks 1-5 scope (stale `rifle_suppressed` expectation in `test_fitted_variant_is_saved_and_restored`; `test_ammo_inventory` fills rtv_545x39 into a 5.56 STANAG); texture budget still lists the imported 4096 px art (untouched by this task); `reuse lint` passes. Leave everything uncommitted for developer review.
 
-## Next steps, in order
+## Next steps, in order (history, November; see "Next up" at the top)
 
 1. Run the Windows checklist above and report back.
 2. Tune presets from the benchmark numbers; add results under `docs/benchmarks/`.

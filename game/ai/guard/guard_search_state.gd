@@ -17,7 +17,10 @@ var _scan_base: Vector3 = Vector3.FORWARD
 var _stuck: StuckDetector = StuckDetector.new()
 
 
-func enter(_previous: StringName) -> void:
+func enter(previous: StringName) -> void:
+	var profile: GuardProfile = guard.profile
+	if previous == GuardState.COMBAT and guard.weapon.rounds_left < profile.magazine_rounds * profile.reload_after_fight_below:
+		guard.weapon.reload()
 	guard.suspicion.raise_floor(guard.profile.search_floor, guard.profile.search_floor_duration_s)
 	_plan_around(guard.stimulus_position())
 
@@ -33,6 +36,10 @@ func tick(delta: float) -> StringName:
 		return GuardState.RETURN_TO_PATROL
 	if guard.suspicion.seconds_since_stimulus < 1.0 and guard.stimulus_position().distance_to(_center) > RECENTRE_DISTANCE_M:
 		_plan_around(guard.stimulus_position())
+
+	if guard.weapon.is_reloading:
+		guard.stop()
+		return &""
 
 	match phase:
 		Phase.MOVING:

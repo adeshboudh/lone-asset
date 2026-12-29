@@ -5,8 +5,8 @@ extends Node
 ## cover, hurting whatever HealthComponent it touches.
 ## Task 4: the retired BallisticsSystem/WeaponLogic path is cut (both retired
 ## with the old weapon framework). Rate limiting, stats, noise and sound all
-## still come from the guard's profile weapon; guards keep infinite reserve
-## (the old logic reloaded a fresh magazine) until guard magazines return.
+## still come from the guard's profile weapon. The magazine runs out and is
+## changed (profile.magazine_rounds, weapon.reload_time_empty); spare magazines never do.
 
 ## Physics layers 1 (world) + 2 (characters): cover stops bullets, the player
 ## and other guards can be hit. Same mask the retired ballistics used.
@@ -16,6 +16,15 @@ signal fired(origin: Vector3, direction: Vector3)
 
 ## Rounds fired since the scene started (debug text; replaces the retired logic.magazine count).
 var shots_fired: int = 0
+var rounds_left: int = 0
+var is_reloading: bool:
+	get:
+		return _reload_left_s > 0.0
+var reload_time_s: float:
+	get:
+		return _guard.profile.weapon.reload_time_empty
+
+var _reload_left_s: float = 0.0
 
 var _guard: Guard
 var _cooldown: float = 0.0
@@ -25,6 +34,24 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 func _ready() -> void:
 	_guard = get_parent() as Guard
 	_rng.randomize()
+	rounds_left = _guard.profile.magazine_rounds
+
+
+func _physics_process(delta: float) -> void:
+	if not is_reloading or _guard.is_dead:
+		return
+	_reload_left_s -= delta
+	if _reload_left_s <= 0.0:
+		_reload_left_s = 0.0
+		rounds_left = _guard.profile.magazine_rounds
+
+
+## Starts changing the magazine. The guard cannot fire until it is done.
+func reload() -> void:
+	if is_reloading or rounds_left >= _guard.profile.magazine_rounds:
+		return
+	_reload_left_s = reload_time_s
+	Audio.play_3d(_guard.profile.weapon.reload_sound, muzzle_position(), &"Weapons", 0.0, _guard)
 
 
 ## Where bullets leave the weapon.
@@ -36,7 +63,7 @@ func muzzle_position() -> Vector3:
 ## `error_deg` is the aim error (cone half-angle) around the direction to `target_point`.
 func update(delta: float, trigger_down: bool, target_point: Vector3, error_deg: float) -> int:
 	_cooldown = maxf(0.0, _cooldown - delta)
-	if not trigger_down or _cooldown > 0.0:
+	if is_reloading or not trigger_down or _cooldown > 0.0:
 		return 0
 	var weapon: WeaponDefinition = _guard.profile.weapon
 	_cooldown = 60.0 / maxf(weapon.fire_rate_rpm, 1.0)
@@ -46,6 +73,9 @@ func update(delta: float, trigger_down: bool, target_point: Vector3, error_deg: 
 		return 0
 	var direction: Vector3 = _spread(to_target.normalized(), error_deg)
 	_fire(origin, direction, weapon)
+	rounds_left -= 1
+	if rounds_left <= 0:
+		reload()
 	return 1
 
 

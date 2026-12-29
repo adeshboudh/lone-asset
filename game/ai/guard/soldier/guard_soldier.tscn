@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://game/ai/guard/soldier/soldier_body.gd" id="body"]
 [ext_resource type="PackedScene" path="res://content/characters/agent/agent_body.glb" id="model"]
 [ext_resource type="ArrayMesh" path="res://game/ai/guard/soldier/guard_rifle.res" id="rifle"]
+[ext_resource type="ArrayMesh" path="res://game/ai/guard/soldier/guard_magazine.res" id="magazine"]
 [ext_resource type="Material" path="res://game/ai/guard/soldier/m_soldier_jaket.tres" id="jacket"]
 [ext_resource type="Material" path="res://game/ai/guard/soldier/m_soldier_bproof.tres" id="vest"]
 
@@ -18,8 +19,15 @@ script = ExtResource("body")
 
 [node name="Agent" parent="Soldier" instance=ExtResource("model")]
 
-[node name="Rifle" type="MeshInstance3D" parent="Soldier/Agent/base soldier1"]
+[node name="Rifle" type="Node3D" parent="Soldier/Agent/base soldier1"]
+
+[node name="Kick" type="Node3D" parent="Soldier/Agent/base soldier1/Rifle"]
+
+[node name="Gun" type="MeshInstance3D" parent="Soldier/Agent/base soldier1/Rifle/Kick"]
 mesh = ExtResource("rifle")
+
+[node name="Magazine" type="MeshInstance3D" parent="Soldier/Agent/base soldier1/Rifle/Kick"]
+mesh = ExtResource("magazine")
 
 [node name="pol jaket" parent="Soldier/Agent/base soldier1/Skeleton3D"]
 surface_material_override/0 = ExtResource("jacket")

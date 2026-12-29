@@ -10,6 +10,12 @@ const RIFLE: String = "res://weapons/akm/MS_AKM_Animated.glb"
 const RIFLE_MATERIAL: String = "res://weapons/akm/MT_AKM.tres"
 const AGENT: String = "res://content/characters/agent/"
 const FPS: float = 30.0
+const RELOAD_FRAMES: int = 72
+## Left hand on the handguard, and on the front of the magazine: [wrist, fingers, thumb] in the rifle's space.
+const SUPPORT: Array[Vector3] = [Vector3(0.055, -0.07, 0.15), Vector3(-0.5, 0.05, 0.85), Vector3(0.85, 0.25, 0.5)]
+const ON_MAGAZINE: Array[Vector3] = [Vector3(0.085, -0.17, 0.2), Vector3(-0.95, 0.1, 0.1), Vector3(0.1, 1.0, 0.1)]
+## Pouch on the vest that magazines come from, in the soldier's rest pose.
+const POUCH: Vector3 = Vector3(0.17, 1.08, 0.2)
 
 ## Soldier bone, the clip joint it follows, and the joints giving the direction both must share.
 ## [bone, bone the segment points at, clip joint, clip joint the segment points at]
@@ -39,6 +45,8 @@ var _joints: Dictionary = {}  # name -> {parent, offset, channel, count}
 var _order: Array[String] = []
 var _frames: Array[PackedFloat32Array] = []
 var _reference: Dictionary = {}
+## The clip being made changes the magazine.
+var _reloading: bool = false
 
 
 func _ready() -> void:
@@ -54,20 +62,23 @@ func _ready() -> void:
 	var library: AnimationLibrary = AnimationLibrary.new()
 	library.add_animation(&"idle", _make(0, 240, true, _low()))
 	library.add_animation(&"aim", _make(0, 240, true, _aim()))
+	library.add_animation(&"ready", _make(0, 240, true, _ready_hold()))
+	_reloading = true
+	library.add_animation(&"reload", _make(0, RELOAD_FRAMES, false, _aim()))
+	_reloading = false
 	_read_clip("guard_patrol")
 	var loop: Vector2i = _find_loop()
 	print("walk loop ", loop, " speed ", _speed(loop))
 	library.add_animation(&"walk", _make(loop.x, loop.y, true, _low()))
 	library.add_animation(&"aim_walk", _make(loop.x, loop.y, true, _aim()))
-	for clip: StringName in [&"walk", &"aim_walk"]:
+	library.add_animation(&"ready_walk", _make(loop.x, loop.y, true, _ready_hold()))
+	for clip: StringName in [&"walk", &"aim_walk", &"ready_walk"]:
 		library.get_animation(clip).set_meta(&"speed", _speed(loop))
 	_read_clip("sprint")
 	loop = _find_loop()
 	print("run loop ", loop, " speed ", _speed(loop))
 	library.add_animation(&"run", _make(loop.x, loop.y, true, _low()))
 	library.get_animation(&"run").set_meta(&"speed", _speed(loop))
-	_read_clip("guard_death")
-	library.add_animation(&"death", _make(0, _frames.size() - 1, false, _low(), 0.35))
 	print("Clips: ", error_string(ResourceSaver.save(library, OUT + "soldier_clips.res", ResourceSaver.FLAG_COMPRESS)))
 	_save_rifle()
 	_save_uniform(model)
@@ -176,14 +187,29 @@ func _aim() -> Transform3D:
 	return _held(Vector3(-0.09, 1.45, 0.27), Vector3(0.05, 0.0, 1.0))
 
 
+## Stock at the shoulder, muzzle lowered: searching.
+func _ready_hold() -> Transform3D:
+	return _held(Vector3(-0.1, 1.35, 0.27), Vector3(0.12, -0.38, 0.92))
+
+
+## Rifle pulled in, muzzle up and rolled so the magazine points to the left hand.
+func _reload_hold() -> Transform3D:
+	var hold: Transform3D = _held(Vector3(-0.12, 1.36, 0.25), Vector3(0.22, 0.3, 0.93))
+	return hold * Transform3D(Basis(Vector3.BACK, deg_to_rad(28.0)), Vector3.ZERO)
+
+
+## 0 to 1 between two moments of the reload, given as shares of its length.
+func _during(share: float, from: float, to: float) -> float:
+	return smoothstep(from, to, share)
+
+
 func _held(at: Vector3, muzzle: Vector3) -> Transform3D:
 	var z: Vector3 = muzzle.normalized()
 	var x: Vector3 = Vector3.UP.cross(z).normalized()
 	return Transform3D(Basis(x, z.cross(x), z), at - _base)
 
 
-## `drop_after`: seconds after which the hands let go of the rifle (death); negative keeps them on it.
-func _make(from: int, to: int, looped: bool, held: Transform3D, drop_after: float = -1.0) -> Animation:
+func _make(from: int, to: int, looped: bool, held: Transform3D) -> Animation:
 	var animation: Animation = Animation.new()
 	var length: int = to - from
 	animation.length = length / FPS
@@ -208,13 +234,16 @@ func _make(from: int, to: int, looped: bool, held: Transform3D, drop_after: floa
 	animation.track_set_path(rifle_at, "Rifle")
 	var rifle_turn: int = animation.add_track(Animation.TYPE_ROTATION_3D)
 	animation.track_set_path(rifle_turn, "Rifle")
-	var first: Dictionary = _solve(from, from, to, looped, held, drop_after)
+	# Every clip places the magazine, so one cut short never leaves it in the air.
+	var magazine: int = animation.add_track(Animation.TYPE_POSITION_3D)
+	animation.track_set_path(magazine, "Rifle/Kick/Magazine")
+	var first: Dictionary = _solve(from, from, to, looped, held)
 	var blend: int = 8
 	for f: int in range(0, length + 1):
-		var solved: Dictionary = _solve(from + f, from, to, looped, held, drop_after)
+		var solved: Dictionary = _solve(from + f, from, to, looped, held)
 		if looped and f > length - blend:
 			# Ease the last frames into the ones before the start, so the loop closes without a jump.
-			var before: Dictionary = _solve(maxi(from + f - length, 0), from, to, looped, held, drop_after)
+			var before: Dictionary = _solve(maxi(from + f - length, 0), from, to, looped, held)
 			var w: float = float(f - (length - blend)) / blend
 			for key: Variant in solved:
 				solved[key] = (solved[key] as Transform3D).interpolate_with(before[key], w)
@@ -226,11 +255,13 @@ func _make(from: int, to: int, looped: bool, held: Transform3D, drop_after: floa
 		animation.position_track_insert_key(hips, t, (solved[_bone("Bone")] as Transform3D).origin)
 		animation.position_track_insert_key(rifle_at, t, (solved["rifle"] as Transform3D).origin)
 		animation.rotation_track_insert_key(rifle_turn, t, (solved["rifle"] as Transform3D).basis.get_rotation_quaternion())
+		if _reloading or f == 0:
+			animation.position_track_insert_key(magazine, t, (solved["magazine"] as Transform3D).origin)
 	return animation
 
 
 ## Local bone poses (and the rifle's place) for one frame.
-func _solve(frame: int, from: int, to: int, looped: bool, held: Transform3D, drop_after: float) -> Dictionary:
+func _solve(frame: int, from: int, to: int, looped: bool, held: Transform3D) -> Dictionary:
 	var pose: Dictionary = _pose(frame)
 	var scale_up: float = (_rest[_bone("Bone_007")].origin.y + _base.y) / _reference["LeftLeg"].origin.y
 	var global: Dictionary = {}
@@ -268,20 +299,37 @@ func _solve(frame: int, from: int, to: int, looped: bool, held: Transform3D, dro
 			global[b] = (global[parent] as Transform3D) * local
 	var chest: int = _bone("Bone_003")
 	var on_chest: Transform3D = (global[chest] as Transform3D) * _rest[chest].affine_inverse()
-	var rifle: Transform3D = on_chest * held
-	var time: float = (frame - from) / FPS
-	var grip: float = 1.0 if drop_after < 0.0 else 1.0 - smoothstep(drop_after, drop_after + 0.35, time)
-	if grip > 0.0:
-		_arm(global, ["Bone_036", "Bone_037", "Bone_038"], rifle, Vector3(-0.035, -0.075, -0.13), Vector3(0.1, -0.35, 1.0),
-			Vector3.UP, -1.0, on_chest.basis * Vector3(-0.75, -0.8, -0.35), grip)
-		_arm(global, ["Bone_013", "Bone_014", "Bone_015"], rifle, Vector3(0.055, -0.07, 0.15), Vector3(-0.5, 0.05, 0.85),
-			Vector3(0.85, 0.25, 0.5), 1.0, on_chest.basis * Vector3(0.6, -0.9, -0.1), grip)
-	_curl(global, FINGERS, 1.0, grip)
-	_curl(global, FINGERS_R, -1.0, grip)
+	var share: float = float(frame - from) / (to - from)
+	var away: float = _during(share, 0.0, 0.2) * (1.0 - _during(share, 0.8, 1.0)) if _reloading else 0.0
+	var rifle: Transform3D = on_chest * held.interpolate_with(_reload_hold(), away)
+	if _reloading:
+		# The new magazine is pushed home.
+		rifle.origin += on_chest.basis.y * 0.02 * _during(share, 0.69, 0.73) * (1.0 - _during(share, 0.73, 0.8))
+	var left: Array[Vector3] = SUPPORT.duplicate()
+	if _reloading:
+		var on_magazine: float = _during(share, 0.08, 0.22) * (1.0 - _during(share, 0.76, 0.92))
+		for i: int in 3:
+			left[i] = SUPPORT[i].lerp(ON_MAGAZINE[i], on_magazine)
+		# Out of the rifle, down to the pouch, and back up with a full one.
+		var out: float = _during(share, 0.24, 0.3) * (1.0 - _during(share, 0.64, 0.71))
+		var to_pouch: float = _during(share, 0.28, 0.43) * (1.0 - _during(share, 0.5, 0.66))
+		left[0] += Vector3(0.0, -0.09, 0.02) * out
+		left[0] = left[0].lerp(rifle.affine_inverse() * (on_chest * (POUCH - _base)), to_pouch)
+	_arm(global, ["Bone_036", "Bone_037", "Bone_038"], rifle, Vector3(-0.035, -0.075, -0.13), Vector3(0.1, -0.35, 1.0),
+		Vector3.UP, -1.0, on_chest.basis * Vector3(-0.75, -0.8, -0.35), 1.0)
+	_arm(global, ["Bone_013", "Bone_014", "Bone_015"], rifle, left[0], left[1],
+		left[2], 1.0, on_chest.basis * Vector3(0.6, -0.9, -0.1), 1.0)
+	_curl(global, FINGERS, 1.0, 1.0)
+	_curl(global, FINGERS_R, -1.0, 1.0)
 	for b: int in _skeleton.get_bone_count():
 		var parent: int = _skeleton.get_bone_parent(b)
 		result[b] = (global[parent] as Transform3D).affine_inverse() * (global[b] as Transform3D) if parent >= 0 else global[b]
 	result["rifle"] = rifle
+	# The magazine goes where the hand really got to.
+	var carried: Vector3 = Vector3.ZERO
+	if _reloading and share > 0.23 and share < 0.72:
+		carried = rifle.affine_inverse() * (global[_bone("Bone_015")] as Transform3D).origin - ON_MAGAZINE[0]
+	result["magazine"] = Transform3D(Basis.IDENTITY, carried)
 	return result
 
 
@@ -359,19 +407,26 @@ func _bone(bone: String) -> int:
 
 # --- Rifle --------------------------------------------------------------------------------------------
 
-## The player's AKM as one still mesh, without arms, with lower-detail versions for distance.
+## The player's AKM as still meshes, without arms, with lower-detail versions for distance. The magazine is its own
+## mesh so that a reload can take it out.
 func _save_rifle() -> void:
 	var source: Node = (load(RIFLE) as PackedScene).instantiate()
+	var parts: Array[Node] = source.find_children("MS_AKM_*", "MeshInstance3D", true, false)
+	_save_parts(parts.filter(func(part: Node) -> bool: return part.name != &"MS_AKM_Magazine"), "guard_rifle.res")
+	_save_parts(parts.filter(func(part: Node) -> bool: return part.name == &"MS_AKM_Magazine"), "guard_magazine.res")
+	source.free()
+
+
+func _save_parts(parts: Array[Node], file: String) -> void:
 	var importer: ImporterMesh = ImporterMesh.new()
-	for part: MeshInstance3D in source.find_children("MS_AKM_*", "MeshInstance3D", true, false):
+	for part: MeshInstance3D in parts:
 		for s: int in part.mesh.get_surface_count():
 			var arrays: Array = part.mesh.surface_get_arrays(s)
 			arrays[Mesh.ARRAY_BONES] = null
 			arrays[Mesh.ARRAY_WEIGHTS] = null
 			importer.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, load(RIFLE_MATERIAL))
 	importer.generate_lods(25.0, 60.0, [])
-	print("Rifle: ", error_string(ResourceSaver.save(importer.get_mesh(), OUT + "guard_rifle.res", ResourceSaver.FLAG_COMPRESS)))
-	source.free()
+	print(file, ": ", error_string(ResourceSaver.save(importer.get_mesh(), OUT + file, ResourceSaver.FLAG_COMPRESS)))
 
 
 # --- Uniform ------------------------------------------------------------------------------------------

@@ -52,9 +52,44 @@ func test_a_guard_walks_its_round_and_falls_when_killed() -> void:
 	assert_float(walker.global_position.distance_to(start)).is_greater(2.0)
 	assert_str(clips.assigned_animation).is_equal("walk")
 	walker.take_hit(1000.0, walker.global_position + Vector3.UP * 1.2, 10.0, _controller)
-	await _ticks(5)
 	assert_bool(walker.is_dead).is_true()
-	assert_str(clips.assigned_animation).is_equal("death")
+	await _ticks(240)
+	var body: SoldierBody = walker.get_node("Soldier")
+	assert_object(body.ragdoll).is_not_null()
+	# It lies on the ground of the post: not standing, not sunk into it.
+	var chest: Vector3 = _bone(body, SoldierMotion.CHEST)
+	assert_float(chest.y - walker.global_position.y).is_between(-0.1, 0.7)
+	assert_float(Vector2(chest.x - walker.global_position.x, chest.z - walker.global_position.z).length()).is_less(3.0)
+
+
+func test_a_guard_in_a_fight_stands_still_to_reload_then_goes_on() -> void:
+	await _go(IN_THE_DARK)
+	var walker: Guard = _course.get_node("ForestGate/Forest/GuardPost/People/Walker")
+	walker.get_node("PerceptionComponent").process_mode = Node.PROCESS_MODE_DISABLED
+	var memory: GuardBlackboard = walker.brain.blackboard
+	memory.target = _controller
+	memory.last_known_position = _controller.global_position
+	memory.last_contact_time = walker.time
+	walker.brain.transition_to(GuardState.COMBAT)
+	walker.weapon.rounds_left = 1
+	walker.weapon.update(1.0, true, _controller.global_position + Vector3.UP, 0.0)
+	assert_bool(walker.weapon.is_reloading).is_true()
+	await _ticks(30)
+	var start: Vector3 = walker.global_position
+	var shots: int = walker.weapon.shots_fired
+	await _ticks(60)
+	assert_bool(walker.weapon.is_reloading).is_true()
+	assert_int(walker.weapon.shots_fired).is_equal(shots)
+	assert_float(walker.global_position.distance_to(start)).is_less(0.05)
+	# Facing the player again with a full magazine, it opens fire.
+	await _ticks(180)
+	assert_bool(walker.weapon.is_reloading).is_false()
+	assert_int(walker.weapon.shots_fired).is_greater(shots)
+
+
+func _bone(body: SoldierBody, bone: StringName) -> Vector3:
+	var skeleton: Skeleton3D = body.motion.get_skeleton()
+	return skeleton.global_transform * skeleton.get_bone_global_pose(skeleton.find_bone(bone)).origin
 
 
 func _go(to: Vector3) -> void:

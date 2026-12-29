@@ -91,6 +91,10 @@ extends Resource
 
 @export_group("Combat")
 @export var weapon: WeaponDefinition
+## Rounds in a magazine; the guard stands still to change it when it is empty.
+@export var magazine_rounds: int = 30
+## A guard that loses the player changes the magazine first if less than this share of it is left.
+@export_range(0.0, 1.0) var reload_after_fight_below: float = 0.5
 ## Combat ends (and a search starts) when the target has not been seen or felt for this long.
 @export var target_lost_s: float = 8.0
 ## Seconds between first having a clear view and the first shot.

@@ -4,7 +4,14 @@ extends Node3D
 ## hits still use the guard's own shapes.
 
 const CLIPS: AnimationLibrary = preload("res://game/ai/guard/soldier/soldier_clips.res")
+const MOTION: SoldierMotionSettings = preload("res://data/ai/soldier_motion.tres")
+const RAGDOLL: SoldierRagdollSettings = preload("res://data/ai/soldier_ragdoll.tres")
 const BLEND_S: float = 0.3
+
+var motion: SoldierMotion = SoldierMotion.new()
+
+## The falling body, once the guard is dead.
+var ragdoll: SoldierRagdoll
 
 var _player: AnimationPlayer = AnimationPlayer.new()
 
@@ -12,21 +19,63 @@ var _player: AnimationPlayer = AnimationPlayer.new()
 
 
 func _ready() -> void:
+	var skeleton: Skeleton3D = find_children("*", "Skeleton3D", true, false)[0]
 	_player.add_animation_library(&"", CLIPS)
 	_player.playback_default_blend_time = BLEND_S
 	add_child(_player)
 	# Clip paths start at the model that holds the skeleton.
-	_player.root_node = _player.get_path_to(find_children("*", "Skeleton3D", true, false)[0].get_parent())
+	_player.root_node = _player.get_path_to(skeleton.get_parent())
 	_player.play(&"idle")
 	# Guards standing together do not breathe in step.
 	_player.seek(randf() * CLIPS.get_animation(&"idle").length)
+	motion.settings = MOTION
+	motion.rifle_kick = skeleton.get_parent().get_node("Rifle/Kick")
+	skeleton.add_child(motion)
+	if _guard != null:
+		# The guard itself is not ready yet, so its own references are still empty.
+		var health: HealthComponent = _guard.get_node("%HealthComponent")
+		health.damaged.connect(_on_damaged)
+		health.died.connect(_on_died)
 
 
 func _process(_delta: float) -> void:
-	if _guard == null:
+	if _guard == null or _guard.is_dead:
 		return
 	var speed: float = Vector2(_guard.velocity.x, _guard.velocity.z).length()
-	var clip: StringName = SoldierRules.clip(_guard.is_dead, _guard.brain.current_name == GuardState.COMBAT, speed)
+	var stance: SoldierRules.Stance = SoldierRules.stance(_guard.brain.current_name)
+	var clip: StringName = SoldierRules.clip(stance, speed, _guard.weapon.is_reloading)
 	if _player.assigned_animation != clip:
 		_player.play(clip)
-	_player.speed_scale = SoldierRules.playback_speed(speed, CLIPS.get_animation(clip).get_meta(&"speed", 0.0))
+	var animation: Animation = CLIPS.get_animation(clip)
+	_player.speed_scale = SoldierRules.playback_speed(speed, animation.get_meta(&"speed", 0.0))
+	if clip == &"reload":
+		_player.speed_scale = animation.length / maxf(_guard.weapon.reload_time_s, 0.1)
+	motion.searching = stance == SoldierRules.Stance.ALERT and clip != &"reload"
+
+
+func _on_damaged(info: DamageInfo, _amount: float) -> void:
+	var degrees: float = MOTION.hit_torso_deg
+	match info.hit_zone:
+		&"head":
+			degrees = MOTION.hit_head_deg
+		&"limb":
+			degrees = MOTION.hit_limb_deg
+	motion.hit(_flight(info), degrees)
+
+
+## From here on the physics engine moves the body.
+func _on_died(info: DamageInfo) -> void:
+	_player.stop(true)
+	motion.active = false
+	ragdoll = SoldierRagdoll.new()
+	ragdoll.settings = RAGDOLL
+	_guard.add_child(ragdoll)
+	ragdoll.fall(motion.get_skeleton(), motion.rifle_kick, _guard.velocity, _flight(info), info.hit_position, info.hit_zone)
+
+
+## The way the bullet flew; zero when nobody shot.
+func _flight(info: DamageInfo) -> Vector3:
+	var attacker: Node3D = info.source as Node3D
+	if info.direction == Vector3.ZERO and attacker != null:
+		return _guard.global_position - attacker.global_position
+	return info.direction

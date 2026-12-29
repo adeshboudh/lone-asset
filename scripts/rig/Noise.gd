@@ -46,6 +46,7 @@ var crouchRate := PaceRules.step_rate(pace.crouch_speed, PaceRules.ANIMATED_CROU
 
 # armMultiplier grows when armStamina is low while aiming, making the shake worse.
 var armMultiplier = 1.0
+var gunPose: GunPoseSettings = preload("res://data/weapons/gun_pose.tres")  # LONE-ASSET
 
 # _physics_process(): two effects combined on this node's transform:
 #   (1) POSITION = walk/run bob (sine waves),  (2) ROTATION = breathing tremor from noise.
@@ -157,7 +158,8 @@ func _physics_process(delta):
 
 	# Ease the real frequency/amplitude toward the targets, then scroll the noise and sample x/y/z values.
 	finalFrequency = lerp(finalFrequency, targetFrequency * armMultiplier, delta * targetLerpSpeed)
-	finalAmplitude = lerp(finalAmplitude, targetAmplitude * armMultiplier, delta * targetLerpSpeed)
+	var steadiness = 1.0 if gameData.isAiming else gunPose.hip_drift  # LONE-ASSET
+	finalAmplitude = lerp(finalAmplitude, targetAmplitude * armMultiplier * steadiness, delta * targetLerpSpeed)
 	var weaponScrollOffset = delta * finalFrequency
 
 

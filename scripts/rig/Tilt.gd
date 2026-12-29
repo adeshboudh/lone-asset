@@ -9,7 +9,7 @@ var gameData = preload("res://resources/GameData.tres")
 # --- Tuning ---
 # Tilt amounts (radians) for strafing and forward/back, push distance (metres) when moving, and easing speeds.
 var tiltHorizontal = 0.1
-var tiltVertical = 0.01
+var tiltVertical = 0.0  # LONE-ASSET: was 0.01, which made every shot fired while walking forward land 0.6 degrees low
 var tiltSmoothing = 4.0
 
 var hipPushForward = 0.02

@@ -1,8 +1,7 @@
 class_name GuardWeapon
 extends Node
-## A guard's rifle (design §7.1). Hitscan like the player's sandbox raycast:
-## one physics ray per shot from the muzzle toward the target, stopped by
-## cover, hurting whatever HealthComponent it touches.
+## A guard's rifle (design §7.1). Its bullets fly like the player's (Bullets autoload): they need time to arrive,
+## so running across his aim helps, and thin cover does not stop them.
 ## Task 4: the retired BallisticsSystem/WeaponLogic path is cut (both retired
 ## with the old weapon framework). Rate limiting, stats, noise and sound all
 ## still come from the guard's profile weapon. The magazine runs out and is
@@ -28,6 +27,7 @@ var _reload_left_s: float = 0.0
 
 var _guard: Guard
 var _cooldown: float = 0.0
+var _round: CaliberDefinition = CaliberDefinition.new()
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
@@ -72,33 +72,18 @@ func update(delta: float, trigger_down: bool, target_point: Vector3, error_deg: 
 	if to_target.length() < 0.001:
 		return 0
 	var direction: Vector3 = _spread(to_target.normalized(), error_deg)
-	_fire(origin, direction, weapon)
+	_fire(origin, direction, to_target.length(), weapon)
 	rounds_left -= 1
 	if rounds_left <= 0:
 		reload()
 	return 1
 
 
-func _fire(origin: Vector3, direction: Vector3, weapon: WeaponDefinition) -> void:
+func _fire(origin: Vector3, direction: Vector3, distance: float, weapon: WeaponDefinition) -> void:
 	shots_fired += 1
-	var space: PhysicsDirectSpaceState3D = _guard.get_world_3d().direct_space_state
-	var exclude: Array[RID] = [_guard.get_rid()]
-	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-		origin, origin + direction * weapon.max_range, HIT_MASK, exclude)
-	var hit: Dictionary = space.intersect_ray(query)
-	if not hit.is_empty():
-		var collider: Object = hit["collider"]
-		_guard.get_tree().call_group(ImpactEffects.GROUP, &"show_hit", collider, hit["position"], hit["normal"], _guard)
-		var component: HealthComponent = HealthComponent.of(collider)
-		if component != null:
-			var info: DamageInfo = DamageInfo.new()
-			info.type = &"ballistic"
-			info.amount = weapon.damage
-			info.source = _guard
-			info.hit_position = hit["position"]
-			info.hit_normal = hit["normal"]
-			info.direction = direction
-			component.apply_damage(info)
+	# The guard holds over for the distance he shoots at, so the drop does not spoil his aim.
+	_round.muzzle_velocity = weapon.muzzle_velocity
+	Bullets.fire(origin, direction, _round, distance, weapon.damage, weapon.penetration_power, HIT_MASK, _guard)
 	NoiseSystem.emit_noise(NoiseEvent.SHOT_SUPPRESSED if weapon.suppressed else NoiseEvent.SHOT, origin, weapon.noise_radius_m, _guard)
 	Audio.play_3d(weapon.fire_sound, origin, &"Weapons", 0.0, _guard)
 	fired.emit(origin, direction)

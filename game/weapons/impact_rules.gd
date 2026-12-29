@@ -18,6 +18,13 @@ static func reflect(direction: Vector3, normal: Vector3) -> Vector3:
 	return direction.normalized().bounce(normal.normalized())
 
 
+## Where the debris flies: out of the surface, leaning the way a bouncing bullet would go.
+static func debris_direction(direction: Vector3, normal: Vector3) -> Vector3:
+	if direction.is_zero_approx():
+		return normal
+	return (normal + reflect(direction, normal)).normalized()
+
+
 ## Penetration power left after passing through thickness_m of material. 0 or less = the bullet is stopped.
 static func remaining_power(power: float, thickness_m: float, cost_per_m: float) -> float:
 	return maxf(power - thickness_m * cost_per_m, 0.0)

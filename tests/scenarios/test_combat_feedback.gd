@@ -77,6 +77,7 @@ func test_shooting_a_guard_counts_the_kill_and_shows_a_marker() -> void:
 	var rig: WeaponRig = (_course.get("_loadout") as Loadout).current_rig
 	rig.Raycast(0.0)
 	assert_float(guard.health.health).is_less(100.0)
+	assert_bool(_sounds.any(func(id: StringName) -> bool: return String(id).begins_with("impact_vest"))).is_true()
 	assert_float(_hud._hit_marker_remaining).is_greater(0.0)
 	assert_bool(_sounds.has(&"hit_marker")).is_true()
 	assert_object(guard.brain.blackboard.target).is_same(_body)
@@ -95,7 +96,7 @@ func test_shooting_a_wall_leaves_a_hole_and_a_sound() -> void:
 	await _aim_from(_body.global_position, _body.global_position + Vector3(0.0, 0.0, -2.0))
 	((_course.get("_loadout") as Loadout).current_rig as WeaponRig).Raycast(0.0)
 	assert_int(effects.mark_count()).is_equal(1)
-	assert_bool(_sounds.any(func(id: StringName) -> bool: return String(id).begins_with("impact_world"))).is_true()
+	assert_bool(_sounds.any(func(id: StringName) -> bool: return String(id).begins_with("impact_concrete"))).is_true()
 
 
 func test_shooting_a_target_dummy_hurts_it() -> void:
@@ -106,6 +107,13 @@ func test_shooting_a_target_dummy_hurts_it() -> void:
 	assert_float((dummy.get_node("HealthComponent") as HealthComponent).health).is_less(100.0)
 
 
+func test_a_guard_sounds_different_by_where_he_is_hit() -> void:
+	var guard: Guard = _course.get_node("Guards/GuardB")
+	for hit: Array in [[1.62, &"impact_helmet"], [1.2, &"impact_vest"], [0.4, &"impact_body"]]:
+		assert_str(ImpactEffects._body_sound(guard, guard.global_position + Vector3.UP * (hit[0] as float))).is_equal(hit[1])
+	assert_str(ImpactEffects._body_sound(_body, _body.global_position)).is_empty()
+
+
 func test_being_shot_flashes_and_points_at_the_shooter() -> void:
 	var info: DamageInfo = DamageInfo.new()
 	info.amount = 10.0
@@ -113,7 +121,7 @@ func test_being_shot_flashes_and_points_at_the_shooter() -> void:
 	(_body.health as HealthComponent).apply_damage(info)
 	assert_float(_hud._hurt_flash).is_equal(1.0)
 	assert_int(_hud._hits_taken.size()).is_equal(1)
-	assert_bool(_sounds.has(&"impact_body")).is_true()
+	assert_bool(_sounds.has(&"impact_player")).is_true()
 	assert_float(HudRules.screen_angle(Vector3.FORWARD, Vector3(0, 0, -5))).is_equal_approx(-PI * 0.5, 0.001)
 	assert_float(HudRules.screen_angle(Vector3.FORWARD, Vector3(5, 0, 0))).is_equal_approx(0.0, 0.001)
 

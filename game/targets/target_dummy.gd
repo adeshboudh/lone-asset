@@ -20,9 +20,11 @@ func _ready() -> void:
 
 
 ## Same shape as Guard.take_hit: the dummy has the guard's body layout, so the same hit zones.
-func take_hit(damage: float, hit_point: Vector3, hit_distance: float, shooter: Node = null) -> void:
+func take_hit(damage: float, hit_point: Vector3, hit_distance: float, shooter: Node = null,
+		direction: Vector3 = Vector3.ZERO) -> void:
 	var info: DamageInfo = GuardTakeHit.convert(self, damage, hit_point, hit_distance)
 	info.source = shooter
+	info.direction = direction
 	_health.apply_damage(info)
 
 

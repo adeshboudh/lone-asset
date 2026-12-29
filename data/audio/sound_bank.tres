@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="SoundBank" load_steps=59 format=3]
+[gd_resource type="Resource" script_class="SoundBank" format=3]
 
 [ext_resource type="Script" path="res://game/audio/sound_bank.gd" id="1_bank"]
 [ext_resource type="AudioStream" path="res://content/audio/weapons/m4a1/reload_tactical.wav" id="26_rifle_reload"]
@@ -10,10 +10,6 @@
 [ext_resource type="AudioStream" path="res://content/audio/sfx/impact_world_1_muffled.wav" id="35_impact_world_1_muffled"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/impact_world_2_muffled.wav" id="36_impact_world_2_muffled"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/impact_world_3_muffled.wav" id="37_impact_world_3_muffled"]
-[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_1.wav" id="38_impact_body_1"]
-[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_2.wav" id="39_impact_body_2"]
-[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_1_muffled.wav" id="40_impact_body_1_muffled"]
-[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_2_muffled.wav" id="41_impact_body_2_muffled"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/hit_marker.wav" id="42_hit_marker"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/ui_click.wav" id="43_ui_click"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/wind_loop.wav" id="44_wind_loop"]
@@ -58,6 +54,73 @@
 [ext_resource type="AudioStream" path="res://content/audio/sfx/landing_grass_muffled.wav" id="217_landing_grass_muffled"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/landing_metal.wav" id="218_landing_metal"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/landing_metal_muffled.wav" id="219_landing_metal_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_concrete_1.wav" id="300_impact_concrete_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_concrete_2.wav" id="301_impact_concrete_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_concrete_3.wav" id="302_impact_concrete_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_concrete_1_muffled.wav" id="303_impact_concrete_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_concrete_2_muffled.wav" id="304_impact_concrete_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_concrete_3_muffled.wav" id="305_impact_concrete_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_metal_1.wav" id="306_impact_metal_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_metal_2.wav" id="307_impact_metal_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_metal_3.wav" id="308_impact_metal_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_metal_1_muffled.wav" id="309_impact_metal_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_metal_2_muffled.wav" id="310_impact_metal_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_metal_3_muffled.wav" id="311_impact_metal_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_wood_1.wav" id="312_impact_wood_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_wood_2.wav" id="313_impact_wood_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_wood_3.wav" id="314_impact_wood_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_wood_1_muffled.wav" id="315_impact_wood_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_wood_2_muffled.wav" id="316_impact_wood_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_wood_3_muffled.wav" id="317_impact_wood_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_dirt_1.wav" id="318_impact_dirt_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_dirt_2.wav" id="319_impact_dirt_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_dirt_3.wav" id="320_impact_dirt_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_dirt_1_muffled.wav" id="321_impact_dirt_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_dirt_2_muffled.wav" id="322_impact_dirt_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_dirt_3_muffled.wav" id="323_impact_dirt_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_grass_1.wav" id="324_impact_grass_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_grass_2.wav" id="325_impact_grass_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_grass_3.wav" id="326_impact_grass_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_grass_1_muffled.wav" id="327_impact_grass_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_grass_2_muffled.wav" id="328_impact_grass_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_grass_3_muffled.wav" id="329_impact_grass_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_water_1.wav" id="330_impact_water_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_water_2.wav" id="331_impact_water_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_water_3.wav" id="332_impact_water_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_water_1_muffled.wav" id="333_impact_water_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_water_2_muffled.wav" id="334_impact_water_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_water_3_muffled.wav" id="335_impact_water_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/bullet_crack_1.wav" id="336_bullet_crack_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/bullet_crack_2.wav" id="337_bullet_crack_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/bullet_crack_3.wav" id="338_bullet_crack_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/bullet_crack_4.wav" id="339_bullet_crack_4"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/bullet_whizz_1.wav" id="340_bullet_whizz_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/bullet_whizz_2.wav" id="341_bullet_whizz_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/bullet_whizz_3.wav" id="342_bullet_whizz_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/bullet_whizz_4.wav" id="343_bullet_whizz_4"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_1.wav" id="500_impact_body_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_2.wav" id="501_impact_body_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_3.wav" id="502_impact_body_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_1_muffled.wav" id="503_impact_body_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_2_muffled.wav" id="504_impact_body_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_body_3_muffled.wav" id="505_impact_body_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_vest_1.wav" id="506_impact_vest_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_vest_2.wav" id="507_impact_vest_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_vest_3.wav" id="508_impact_vest_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_vest_4.wav" id="509_impact_vest_4"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_vest_1_muffled.wav" id="510_impact_vest_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_vest_2_muffled.wav" id="511_impact_vest_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_vest_3_muffled.wav" id="512_impact_vest_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_vest_4_muffled.wav" id="513_impact_vest_4_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_helmet_1.wav" id="514_impact_helmet_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_helmet_2.wav" id="515_impact_helmet_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_helmet_3.wav" id="516_impact_helmet_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_helmet_1_muffled.wav" id="517_impact_helmet_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_helmet_2_muffled.wav" id="518_impact_helmet_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_helmet_3_muffled.wav" id="519_impact_helmet_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_player_1.wav" id="520_impact_player_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_player_2.wav" id="521_impact_player_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/impact_player_3.wav" id="522_impact_player_3"]
 
 [resource]
 script = ExtResource("1_bank")
@@ -85,10 +148,29 @@ sounds = {
 &"rifle_reload": [ExtResource("26_rifle_reload")],
 &"rifle_reload_empty": [ExtResource("27_rifle_reload_empty")],
 &"rifle_dry": [ExtResource("30_rifle_dry")],
+&"impact_body": [ExtResource("500_impact_body_1"), ExtResource("501_impact_body_2"), ExtResource("502_impact_body_3")],
+&"impact_body_muffled": [ExtResource("503_impact_body_1_muffled"), ExtResource("504_impact_body_2_muffled"), ExtResource("505_impact_body_3_muffled")],
+&"impact_vest": [ExtResource("506_impact_vest_1"), ExtResource("507_impact_vest_2"), ExtResource("508_impact_vest_3"), ExtResource("509_impact_vest_4")],
+&"impact_vest_muffled": [ExtResource("510_impact_vest_1_muffled"), ExtResource("511_impact_vest_2_muffled"), ExtResource("512_impact_vest_3_muffled"), ExtResource("513_impact_vest_4_muffled")],
+&"impact_helmet": [ExtResource("514_impact_helmet_1"), ExtResource("515_impact_helmet_2"), ExtResource("516_impact_helmet_3")],
+&"impact_helmet_muffled": [ExtResource("517_impact_helmet_1_muffled"), ExtResource("518_impact_helmet_2_muffled"), ExtResource("519_impact_helmet_3_muffled")],
+&"impact_player": [ExtResource("520_impact_player_1"), ExtResource("521_impact_player_2"), ExtResource("522_impact_player_3")],
 &"impact_world": [ExtResource("32_impact_world_1"), ExtResource("33_impact_world_2"), ExtResource("34_impact_world_3")],
 &"impact_world_muffled": [ExtResource("35_impact_world_1_muffled"), ExtResource("36_impact_world_2_muffled"), ExtResource("37_impact_world_3_muffled")],
-&"impact_body": [ExtResource("38_impact_body_1"), ExtResource("39_impact_body_2")],
-&"impact_body_muffled": [ExtResource("40_impact_body_1_muffled"), ExtResource("41_impact_body_2_muffled")],
+&"impact_concrete": [ExtResource("300_impact_concrete_1"), ExtResource("301_impact_concrete_2"), ExtResource("302_impact_concrete_3")],
+&"impact_concrete_muffled": [ExtResource("303_impact_concrete_1_muffled"), ExtResource("304_impact_concrete_2_muffled"), ExtResource("305_impact_concrete_3_muffled")],
+&"impact_metal": [ExtResource("306_impact_metal_1"), ExtResource("307_impact_metal_2"), ExtResource("308_impact_metal_3")],
+&"impact_metal_muffled": [ExtResource("309_impact_metal_1_muffled"), ExtResource("310_impact_metal_2_muffled"), ExtResource("311_impact_metal_3_muffled")],
+&"impact_wood": [ExtResource("312_impact_wood_1"), ExtResource("313_impact_wood_2"), ExtResource("314_impact_wood_3")],
+&"impact_wood_muffled": [ExtResource("315_impact_wood_1_muffled"), ExtResource("316_impact_wood_2_muffled"), ExtResource("317_impact_wood_3_muffled")],
+&"impact_dirt": [ExtResource("318_impact_dirt_1"), ExtResource("319_impact_dirt_2"), ExtResource("320_impact_dirt_3")],
+&"impact_dirt_muffled": [ExtResource("321_impact_dirt_1_muffled"), ExtResource("322_impact_dirt_2_muffled"), ExtResource("323_impact_dirt_3_muffled")],
+&"impact_grass": [ExtResource("324_impact_grass_1"), ExtResource("325_impact_grass_2"), ExtResource("326_impact_grass_3")],
+&"impact_grass_muffled": [ExtResource("327_impact_grass_1_muffled"), ExtResource("328_impact_grass_2_muffled"), ExtResource("329_impact_grass_3_muffled")],
+&"impact_water": [ExtResource("330_impact_water_1"), ExtResource("331_impact_water_2"), ExtResource("332_impact_water_3")],
+&"impact_water_muffled": [ExtResource("333_impact_water_1_muffled"), ExtResource("334_impact_water_2_muffled"), ExtResource("335_impact_water_3_muffled")],
+&"bullet_crack": [ExtResource("336_bullet_crack_1"), ExtResource("337_bullet_crack_2"), ExtResource("338_bullet_crack_3"), ExtResource("339_bullet_crack_4")],
+&"bullet_whizz": [ExtResource("340_bullet_whizz_1"), ExtResource("341_bullet_whizz_2"), ExtResource("342_bullet_whizz_3"), ExtResource("343_bullet_whizz_4")],
 &"hit_marker": [ExtResource("42_hit_marker")],
 &"ui_click": [ExtResource("43_ui_click")],
 &"wind_loop": [ExtResource("44_wind_loop")],

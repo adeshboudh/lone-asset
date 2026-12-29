@@ -9,6 +9,9 @@ const SMOKE_SCENE: PackedScene = preload("res://content/effects/muzzle_smoke/muz
 ## Same render layer as the gun meshes (GunMaterials), which scope cameras leave out.
 const GUN_RENDER_LAYER: int = 2
 
+## Set before adding it to the tree. A guard's flash uses the normal layer, so scopes show it.
+var render_layer: int = GUN_RENDER_LAYER
+
 var flash: GPUParticles3D
 var smoke: GPUParticles3D
 var light: OmniLight3D
@@ -54,6 +57,6 @@ func play(pistol: bool, suppressed: bool) -> void:
 func _add_particles(scene: PackedScene) -> GPUParticles3D:
 	var particles: GPUParticles3D = scene.instantiate() as GPUParticles3D
 	particles.draw_pass_1 = particles.draw_pass_1.duplicate() as Mesh
-	particles.layers = GUN_RENDER_LAYER
+	particles.layers = render_layer
 	add_child(particles)
 	return particles

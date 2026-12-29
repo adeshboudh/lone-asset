@@ -86,9 +86,11 @@ func _ready() -> void:
 ## shape when its ray hits a guard. Converts to DamageInfo (hit zones kept in
 ## ai/guard_take_hit.gd) and applies it to the guard's HealthComponent.
 ## WeaponRig stays verbatim.
-func take_hit(damage: float, hit_point: Vector3, hit_distance: float, shooter: Node = null) -> void:
+func take_hit(damage: float, hit_point: Vector3, hit_distance: float, shooter: Node = null,
+		direction: Vector3 = Vector3.ZERO) -> void:
 	var info: DamageInfo = GuardTakeHit.convert(self, damage, hit_point, hit_distance)
 	info.source = shooter
+	info.direction = direction
 	_health.apply_damage(info)
 
 

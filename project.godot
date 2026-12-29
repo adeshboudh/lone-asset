@@ -36,6 +36,7 @@ PerceptionScheduler="*res://game/autoload/perception_scheduler.gd"
 DebugViews="*res://game/debug/debug_views.gd"
 DebugConsole="*res://game/debug/debug_console.gd"
 GodotMCPRuntimeProbe="*uid://dpkwit1v1mr1q"
+Bullets="*res://game/autoload/bullets.gd"
 
 [debug]
 

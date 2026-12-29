@@ -6,7 +6,7 @@
 size = Vector3(3.038042, 1.0416008, 0.07762337)
 
 [node name="FenceStraight" type="StaticBody3D" unique_id=1393721705]
-metadata/surface = &"metal"
+metadata/surface = &"wire"
 
 [node name="Model" type="Node3D" parent="." unique_id=699845785 instance=ExtResource("1_8vf5e")]
 

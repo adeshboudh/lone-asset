@@ -8,12 +8,16 @@ extends Resource
 @export_group("Impact effect")
 ## Sound id in the sound bank. Empty or missing = the generic world impact sound.
 @export var impact_sound: StringName = &""
+## True = no sound at all, so that what the bullet hits behind it is heard (fence wire).
+@export var quiet: bool = false
 ## Sparks, dust or splash thrown out of the hit point.
 @export var fx_color: Color = Color(0.8, 0.8, 0.8)
 @export var fx_count: int = 8
 @export var fx_speed_m: float = 3.0
 @export var fx_lifetime_s: float = 0.4
 @export var fx_size_m: float = 0.045
+## Solid chips that fall and stay on the floor for a few seconds (ImpactShards).
+@export var shard_count: int = 0
 
 @export_group("Impact flipbook")
 ## 4x4 sprite sheet played once, camera-facing, at the hit point. Null = no puff on this surface.

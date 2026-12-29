@@ -112,9 +112,11 @@ tools/ci           CI scripts (tests, export, budgets)
 
 ## Explicit cuts (stated, not discovered)
 
-Impact flipbooks left this list on 2026-12-26: shots had no visible result. `ImpactEffects` (one per level, called by group from `WeaponRig.Raycast` and `GuardWeapon`) only shows the hit; it is not a ballistics system.
+Impact flipbooks left this list on 2026-12-26: shots had no visible result. `ImpactEffects` (one per level, called by group from `Bullets`) only shows the hit.
 
-Retired with the old systems and must not be reintroduced beside the sandbox stack: old `game/player`, old `game/weapons` framework (`Weapon`, `WeaponLogic`, spread/sway/recoil/rules, `BallisticsSystem`, tracers), old `game/audio` service buses, `FpsArms`, old viewmodels, the inventory system + its UI (screens, containers, pickups, magazine filling/unloading, ammo craft, pouch/backpack/loose-ammo classes), ammo-box labels pipeline, loadout switching as built, per-round-chamber ballistics, `InputIntent`, schema ≤ 4 saves, binoculars + tagging, guard loot drops (no receiver system). The six RTV-port rule modules (manual/pellet/jam/inspect/optic/pip/laser) retired with the framework they extended — their behaviours already exist natively in `WeaponRig`. The training range scene and its HUD/status stay in the sandbox; only `core.tscn` and the Tab loadout menu were kept.
+Flying bullets left this list on 2026-12-29 (developer decision). The `Bullets` autoload (`game/autoload/bullets.gd`) moves every bullet, the player's and the guards', by one ray per physics tick; the first tick is flown inside `fire()`, so near hits are immediate. Do not add a second shooting path beside it. A hit collider can be null: ProtonScatter's rocks are bodies in the physics server without a node.
+
+Retired with the old systems and must not be reintroduced beside the sandbox stack: old `game/player`, old `game/weapons` framework (`Weapon`, `WeaponLogic`, spread/sway/recoil/rules, the old `BallisticsSystem` class, tracers), old `game/audio` service buses, `FpsArms`, old viewmodels, the inventory system + its UI (screens, containers, pickups, magazine filling/unloading, ammo craft, pouch/backpack/loose-ammo classes), ammo-box labels pipeline, loadout switching as built, per-round-chamber ballistics, `InputIntent`, schema ≤ 4 saves, binoculars + tagging, guard loot drops (no receiver system). The six RTV-port rule modules (manual/pellet/jam/inspect/optic/pip/laser) retired with the framework they extended — their behaviours already exist natively in `WeaponRig`. The training range scene and its HUD/status stay in the sandbox; only `core.tscn` and the Tab loadout menu were kept.
 
 ## Performance pitfalls
 

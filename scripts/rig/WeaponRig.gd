@@ -25,13 +25,8 @@ class_name WeaponRig
 #   callbacks and its PlayMagazineDetach (only the inventory calls it), UpdateBullets (bullet counters).
 # SANDBOX EDIT: no suppressor can be fitted yet, so activeMuzzle stays null and the suppressed shot and tails
 #   never play.
-# SANDBOX EDIT (Task 4): Raycast(spread) is back, simplified: no Hitbox/Mine/Pickup/surface effects;
-#   a collider with take_hit() (scripts/range/Target.gd) gets data.damage, and shot_hit is emitted.
-# SANDBOX EDIT (final review): Raycast order differs from the original. The original calls
-#   `raycast.force_raycast_update()` AFTER each Raycast(1.0) in the shotgun loop (Scripts/WeaponRig.gd ~411-413), so its pellet 1
-#   reads the cached result of the previous shot's last ray and every pellet's result runs one ray behind; its single-ray
-#   Raycast(0.0) never forces an update. Here Raycast() forces the update itself BEFORE reading the result, so every ray
-#   (pellet or single) reports its own hit. Better behavior, not a faithful port.
+# LONE-ASSET: Raycast(spread) sends a flying bullet along the barrel (Bullets autoload); the original hit at once
+#   with the ray itself.
 # ADDED LATER: ADS() dot + scope/PIP visuals, EquipOptic(), UpdateAimOffset(), rail movement in _input.
 # REPLACED: `interface.GetMagazine()` (inventory) is a tiny reserve-magazine counter below, and
 #   `interface.GetAmmo()` (loose rounds for manual guns) a reserve-round counter (reserveAmmo).
@@ -96,9 +91,6 @@ var audioInstance2D = preload("res://resources/AudioInstance2D.tscn")
 
 const CHARACTERS_LAYER: int = 2   # project.godot 3d_physics/layer_2
 const PELLET_SPREAD_DEG: float = 1.0   # each shotgun pellet flies up to this far off the barrel
-
-# Emitted when a shot hits something that has take_hit(). distance = metres from the ray origin.
-signal shot_hit(collider: Object, point: Vector3, distance: float)
 
 # Original stores bone indices in the .tscn (AK-12: slideIndex = 4, selectorIndex = 5). We look them up
 # by bone name (slide_bone / selector_bone) instead so you can see what they refer to. -1 = no such bone.
@@ -382,28 +374,27 @@ func FireEvent() -> void:
 
 	fireTimer = 0.0
 
-# Raycast(): fire one bullet ray. Tilts the ray randomly by up to `spread` degrees (yaw and pitch),
-# forces a physics query now, and if it hits something with take_hit() applies data.damage.
+# Raycast(): fire one bullet. Tilts the ray randomly by up to `spread` degrees (yaw and pitch) and sends a
+# bullet along it.
 func Raycast(spread: float) -> void:
 	raycast.rotation_degrees.x = randf_range(-spread, spread)
 	raycast.rotation_degrees.y = randf_range(-spread, spread)
-	# SANDBOX EDIT: force the update BEFORE reading (the original forces it after the shotgun's Raycast(1.0) and
-	# never for Raycast(0.0), so its results run one ray behind). See the header note.
-	raycast.force_raycast_update()
-	if raycast.is_colliding():
-		var hit_collider: Object = raycast.get_collider()
-		var hit_point := raycast.get_collision_point()
-		var hit_distance := raycast.global_position.distance_to(hit_point)
-		# LONE-ASSET SEAM: the shooter goes along (kill count, hit marker, where guards look), and the level's
-		# ImpactEffects shows the hit. By group, so scripts run with -s and bare rigs work without one.
-		var shooter: Node = SandboxExposureBridge.shooter_of(self)
-		var hit_normal := raycast.get_collision_normal()
-		if hit_normal.is_zero_approx():   # the barrel is already inside the target
-			hit_normal = (raycast.global_position - raycast.to_global(raycast.target_position)).normalized()
-		get_tree().call_group(&"impact_effects", &"show_hit", hit_collider, hit_point, hit_normal, shooter)
-		if hit_collider != null and hit_collider.has_method("take_hit"):
-			hit_collider.take_hit(data.damage, hit_point, hit_distance, shooter)
-			shot_hit.emit(hit_collider, hit_point, hit_distance)
+	# LONE-ASSET: the ray node only says where the barrel is and points; Bullets (game/autoload/bullets.gd) flies the
+	# bullet and deals the damage. Looked up by path, so scripts run with -s (no autoloads) still load this file.
+	var bullets: Node = get_node_or_null("/root/Bullets")
+	if bullets != null:
+		bullets.call("fire_gun", SightOrigin(), raycast.global_basis.z.normalized(), data,
+			raycast.collision_mask, SandboxExposureBridge.shooter_of(self))
+
+# LONE-ASSET: where bullets start, on the line the player aims along: the eye, because sights show their mark from there. From the
+# hip with the laser on it is the barrel, so the bullet lands on the laser point.
+func SightOrigin() -> Vector3:
+	if !gameData.isAiming:
+		for attachment in attachments.get_children():
+			if attachment.visible && attachment.get("active") == true:
+				return raycast.global_position
+	var camera := get_viewport().get_camera_3d()
+	return camera.global_position if camera != null else raycast.global_position
 
 # Jam chance grows as condition drops: <10 -> 10%, <25 -> 5%, <50 -> 2%, else 0%, 0 -> always.
 func Malfunction() -> bool:

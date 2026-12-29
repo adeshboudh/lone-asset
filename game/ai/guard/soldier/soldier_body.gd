@@ -7,6 +7,8 @@ const CLIPS: AnimationLibrary = preload("res://game/ai/guard/soldier/soldier_cli
 const MOTION: SoldierMotionSettings = preload("res://data/ai/soldier_motion.tres")
 const RAGDOLL: SoldierRagdollSettings = preload("res://data/ai/soldier_ragdoll.tres")
 const BLEND_S: float = 0.3
+## The front of the barrel, in the rifle's space (the barrel points along +Z).
+const BARREL_END: Vector3 = Vector3(0.0, 0.0, 0.57)
 
 var motion: SoldierMotion = SoldierMotion.new()
 
@@ -14,6 +16,7 @@ var motion: SoldierMotion = SoldierMotion.new()
 var ragdoll: SoldierRagdoll
 
 var _player: AnimationPlayer = AnimationPlayer.new()
+var _muzzle: MuzzleEffect = MuzzleEffect.new()
 
 @onready var _guard: Guard = owner as Guard
 
@@ -31,11 +34,13 @@ func _ready() -> void:
 	motion.settings = MOTION
 	motion.rifle_kick = skeleton.get_parent().get_node("Rifle/Kick")
 	skeleton.add_child(motion)
+	_add_muzzle_effect()
 	if _guard != null:
 		# The guard itself is not ready yet, so its own references are still empty.
 		var health: HealthComponent = _guard.get_node("%HealthComponent")
 		health.damaged.connect(_on_damaged)
 		health.died.connect(_on_died)
+		(_guard.get_node("%GuardWeapon") as GuardWeapon).fired.connect(_on_fired)
 
 
 func _process(_delta: float) -> void:
@@ -51,6 +56,18 @@ func _process(_delta: float) -> void:
 	if clip == &"reload":
 		_player.speed_scale = animation.length / maxf(_guard.weapon.reload_time_s, 0.1)
 	motion.searching = stance == SoldierRules.Stance.ALERT and clip != &"reload"
+
+
+func _add_muzzle_effect() -> void:
+	var barrel: Node3D = Node3D.new()
+	barrel.position = BARREL_END
+	motion.rifle_kick.add_child(barrel)
+	_muzzle.render_layer = 1
+	barrel.add_child(_muzzle)
+
+
+func _on_fired(_origin: Vector3, _direction: Vector3) -> void:
+	_muzzle.play(false, _guard.profile.weapon.suppressed)
 
 
 func _on_damaged(info: DamageInfo, _amount: float) -> void:

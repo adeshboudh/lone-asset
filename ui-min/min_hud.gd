@@ -203,9 +203,8 @@ func _update_ammo() -> void:
 	_pips.queue_redraw()
 
 
-## Bullets fly straight out of the barrel, so the cross covers where the barrel can point: the slow drift of the gun
+## Bullets land where the barrel's direction points from the eye (WeaponRig.SightOrigin), so the cross covers where the barrel can point: the slow drift of the gun
 ## (steady for each way of moving, so the cross does not pulse), plus recoil and turning as they happen.
-## Not counted: the muzzle sits beside the eye, so within a few metres shots land a little further off.
 func _update_crosshair(delta: float) -> void:
 	var camera: Camera3D = _core.get_camera()
 	var rig: WeaponRig = _rig()
@@ -266,7 +265,7 @@ func _on_damage_applied(target: Node, info: DamageInfo, killed: bool) -> void:
 		return
 	if target == _core.controller:
 		_hurt_flash = 1.0
-		Audio.play_2d(&"impact_body")
+		Audio.play_2d(&"impact_player")
 		var shooter: Node3D = info.source as Node3D
 		if shooter != null:
 			_hits_taken.append({"position": shooter.global_position, "age": 0.0})

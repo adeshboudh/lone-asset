@@ -201,7 +201,7 @@ SPDX-FileCopyrightText = "Unknown authors (sandbox character-stack scripts, scen
 SPDX-License-Identifier = "LicenseRef-Rifle-model-unknown"
 
 [[annotations]]
-path = ["game/ai/guard/soldier/t_soldier_*.res", "game/ai/guard/soldier/m_soldier_*.tres"]
+path = ["game/ai/guard/soldier/t_soldier_*.res", "game/ai/guard/soldier/m_soldier_*.tres", "game/ai/guard/soldier/hit_shapes.tscn"]
 precedence = "override"
 SPDX-FileCopyrightText = "buh (Sketchfab)"
 SPDX-License-Identifier = "CC-BY-4.0"

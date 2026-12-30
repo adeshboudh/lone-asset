@@ -31,6 +31,8 @@ var weapon: GuardWeapon:
 		return _weapon
 ## Source of randomness for search points, bursts and repositioning. Tests seed it.
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+## The bodies bullets hit in place of this one (SoldierHitShapes). The guard's own bullets pass through them.
+var hit_bodies: Array[RID] = []
 
 var _desired_velocity: Vector3 = Vector3.ZERO
 ## Zero = face the direction of travel.
@@ -87,8 +89,8 @@ func _ready() -> void:
 ## ai/guard_take_hit.gd) and applies it to the guard's HealthComponent.
 ## WeaponRig stays verbatim.
 func take_hit(damage: float, hit_point: Vector3, hit_distance: float, shooter: Node = null,
-		direction: Vector3 = Vector3.ZERO) -> void:
-	var info: DamageInfo = GuardTakeHit.convert(self, damage, hit_point, hit_distance)
+		direction: Vector3 = Vector3.ZERO, zone: StringName = &"") -> void:
+	var info: DamageInfo = GuardTakeHit.convert(self, damage, hit_point, hit_distance, zone)
 	info.source = shooter
 	info.direction = direction
 	_health.apply_damage(info)

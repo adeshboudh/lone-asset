@@ -89,7 +89,7 @@ var audioInstance2D = preload("res://resources/AudioInstance2D.tscn")
 # (InstallClipEvents); methods this script does not have (UpdateBullets...) are skipped.
 @export var clip_events: Array = []
 
-const CHARACTERS_LAYER: int = 2   # project.godot 3d_physics/layer_2
+const HIT_LAYER: int = 3   # project.godot 3d_physics/layer_3
 const PELLET_SPREAD_DEG: float = 1.0   # each shotgun pellet flies up to this far off the barrel
 
 # Original stores bone indices in the .tscn (AK-12: slideIndex = 4, selectorIndex = 5). We look them up
@@ -180,9 +180,9 @@ func _ready() -> void:
 	slotData.zoom = 1          # variable-zoom scopes: 1/2/3, changed with the wheel while aiming
 	muzzlePosition = muzzle.position  # rest position; fitting a suppressor pushes it 0.2 m forward
 
-	# LONE-ASSET: guards are on the "characters" layer, which the original mask (93) leaves out. The player's own
-	# body is on it too, so it is excepted. hit_from_inside: a guard at arm's length can already contain the barrel.
-	raycast.set_collision_mask_value(CHARACTERS_LAYER, true)
+	# LONE-ASSET: what bullets hit on people is on the "hit_shapes" layer; "characters" is only for walking. The
+	# player's own body is on it too, so it is excepted. hit_from_inside: a guard at arm's length can already contain the barrel.
+	raycast.set_collision_mask_value(HIT_LAYER, true)
 	raycast.hit_from_inside = true
 	var shooter: Node = SandboxExposureBridge.shooter_of(self)
 	if shooter is CollisionObject3D:

@@ -8,6 +8,8 @@ extends RefCounted
 ## the impact height against the guard's shape layout (body origin at the feet):
 ## head at/above 1.50 m, torso from 0.88 m, limb below that. The multipliers
 ## come from the project's HitZoneTable so tuning stays in data/.
+## A soldier's own hit shapes (HitPart) know their zone and pass it in; the height
+## only decides for the plain figures without them (guard.tscn, the range dummy).
 ## hit_distance is carried for signature parity with WeaponRig.Raycast (the
 ## sandbox model has no damage falloff); it is not part of DamageInfo.
 
@@ -25,12 +27,12 @@ const TORSO_MIN_Y: float = 0.88
 ## `guard` is the hit CharacterBody3D (the raycast collider, i.e. the Guard).
 ## hit_distance is carried for signature parity only (see above).
 @warning_ignore("unused_parameter")
-static func convert(guard: Node3D, damage: float, hit_point: Vector3, hit_distance: float) -> DamageInfo:
+static func convert(guard: Node3D, damage: float, hit_point: Vector3, hit_distance: float, zone: StringName = &"") -> DamageInfo:
 	var info: DamageInfo = DamageInfo.new()
 	info.type = &"ballistic"
-	info.amount = damage * ZONES.multiplier(zone_at(guard, hit_point))
+	info.hit_zone = zone if zone != &"" else zone_at(guard, hit_point)
+	info.amount = damage * ZONES.multiplier(info.hit_zone)
 	info.hit_position = hit_point
-	info.hit_zone = zone_at(guard, hit_point)
 	return info
 
 

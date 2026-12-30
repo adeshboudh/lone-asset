@@ -182,6 +182,7 @@ interact_use={
 
 3d_physics/layer_1="world"
 3d_physics/layer_2="characters"
+3d_physics/layer_3="hit_shapes"
 3d_physics/layer_4="interactables"
 
 [shader_globals]

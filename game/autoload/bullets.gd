@@ -52,8 +52,7 @@ func fire(origin: Vector3, aim: Vector3, caliber: CaliberDefinition, zero_m: flo
 	bullet.power = power
 	bullet.mask = mask
 	bullet.source = shooter
-	if shooter is CollisionObject3D:
-		bullet.exclude.append((shooter as CollisionObject3D).get_rid())
+	bullet.exclude = _bodies_of(shooter)
 	if _advance(bullet, get_physics_process_delta_time()):
 		_bullets.append(bullet)
 
@@ -70,8 +69,7 @@ func fire_gun(eye: Vector3, aim: Vector3, data: WeaponData, mask: int, shooter: 
 ## Metres to what the player aims at, at most `limit`. Looks through fence wire.
 func _seen_distance(eye: Vector3, aim: Vector3, limit: float, mask: int, shooter: Node) -> float:
 	var query: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(eye, eye + aim * limit, mask)
-	if shooter is CollisionObject3D:
-		query.exclude = [(shooter as CollisionObject3D).get_rid()]
+	query.exclude = _bodies_of(shooter)
 	for i: int in 4:
 		var seen: Dictionary = get_viewport().find_world_3d().direct_space_state.intersect_ray(query)
 		if seen.is_empty():
@@ -80,6 +78,16 @@ func _seen_distance(eye: Vector3, aim: Vector3, limit: float, mask: int, shooter
 			return eye.distance_to(seen["position"])
 		query.exclude = query.exclude + [seen["rid"]]
 	return limit
+
+
+## Nobody shoots themselves.
+func _bodies_of(shooter: Node) -> Array[RID]:
+	var bodies: Array[RID] = []
+	if shooter is CollisionObject3D:
+		bodies.append((shooter as CollisionObject3D).get_rid())
+	if shooter is Guard:
+		bodies.append_array((shooter as Guard).hit_bodies)
+	return bodies
 
 
 func clear() -> void:

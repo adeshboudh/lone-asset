@@ -82,8 +82,9 @@ func show_hit(collider: Node, point: Vector3, normal: Vector3, shooter: Node, di
 static func _body_sound(collider: Node, point: Vector3) -> StringName:
 	if collider.is_in_group(&"player"):
 		return &""
-	if collider.is_in_group(&"guards"):
-		match GuardTakeHit.zone_at(collider as Node3D, point):
+	var part: HitPart = collider as HitPart
+	if part != null or collider.is_in_group(&"guards"):
+		match part.zone if part != null else GuardTakeHit.zone_at(collider as Node3D, point):
 			&"head":
 				return &"impact_helmet"
 			&"torso":

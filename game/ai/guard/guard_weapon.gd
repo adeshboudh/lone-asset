@@ -7,9 +7,9 @@ extends Node
 ## still come from the guard's profile weapon. The magazine runs out and is
 ## changed (profile.magazine_rounds, weapon.reload_time_empty); spare magazines never do.
 
-## Physics layers 1 (world) + 2 (characters): cover stops bullets, the player
+## Physics layers 1 (world) + 3 (hit_shapes): cover stops bullets, the player
 ## and other guards can be hit. Same mask the retired ballistics used.
-const HIT_MASK: int = 3
+const HIT_MASK: int = 5
 
 signal fired(origin: Vector3, direction: Vector3)
 

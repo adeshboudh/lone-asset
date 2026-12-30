@@ -1,11 +1,12 @@
 class_name SoldierBody
 extends Node3D
 ## The look of a guard: a soldier carrying a rifle, animated from what the guard is doing. It only reads the guard;
-## hits still use the guard's own shapes.
+## bullets hit SoldierHitShapes, which follows this body.
 
 const CLIPS: AnimationLibrary = preload("res://game/ai/guard/soldier/soldier_clips.res")
 const MOTION: SoldierMotionSettings = preload("res://data/ai/soldier_motion.tres")
 const RAGDOLL: SoldierRagdollSettings = preload("res://data/ai/soldier_ragdoll.tres")
+const HIT_SHAPES: PackedScene = preload("res://game/ai/guard/soldier/hit_shapes.tscn")
 const BLEND_S: float = 0.3
 ## The front of the barrel, in the rifle's space (the barrel points along +Z).
 const BARREL_END: Vector3 = Vector3(0.0, 0.0, 0.57)
@@ -17,6 +18,7 @@ var ragdoll: SoldierRagdoll
 
 var _player: AnimationPlayer = AnimationPlayer.new()
 var _muzzle: MuzzleEffect = MuzzleEffect.new()
+var _hit_shapes: SoldierHitShapes = HIT_SHAPES.instantiate()
 
 @onready var _guard: Guard = owner as Guard
 
@@ -36,6 +38,8 @@ func _ready() -> void:
 	skeleton.add_child(motion)
 	_add_muzzle_effect()
 	if _guard != null:
+		add_child(_hit_shapes)
+		_hit_shapes.follow(skeleton, motion, _guard)
 		# The guard itself is not ready yet, so its own references are still empty.
 		var health: HealthComponent = _guard.get_node("%HealthComponent")
 		health.damaged.connect(_on_damaged)
@@ -84,6 +88,8 @@ func _on_damaged(info: DamageInfo, _amount: float) -> void:
 func _on_died(info: DamageInfo) -> void:
 	_player.stop(true)
 	motion.active = false
+	# Bullets fly over the dead.
+	_hit_shapes.queue_free()
 	ragdoll = SoldierRagdoll.new()
 	ragdoll.settings = RAGDOLL
 	_guard.add_child(ragdoll)

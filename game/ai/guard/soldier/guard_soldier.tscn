@@ -9,6 +9,7 @@
 [ext_resource type="Material" path="res://game/ai/guard/soldier/m_soldier_bproof.tres" id="vest"]
 
 [node name="GuardSoldier" instance=ExtResource("guard")]
+collision_layer = 2
 
 [node name="Model" parent="." index="6"]
 visible = false

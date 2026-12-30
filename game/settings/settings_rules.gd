@@ -16,13 +16,17 @@ enum Quality { LOW, MEDIUM, HIGH, ULTRA }
 ## What each quality preset turns on (design §9). Render scale is a separate setting.
 const PRESETS: Dictionary = {
 	Quality.LOW: {"shadow_size": 1024, "soft_shadows": 0, "msaa": 0, "fxaa": true, "ssao": false, "glow": false,
-		"lamp_shadows": false, "moon_shadow": false, "volumetric_fog": false, "ssr": false, "ssil": false, "sdfgi": false, "rain": 0.4},
+		"lamp_shadows": false, "moon_shadow": false, "volumetric_fog": false, "ssr": false, "ssil": false, "sdfgi": false, "rain": 0.4,
+		"tree_detail": 0.5},
 	Quality.MEDIUM: {"shadow_size": 2048, "soft_shadows": 1, "msaa": 0, "fxaa": true, "ssao": false, "glow": true,
-		"lamp_shadows": true, "moon_shadow": false, "volumetric_fog": true, "ssr": false, "ssil": false, "sdfgi": false, "rain": 0.7},
+		"lamp_shadows": true, "moon_shadow": false, "volumetric_fog": true, "ssr": false, "ssil": false, "sdfgi": false, "rain": 0.7,
+		"tree_detail": 1.0},
 	Quality.HIGH: {"shadow_size": 4096, "soft_shadows": 2, "msaa": 2, "fxaa": false, "ssao": true, "glow": true,
-		"lamp_shadows": true, "moon_shadow": true, "volumetric_fog": true, "ssr": true, "ssil": false, "sdfgi": false, "rain": 1.0},
+		"lamp_shadows": true, "moon_shadow": true, "volumetric_fog": true, "ssr": true, "ssil": false, "sdfgi": false, "rain": 1.0,
+		"tree_detail": 1.0},
 	Quality.ULTRA: {"shadow_size": 8192, "soft_shadows": 3, "msaa": 2, "fxaa": false, "ssao": true, "glow": true,
-		"lamp_shadows": true, "moon_shadow": true, "volumetric_fog": true, "ssr": true, "ssil": true, "sdfgi": true, "rain": 1.0},
+		"lamp_shadows": true, "moon_shadow": true, "volumetric_fog": true, "ssr": true, "ssil": true, "sdfgi": true, "rain": 1.0,
+		"tree_detail": 1.4},
 }
 
 ## Volume sliders run 0–1; below this a bus is muted.

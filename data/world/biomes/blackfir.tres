@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BiomeSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/world/biome_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+tree_density = 5.0
+tree_size = 5.0
+dead_share = 0.1

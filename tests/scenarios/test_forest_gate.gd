@@ -61,3 +61,42 @@ func test_the_ground_holds_the_player_outside() -> void:
 func _ticks(count: int) -> void:
 	for i: int in count:
 		await get_tree().physics_frame
+
+
+func test_low_graphics_change_to_simple_trees_sooner() -> void:
+	var before: int = Settings.quality
+	(_gate.get_node("Door") as Door).open(_controller)
+	Settings.quality = SettingsRules.Quality.MEDIUM
+	await _ticks(3)
+	var fir: Terrain3DMeshAsset = (_gate.forest.get_node("Terrain") as Terrain3D).assets.get_mesh_asset(ForestRules.Kind.GIANT)
+	var near: float = fir.lod0_range
+	var far: float = fir.lod2_range
+	Settings.quality = SettingsRules.Quality.LOW
+	await _ticks(3)
+	assert_float(fir.lod0_range).is_equal_approx(near * 0.5, 0.01)
+	assert_float(fir.lod2_range).is_equal(far)
+	Settings.quality = SettingsRules.Quality.MEDIUM
+	await _ticks(3)
+	assert_float(fir.lod0_range).is_equal_approx(near, 0.01)
+	Settings.quality = before
+
+
+## Guards walk on the post's navigation mesh; a trunk on it would stop them.
+func test_no_trunk_stands_where_guards_walk() -> void:
+	(_gate.get_node("Door") as Door).open(_controller)
+	await _ticks(3)
+	var regions: Array[Node] = _gate.forest.find_children("*", "NavigationRegion3D", true, false)
+	assert_array(regions).is_not_empty()
+	await _ticks(5)
+	var map: RID = (regions[0] as NavigationRegion3D).get_navigation_map()
+	var post: Vector3 = (regions[0] as NavigationRegion3D).get_bounds().get_center()
+	assert_float(NavigationServer3D.map_get_closest_point(map, post).distance_to(post)).is_less(5.0)
+	var trunks: Array[Node] = _gate.forest.get_node("Trunks").get_children()
+	assert_int(trunks.size()).is_greater(1000)
+	var blocking: Array[Vector3] = []
+	for trunk: Node3D in trunks:
+		var foot: Vector3 = trunk.global_position + Vector3.DOWN * 3.5
+		var walkable: Vector3 = NavigationServer3D.map_get_closest_point(map, foot)
+		if Vector2(foot.x - walkable.x, foot.z - walkable.z).length() < 0.3 and absf(foot.y - walkable.y) < 2.0:
+			blocking.append(foot)
+	assert_array(blocking).is_empty()

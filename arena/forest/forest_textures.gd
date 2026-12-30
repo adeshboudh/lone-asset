@@ -1,44 +1,8 @@
 class_name ForestTextures
 extends RefCounted
-## Draws the pictures of the forest test: a fir branch, bark, grass and three grounds. Used by build_forest.gd only.
+## Draws the pictures of the forest test: grass, stone and three grounds. Used by build_forest.gd only.
 
 static var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
-
-
-## A fir branch pointing up: a twig with side twigs, all covered in needles.
-static func branch() -> Image:
-	_rng.seed = 7
-	var size: Vector2i = Vector2i(1024, 1536)
-	var image: Image = Image.create_empty(size.x, size.y, false, Image.FORMAT_RGBA8)
-	image.fill(Color(0.09, 0.15, 0.07, 0.0))
-	var base: Vector2 = Vector2(size.x * 0.5, size.y - 4.0)
-	var tip: Vector2 = Vector2(size.x * 0.5, 110.0)
-	_twig(image, base, tip, 8.0, 52.0)
-	for i: int in 18:
-		var t: float = 0.06 + 0.88 * i / 17.0
-		var side: float = -1.0 if i % 2 == 0 else 1.0
-		var reach: float = lerpf(470.0, 70.0, pow(t, 0.85)) * _rng.randf_range(0.85, 1.0)
-		var angle: float = deg_to_rad(_rng.randf_range(40.0, 52.0)) * side
-		var from: Vector2 = base.lerp(tip, t)
-		_twig(image, from, from + Vector2.UP.rotated(angle) * reach, 5.0, 46.0)
-	image.resize(size.x / 4, size.y / 4, Image.INTERPOLATE_LANCZOS)
-	return image
-
-
-static func _twig(image: Image, from: Vector2, to: Vector2, width: float, needle: float) -> void:
-	var length: float = from.distance_to(to)
-	var direction: Vector2 = from.direction_to(to)
-	var steps: int = int(length / 11.0)
-	for i: int in steps:
-		var t: float = float(i) / steps
-		var at: Vector2 = from.lerp(to, t)
-		var reach: float = needle * lerpf(1.0, 0.55, t) * _rng.randf_range(0.75, 1.1)
-		var shade: float = _rng.randf_range(0.65, 1.35) * lerpf(0.8, 1.15, t)
-		var color: Color = Color(0.105 * shade, 0.185 * shade, 0.085 * shade, 1.0)
-		for side: float in [-1.0, 1.0]:
-			var lean: float = deg_to_rad(_rng.randf_range(38.0, 62.0)) * side
-			_line(image, at, at + direction.rotated(lean) * reach, 4, color)
-	_line(image, from, to, int(width), Color(0.17, 0.12, 0.08))
 
 
 static func _line(image: Image, from: Vector2, to: Vector2, width: int, color: Color) -> void:
@@ -123,6 +87,18 @@ static func surface(dark: Color, light: Color, frequency: float, bump: float, ro
 ## Compressed for the graphics card, with smaller copies for distance.
 static func save(image: Image, path: String) -> Texture2D:
 	image.generate_mipmaps()
+	image.compress(Image.COMPRESS_S3TC)
+	var texture: ImageTexture = ImageTexture.create_from_image(image)
+	ResourceSaver.save(texture, path, ResourceSaver.FLAG_COMPRESS)
+	texture.take_over_path(path)
+	return texture
+
+
+## As save(), for a cut-out picture: the smaller copies keep as much of the leaves as the large one.
+static func save_cutout(image: Image, path: String) -> Texture2D:
+	image.convert(Image.FORMAT_RGBA8)
+	image.generate_mipmaps()
+	preload("res://addons/cosmo_tree_gen/core/impostor_gen.gd")._preserve_coverage(image)
 	image.compress(Image.COMPRESS_S3TC)
 	var texture: ImageTexture = ImageTexture.create_from_image(image)
 	ResourceSaver.save(texture, path, ResourceSaver.FLAG_COMPRESS)

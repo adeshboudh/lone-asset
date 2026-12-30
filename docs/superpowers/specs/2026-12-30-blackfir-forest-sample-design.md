@@ -45,7 +45,7 @@ Scans are reduced to game size: about 2,000 triangles for the nearest tree and a
 
 ## Speed
 
-Measured on the developer's Intel UHD laptop in each step, at the same places as the 2026-12-27 test (35 to 37 fps on Medium at render scale 0.75, 960 x 1054).
+Measured in each step with `arena/forest/measure_forest.tscn` at four fixed places, against the forest as it was before. The 35 to 37 fps of 2026-12-27 came from the older i5-10210U laptop; this work is measured on an i7-13620H (also Intel UHD), so only numbers from one computer may be compared.
 
 - Low must stay at least as fast as the forest is now. It uses fewer trees and a still cloud picture.
 - Medium and up may cost more; the numbers are reported with every step.

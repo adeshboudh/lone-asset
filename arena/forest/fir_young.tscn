@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://arena/forest/fir_young_lod0.res" id="1_ok43s"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/fir_young_lod1.res" id="2_hsvkr"]
+[ext_resource type="QuadMesh" path="res://arena/forest/fir_young_lod2.res" id="3_7oo4c"]
+
+[node name="FirYoung" type="Node3D" unique_id=702740003]
+
+[node name="FirYoungLOD0" type="MeshInstance3D" parent="." unique_id=1033747776]
+mesh = ExtResource("1_ok43s")
+
+[node name="FirYoungLOD1" type="MeshInstance3D" parent="." unique_id=95301249]
+mesh = ExtResource("2_hsvkr")
+
+[node name="FirYoungLOD2" type="MeshInstance3D" parent="." unique_id=1203228201]
+mesh = ExtResource("3_7oo4c")

@@ -8,6 +8,10 @@ const POST_PATH: String = "res://arena/guard_post/guard_post.tscn"
 
 var forest: Node3D
 
+var _quality: int = -1
+## The distances the forest was made with: Terrain3DMeshAsset -> [near mesh, middle mesh].
+var _ranges: Dictionary = {}
+
 @onready var _door: Door = $Door
 
 
@@ -21,10 +25,26 @@ func _physics_process(_delta: float) -> void:
 		forest.top_level = true
 		forest.add_child((load(POST_PATH) as PackedScene).instantiate())
 		add_child(forest)
+		_quality = -1
+	if forest != null and _quality != Settings.quality:
+		_quality = Settings.quality
+		_set_tree_detail(SettingsRules.preset(_quality)["tree_detail"])
 	if forest != null and forest.visible != needed:
 		forest.visible = needed
 		# Nobody walks, listens or shoots in a forest that is not there.
 		forest.get_node("GuardPost/People").process_mode = PROCESS_MODE_INHERIT if needed else PROCESS_MODE_DISABLED
+
+
+## Lower graphics levels change to the simpler trees nearer to the player. The flat pictures reach as far as ever.
+func _set_tree_detail(detail: float) -> void:
+	var assets: Terrain3DAssets = (forest.get_node("Terrain") as Terrain3D).assets
+	for id: int in assets.get_mesh_count():
+		var mesh: Terrain3DMeshAsset = assets.get_mesh_asset(id)
+		if mesh.last_lod < 2:
+			continue  # grass
+		var made: Array = _ranges.get_or_add(mesh, [mesh.lod0_range, mesh.lod1_range])
+		mesh.lod0_range = made[0] * detail
+		mesh.lod1_range = made[1] * detail
 
 
 ## Outside is anywhere beyond the course's walls.

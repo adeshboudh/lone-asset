@@ -1,0 +1,340 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1450' width='1600' height='1450'>
+<title>Rough story map of the border region</title>
+<rect width='1600' height='1450' fill='#efe8d6'/>
+<clipPath id='m'><rect width='1600' height='1080'/></clipPath><g clip-path='url(#m)'>
+<path d='M60 430 C55 392 75 320 120 270 C165 220 257 160 330 130 C403 100 492 83 560 90 C628 97 712 135 740 170 C768 205 760 267 730 300 C700 333 627 347 560 370 C493 393 398 418 330 440 C262 462 195 502 150 500 C105 498 65 468 60 430 Z' fill='#c9c6c0'/>
+<path d='M300 520 C334 497 413 473 470 470 C527 467 602 477 640 500 C678 523 700 572 700 610 C700 648 678 700 640 725 C602 750 522 762 470 760 C418 758 364 735 330 710 C296 685 270 642 265 610 C260 578 266 543 300 520 Z' fill='#7f9a7c'/>
+<path d='M60 590 C83 563 158 550 190 560 C222 570 247 615 255 650 C263 685 262 745 240 770 C218 795 152 808 120 800 C88 792 60 755 50 720 C40 685 37 617 60 590 Z' fill='#a39a8c'/>
+<path d='M330 800 C363 781 482 784 560 775 C638 766 735 742 800 745 C865 748 933 768 950 790 C967 812 952 858 900 875 C848 892 730 892 640 895 C550 898 412 906 360 890 C308 874 297 819 330 800 Z' fill='#b9ad83'/>
+<path d='M745 480 C773 462 868 469 930 480 C992 491 1058 527 1120 545 C1182 563 1265 569 1300 590 C1335 611 1358 653 1330 670 C1302 687 1202 693 1130 690 C1058 687 962 667 900 650 C838 633 786 618 760 590 C734 562 717 498 745 480 Z' fill='#c3cfa0'/>
+<path d='M1010 720 C1047 704 1162 708 1220 715 C1278 722 1342 738 1360 760 C1378 782 1368 832 1330 850 C1292 868 1185 877 1130 870 C1075 863 1020 835 1000 810 C980 785 973 736 1010 720 Z' fill='#d9cd98'/>
+<path d='M1070 120 C1087 88 1152 58 1190 60 C1228 62 1270 97 1300 130 C1330 163 1355 215 1370 260 C1385 305 1403 370 1390 400 C1377 430 1325 448 1290 440 C1255 432 1213 382 1180 350 C1147 318 1108 288 1090 250 C1072 212 1053 152 1070 120 Z' fill='#dfe7ea'/>
+<path d='M890 150 C903 125 952 112 980 112 C1008 112 1046 127 1060 150 C1074 173 1075 228 1065 250 C1055 272 1028 283 1000 285 C972 287 918 284 900 262 C882 240 877 175 890 150 Z' fill='#cfc3bb'/>
+<path d='M655 345 C655 322 668 299 700 290 C732 281 818 277 850 290 C882 303 897 344 890 370 C883 396 842 435 810 445 C778 455 726 447 700 430 C674 413 655 368 655 345 Z' fill='#bdb3a2'/>
+<path d='M120 965 C167 948 313 950 420 950 C527 950 657 966 760 965 C863 964 952 946 1040 945 C1128 944 1250 942 1290 960 C1330 978 1368 1033 1280 1050 C1192 1067 950 1062 760 1062 C570 1062 247 1068 140 1052 C33 1036 73 982 120 965 Z' fill='#a9c492'/>
+<path d='M1215 -20 C1157 -7 1268 35 1290 60 C1312 85 1327 98 1345 130 C1363 162 1387 207 1400 250 C1413 293 1425 348 1425 390 C1425 432 1402 462 1400 500 C1398 538 1406 577 1415 620 C1424 663 1441 713 1455 760 C1469 807 1488 843 1500 900 C1512 957 1507 1067 1530 1100 C1553 1133 1622 1287 1640 1100 C1658 913 1711 167 1640 -20 C1569 -207 1273 -33 1215 -20 Z' fill='#9fb6c1' stroke='#6d8794' stroke-width='3'/>
+<g transform='translate(574 100) scale(1.05)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(512 129) scale(0.95)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(453 142) scale(1.06)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(388 147) scale(1.15)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(586 158) scale(1.16)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(647 162) scale(1.09)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(327 180) scale(0.98)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(227 204) scale(1.17)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(593 236) scale(0.97)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(284 239) scale(0.95)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(679 239) scale(1.17)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(146 260) scale(1.13)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(732 272) scale(1.06)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(561 291) scale(1.12)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(645 301) scale(0.85)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(493 319) scale(0.93)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(579 360) scale(1.17)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(117 367) scale(0.90)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(305 372) scale(0.91)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(419 372) scale(0.96)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(235 373) scale(1.04)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(175 375) scale(1.01)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(75 413) scale(1.01)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(344 419) scale(0.98)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(271 426) scale(1.02)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(146 442) scale(0.95)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(196 484) scale(1.11)'><path d='M-26 18 L0 -26 L26 18' fill='#efeeeb' stroke='#5b5852' stroke-width='2'/><path d='M0 -26 L26 18 L8 18 L4 0 Z' fill='#a5a199'/></g>
+<g transform='translate(496 476) scale(1.12)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(421 489) scale(1.02)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(457 489) scale(1.01)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(569 490) scale(1.01)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(530 496) scale(0.87)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(388 500) scale(1.07)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(631 501) scale(1.09)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(602 517) scale(1.19)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(655 529) scale(0.97)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(304 550) scale(0.94)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(663 563) scale(0.88)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(384 579) scale(1.01)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(430 579) scale(1.11)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(336 580) scale(1.11)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(305 588) scale(1.15)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(667 597) scale(1.01)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(279 602) scale(1.15)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(697 615) scale(1.04)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(669 624) scale(0.91)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(405 625) scale(0.87)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(377 626) scale(1.00)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(296 628) scale(0.97)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(323 632) scale(1.11)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(575 656) scale(0.98)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(636 662) scale(1.20)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(420 672) scale(0.93)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(505 675) scale(1.18)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(470 677) scale(0.86)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(370 678) scale(1.14)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(608 678) scale(1.00)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(541 691) scale(0.94)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(393 693) scale(0.91)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(335 695) scale(1.16)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(440 700) scale(1.06)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(485 702) scale(1.18)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(633 706) scale(1.02)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(577 712) scale(1.08)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(369 720) scale(0.98)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(513 720) scale(1.04)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(466 723) scale(0.99)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(422 734) scale(1.03)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(567 739) scale(1.06)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(535 741) scale(1.16)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(477 757) scale(1.09)'><path d='M0 -13 L7 7 L-7 7 Z' fill='#47654a'/><path d='M0 7 V11' stroke='#4b3d2e' stroke-width='2'/></g>
+<g transform='translate(177 566) scale(1.17)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(88 585) scale(1.04)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(134 595) scale(0.92)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(173 601) scale(0.99)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(220 618) scale(1.07)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(59 632) scale(1.12)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(110 633) scale(1.07)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(174 643) scale(1.02)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(88 666) scale(1.05)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(242 720) scale(0.93)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(54 721) scale(0.89)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(241 756) scale(0.98)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(102 772) scale(0.99)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(199 779) scale(0.96)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(144 785) scale(1.17)'><path d='M0 10 V-11 M0 -2 L6 -8 M0 2 L-6 -4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(758 751) scale(0.94)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(811 765) scale(0.98)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(858 777) scale(1.19)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(634 779) scale(0.88)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(508 782) scale(1.02)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(562 784) scale(1.18)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(430 800) scale(1.12)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(932 800) scale(0.96)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(865 827) scale(1.04)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(354 839) scale(0.90)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(754 870) scale(0.95)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(865 874) scale(1.15)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(691 880) scale(1.01)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(393 883) scale(1.20)'><path d='M-17 6 Q0 -15 17 6' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(1117 557) scale(1.08)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(977 558) scale(1.04)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1174 571) scale(1.09)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(765 579) scale(1.13)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1029 580) scale(0.87)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1076 585) scale(1.05)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1222 587) scale(0.86)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1272 596) scale(0.90)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1134 596) scale(1.13)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(911 606) scale(1.06)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(854 624) scale(1.04)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(936 638) scale(1.00)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1023 648) scale(0.86)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1168 656) scale(1.10)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1125 657) scale(0.87)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(971 662) scale(1.11)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1065 664) scale(0.99)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1209 665) scale(1.09)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1271 670) scale(0.87)'><circle cy='-5' r='5.5' fill='#8fa25a'/><path d='M0 0 V9' stroke='#f4f1e6' stroke-width='2.4'/></g>
+<g transform='translate(1033 722) scale(0.87)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1230 726) scale(0.91)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1075 753) scale(1.08)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1127 775) scale(0.86)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1318 793) scale(1.02)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1015 800) scale(1.17)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1087 819) scale(0.93)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1163 847) scale(1.05)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1292 853) scale(1.16)'><path d='M-14 -5 H14 M-14 0 H14 M-14 5 H14' stroke='#b59f56' stroke-width='1.8'/></g>
+<g transform='translate(1195 75) scale(1.04)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1149 106) scale(1.01)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1202 130) scale(0.87)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1257 142) scale(0.95)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1153 153) scale(0.91)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1083 158) scale(1.14)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1189 192) scale(0.91)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1133 197) scale(0.93)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1239 202) scale(1.13)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1117 271) scale(0.88)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1174 277) scale(1.08)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1262 277) scale(1.17)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1360 278) scale(1.15)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1372 320) scale(1.06)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1375 369) scale(0.86)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1247 393) scale(0.90)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(1313 401) scale(1.15)'><path d='M-12 6 L-5 -7 L3 -3 L11 6 Z' fill='#55585c'/><path d='M-5 -7 L3 -3 L-1 0 Z' fill='#ffffff'/></g>
+<g transform='translate(973 115) scale(1.02)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(1014 131) scale(1.00)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(937 132) scale(1.13)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(905 147) scale(1.07)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(1060 155) scale(0.90)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(1037 179) scale(1.03)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(1026 239) scale(0.91)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(1057 247) scale(0.85)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(906 261) scale(1.04)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(948 263) scale(1.15)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(997 276) scale(0.86)'><path d='M-8 7 V-3 L0 -10 L8 -3 V7 Z' fill='#7d6a60'/></g>
+<g transform='translate(718 291) scale(1.07)'><path d='M-12 -4 H12 M-8 1 H8 M-4 6 H4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(766 293) scale(1.00)'><path d='M-12 -4 H12 M-8 1 H8 M-4 6 H4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(847 314) scale(1.15)'><path d='M-12 -4 H12 M-8 1 H8 M-4 6 H4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(658 350) scale(0.91)'><path d='M-12 -4 H12 M-8 1 H8 M-4 6 H4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(870 357) scale(0.91)'><path d='M-12 -4 H12 M-8 1 H8 M-4 6 H4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(756 394) scale(0.99)'><path d='M-12 -4 H12 M-8 1 H8 M-4 6 H4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(820 395) scale(1.10)'><path d='M-12 -4 H12 M-8 1 H8 M-4 6 H4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(785 434) scale(0.93)'><path d='M-12 -4 H12 M-8 1 H8 M-4 6 H4' stroke='#4c4a44' stroke-width='1.6' fill='none' stroke-linecap='round'/></g>
+<g transform='translate(501 957) scale(1.07)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(544 957) scale(1.09)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(293 957) scale(1.12)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(434 958) scale(0.96)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(880 958) scale(0.88)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(947 958) scale(1.16)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(392 959) scale(1.08)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(839 963) scale(0.99)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(230 963) scale(1.01)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(145 964) scale(1.04)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(629 965) scale(0.96)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(801 967) scale(0.87)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(765 969) scale(0.86)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(593 975) scale(0.94)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(684 978) scale(0.89)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(1280 982) scale(1.10)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(205 993) scale(1.19)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(909 1017) scale(0.90)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(759 1020) scale(0.86)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(141 1021) scale(0.98)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(715 1025) scale(0.94)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(669 1028) scale(0.91)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(559 1029) scale(1.14)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(607 1030) scale(0.94)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(874 1031) scale(0.90)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(837 1033) scale(1.03)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(948 1035) scale(1.01)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(217 1037) scale(1.05)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(1013 1038) scale(1.05)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(522 1039) scale(0.90)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(449 1041) scale(1.00)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(798 1042) scale(1.09)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(173 1046) scale(1.01)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(260 1049) scale(1.20)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(296 1053) scale(0.86)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(404 1053) scale(0.92)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(334 1055) scale(1.18)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(694 1055) scale(1.01)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(755 1057) scale(0.99)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<g transform='translate(650 1059) scale(0.93)'><circle r='7' fill='#6f9457'/><circle cx='6' cy='3' r='5' fill='#7fa365'/></g>
+<path d='M520 300 C527 318 538 385 560 410 C582 435 617 432 650 450 C683 468 722 500 760 520 C798 540 832 555 880 570 C928 585 992 598 1050 610 C1108 622 1167 632 1230 640 C1293 648 1397 657 1430 660' fill='none' stroke='#7d9dac' stroke-width='8' stroke-linecap='round'/>
+<ellipse cx='560' cy='412' rx='46' ry='21' fill='#9fb6c1' stroke='#6d8794' stroke-width='2'/>
+<path d='M850 545 C825 528 725 474 700 440 C675 406 700 357 700 340' fill='none' stroke='#8d7a5a' stroke-width='3'/>
+<path d='M850 545 C828 566 747 629 720 670 C693 711 695 770 690 790' fill='none' stroke='#8d7a5a' stroke-width='3'/>
+<path d='M850 545 C888 561 1025 600 1080 640 C1135 680 1163 761 1180 785' fill='none' stroke='#8d7a5a' stroke-width='3'/>
+<path d='M560 615 C587 624 693 661 720 670' fill='none' stroke='#8d7a5a' stroke-width='3'/>
+<path d='M1000 985 C950 988 800 997 700 1000 C600 1003 450 1004 400 1005' fill='none' stroke='#8d7a5a' stroke-width='3'/>
+<path d='M560 615 C522 622 398 649 330 660 C262 671 180 677 150 680' fill='none' stroke='#8d7a5a' stroke-width='3'/>
+<path d='M1325 235 C1301 235 1234 241 1180 235 C1126 229 1038 184 1000 200 C962 216 972 290 950 330 C928 370 887 404 870 440 C853 476 840 502 850 545 C860 588 908 646 930 700 C952 754 973 822 985 870 C997 918 998 966 1000 985' fill='none' stroke='#3b3833' stroke-width='5'/>
+<path d='M1325 235 C1301 235 1234 241 1180 235 C1126 229 1038 184 1000 200 C962 216 972 290 950 330 C928 370 887 404 870 440 C853 476 840 502 850 545 C860 588 908 646 930 700 C952 754 973 822 985 870 C997 918 998 966 1000 985' fill='none' stroke='#efe8d6' stroke-width='2.4' stroke-dasharray='9 9'/>
+<path d='M-10 880 C22 880 112 875 180 880 C248 885 322 905 400 912 C478 919 567 921 650 920 C733 919 825 908 900 905 C975 902 1033 908 1100 905 C1167 902 1233 890 1300 890 C1367 890 1467 902 1500 905' fill='none' stroke='#a23b2e' stroke-width='5' stroke-dasharray='22 9 4 9'/>
+<path d='M400 1005 C440 977 627 901 640 835 C653 769 562 636 480 610 C398 584 33 651 150 680 C267 709 1063 808 1180 785 C1297 762 826 621 850 545 C874 469 1300 388 1325 330 C1350 272 1104 198 1000 200 C896 202 765 301 700 340 C635 379 654 454 612 432 C570 410 477 243 450 205' fill='none' stroke='#a23b2e' stroke-width='2.5' stroke-dasharray='3 8' opacity='.85'/>
+<text x='900' y='78' font-size='34' text-anchor='middle' fill='#5a3a30' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' letter-spacing='6'>THE NORTHERN STATE</text>
+<text x='1190' y='1040' font-size='32' text-anchor='middle' fill='#3d5230' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' letter-spacing='8'>HOMELAND</text>
+<text x='305' y='308' font-size='26' text-anchor='middle' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-style='italic'>Karnel Mountains</text>
+<text x='445' y='550' font-size='25' text-anchor='middle' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-style='italic'>Blackfir Forest</text>
+<text x='525' y='875' font-size='22' text-anchor='middle' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-style='italic'>Border Hills</text>
+<text x='1500' y='480' font-size='32' text-anchor='middle' fill='#3f5b69' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-style='italic'>Grey Sea</text>
+<text x='505' y='425' font-size='18' text-anchor='end' fill='#3f5b69' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-style='italic'>Lake Tiven</text>
+<text x='1190' y='610' font-size='20' text-anchor='middle' fill='#3f5b69' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-style='italic'>River Vesla</text>
+<text x='160' y='868' font-size='18' text-anchor='middle' fill='#a23b2e' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >closed border</text>
+<text x='974' y='200' font-size='27' text-anchor='end' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Dravnik</text>
+<text x='974' y='220' font-size='16' text-anchor='end' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >capital of the Northern State</text>
+<text x='876' y='515' font-size='23' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Tolmen</text>
+<text x='876' y='535' font-size='16' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >rail and factory city</text>
+<rect x='1315' y='225' width='20' height='20' fill='#2b2924' stroke='#2b2924' stroke-width='2.5'/>
+<text x='1325' y='197' font-size='23' text-anchor='middle' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Sorvik</text>
+<text x='1325' y='217' font-size='16' text-anchor='middle' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >ice port</text>
+<rect x='990' y='975' width='20' height='20' fill='#2b2924' stroke='#2b2924' stroke-width='2.5'/>
+<text x='1026' y='985' font-size='23' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Brennick</text>
+<text x='1026' y='1005' font-size='16' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >last town before the border</text>
+<text x='726' y='340' font-size='23' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Rudvek</text>
+<text x='726' y='360' font-size='16' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >mining town</text>
+<rect x='553' y='608' width='14' height='14' fill='#2b2924' stroke='#2b2924' stroke-width='2.5'/>
+<text x='560' y='577' font-size='23' text-anchor='middle' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Lesna</text>
+<text x='560' y='597' font-size='16' text-anchor='middle' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >logging village</text>
+<text x='150' y='720' font-size='23' text-anchor='middle' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Zhelin</text>
+<text x='150' y='740' font-size='16' text-anchor='middle' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >burnt, abandoned</text>
+<text x='1206' y='785' font-size='23' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Polgrad</text>
+<text x='1206' y='805' font-size='16' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >farm town</text>
+<circle cx='400' cy='1005' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='400' y='1012' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>0</text>
+<text x='374' y='1011' font-size='20' text-anchor='end' fill='#7c2a20' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Camp Hollis</text>
+<circle cx='640' cy='835' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='640' y='842' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>1</text>
+<text x='666' y='841' font-size='20' text-anchor='start' fill='#7c2a20' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Radar Hill 41</text>
+<circle cx='480' cy='610' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='480' y='617' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>2</text>
+<text x='480' y='652' font-size='20' text-anchor='middle' fill='#7c2a20' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Relay Mast</text>
+<circle cx='150' cy='680' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='150' y='687' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>3</text>
+<circle cx='1180' cy='785' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='1180' y='792' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>4</text>
+<circle cx='850' cy='545' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='850' y='552' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>5</text>
+<text x='824' y='551' font-size='20' text-anchor='end' fill='#7c2a20' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Tolmen Yards</text>
+<circle cx='1325' cy='330' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='1325' y='337' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>6</text>
+<text x='1299' y='336' font-size='20' text-anchor='end' fill='#7c2a20' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>The Lighthouse</text>
+<circle cx='1000' cy='200' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='1000' y='207' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>7</text>
+<circle cx='700' cy='340' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='700' y='347' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>8</text>
+<circle cx='612' cy='432' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='612' y='439' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>9</text>
+<text x='638' y='438' font-size='20' text-anchor='start' fill='#7c2a20' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Tiven Dam</text>
+<circle cx='450' cy='205' r='18' fill='#a23b2e' stroke='#f1ebdb' stroke-width='3'/>
+<text x='450' y='212' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>10</text>
+<text x='450' y='247' font-size='20' text-anchor='middle' fill='#7c2a20' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>The Warden, 2,870 m</text>
+<path d='M1540 130 V60 M1540 52 l-9 20 h18 Z' stroke='#2b2924' stroke-width='3' fill='#2b2924'/>
+<text x='1540' y='156' font-size='22' text-anchor='middle' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >N</text>
+<path d='M60 1050 H260 M60 1042 V1058 M260 1042 V1058' stroke='#2b2924' stroke-width='3'/>
+<text x='160' y='1040' font-size='18' text-anchor='middle' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >20 km</text>
+</g>
+<path d='M0 1080 H1600' stroke='#2b2924' stroke-width='3'/>
+<circle cx='45' cy='1128' r='18' fill='#a23b2e'/><text x='45' y='1135' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>0</text>
+<text x='77' y='1126' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Training (September)</text>
+<text x='77' y='1150' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Camp Hollis, Homeland</text>
+<text x='77' y='1173' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Green hills, late summer</text>
+<circle cx='435' cy='1128' r='18' fill='#a23b2e'/><text x='435' y='1135' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>1</text>
+<text x='467' y='1126' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>First Light (early October)</text>
+<text x='467' y='1150' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Radar Hill 41</text>
+<text x='467' y='1173' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Border hills, boulders</text>
+<circle cx='825' cy='1128' r='18' fill='#a23b2e'/><text x='825' y='1135' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>2</text>
+<text x='857' y='1126' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Dead Air (late October)</text>
+<text x='857' y='1150' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Relay Mast, Blackfir Forest</text>
+<text x='857' y='1173' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Deep fir forest, bog, fog</text>
+<circle cx='1215' cy='1128' r='18' fill='#a23b2e'/><text x='1215' y='1135' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>3</text>
+<text x='1247' y='1126' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Cold Ashes (early November)</text>
+<text x='1247' y='1150' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Zhelin</text>
+<text x='1247' y='1173' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Burnt forest, ash, ruins</text>
+<circle cx='45' cy='1233' r='18' fill='#a23b2e'/><text x='45' y='1240' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>4</text>
+<text x='77' y='1231' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Bitter Harvest (mid November)</text>
+<text x='77' y='1255' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Polgrad</text>
+<text x='77' y='1278' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Open fields, silos, frost</text>
+<circle cx='435' cy='1233' r='18' fill='#a23b2e'/><text x='435' y='1240' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>5</text>
+<text x='467' y='1231' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Empty Shelves (late November)</text>
+<text x='467' y='1255' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Tolmen Yards</text>
+<text x='467' y='1278' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >River valley, mud, rain</text>
+<circle cx='825' cy='1233' r='18' fill='#a23b2e'/><text x='825' y='1240' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>6</text>
+<text x='857' y='1231' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Inside Voice (December)</text>
+<text x='857' y='1255' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >The Lighthouse, Sorvik</text>
+<text x='857' y='1278' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Frozen coast, black rock</text>
+<circle cx='1215' cy='1233' r='18' fill='#a23b2e'/><text x='1215' y='1240' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>7</text>
+<text x='1247' y='1231' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Night Train (late December)</text>
+<text x='1247' y='1255' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Dravnik Central Station</text>
+<text x='1247' y='1278' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Old city in the snow</text>
+<circle cx='45' cy='1338' r='18' fill='#a23b2e'/><text x='45' y='1345' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>8</text>
+<text x='77' y='1336' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Deep Seam (early January)</text>
+<text x='77' y='1360' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Rudvek</text>
+<text x='77' y='1383' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Quarry, mine tunnels</text>
+<circle cx='435' cy='1338' r='18' fill='#a23b2e'/><text x='435' y='1345' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>9</text>
+<text x='467' y='1336' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Still Water (mid January)</text>
+<text x='467' y='1360' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Tiven Dam</text>
+<text x='467' y='1383' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >Frozen lake, gorge, ice fog</text>
+<circle cx='825' cy='1338' r='18' fill='#a23b2e'/><text x='825' y='1345' font-size='21' font-weight='bold' text-anchor='middle' fill='#fff' font-family='Georgia, serif'>10</text>
+<text x='857' y='1336' font-size='19' text-anchor='start' fill='#2b2924' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-weight='bold'>Quiet War (late January)</text>
+<text x='857' y='1360' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >The Warden</text>
+<text x='857' y='1383' font-size='18' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' >High peaks, snowstorm</text>
+<text x='50' y='1428' font-size='17' text-anchor='start' fill='#55513f' font-family='Georgia, serif' stroke='#f1ebdb' stroke-width='4' stroke-linejoin='round' paint-order='stroke' font-style='italic'>Working draft. All names are made up and can change.</text>
+</svg>

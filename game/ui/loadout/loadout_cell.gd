@@ -49,6 +49,10 @@ func show_item(picture: Texture2D, caption: String) -> void:
 	_caption.text = caption
 
 
+static func part_icon(part: String) -> Texture2D:
+	return (load("res://attachments/%s/%s.tres" % [part.to_lower(), part]) as ItemData).icon
+
+
 func caption() -> String:
 	return _caption.text
 
@@ -56,13 +60,17 @@ func caption() -> String:
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	if payload.is_empty():
 		return null
+	set_drag_preview(_drag_preview())
+	return payload
+
+
+func _drag_preview() -> Control:
 	var preview: TextureRect = TextureRect.new()
 	preview.texture = _picture.texture
 	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	preview.size = _picture.size
-	set_drag_preview(preview)
-	return payload
+	return preview
 
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:

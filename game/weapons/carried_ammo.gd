@@ -34,11 +34,13 @@ func set_rounds_for(data: WeaponData, rounds: Array[int]) -> void:
 		add_magazine(Magazine.of(data, count))
 
 
-## Takes the fullest magazine that fits and returns its rounds; -1 when none has any. The magazine from the gun comes
-## back with the rounds it had, also when it is empty (`keep_old` false: there was none in the gun).
-func swap(data: WeaponData, rounds_in_gun: int, keep_old: bool) -> int:
+## Takes the fullest magazine that fits, or the `chosen` one, and returns its rounds; -1 when none has any. The magazine
+## from the gun comes back with the rounds it had, also when it is empty (`keep_old` false: there was none in the gun).
+func swap(data: WeaponData, rounds_in_gun: int, keep_old: bool, chosen: Magazine = null) -> int:
 	var best: Magazine = null
 	for magazine: Magazine in magazines:
+		if chosen != null and magazine != chosen:
+			continue
 		if magazine.fits(data) and magazine.rounds > (best.rounds if best != null else 0):
 			best = magazine
 	if best == null:
@@ -69,6 +71,31 @@ func take_bullet(caliber: String) -> bool:
 		return false
 	bullets[caliber] -= 1
 	return true
+
+
+func can_fill(magazine: Magazine) -> bool:
+	return magazine.rounds < magazine.capacity and bullets_of(magazine.caliber) > 0
+
+
+func can_empty(magazine: Magazine) -> bool:
+	return magazine.rounds > 0 and bullets_of(magazine.caliber) < SETTINGS.bullets_per_caliber
+
+
+## Moves one bullet from the supply into the magazine.
+func fill_one(magazine: Magazine) -> void:
+	if can_fill(magazine) and take_bullet(magazine.caliber):
+		magazine.rounds += 1
+
+
+## Moves one bullet from the magazine into the supply.
+func empty_one(magazine: Magazine) -> void:
+	if can_empty(magazine):
+		magazine.rounds -= add_bullets(magazine.caliber, 1)
+
+
+## The magazine and the rounds in it are gone.
+func drop(magazine: Magazine) -> void:
+	magazines.erase(magazine)
 
 
 func save_state() -> Dictionary:

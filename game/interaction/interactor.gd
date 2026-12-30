@@ -15,6 +15,8 @@ var focus: Interactable
 ## 0–1 while holding the key on a timed interaction.
 var hold_progress: float = 0.0
 
+## Not a const: GDScript reads the properties of a const resource once, when it compiles.
+var _game_data: GameData = preload("res://resources/GameData.tres")
 var _player: Controller
 var _holding: Interactable
 ## After completing or being interrupted, the key must be released before the next use.
@@ -31,7 +33,8 @@ func setup(player: Controller) -> void:
 func physics_update(camera: Camera3D, delta: float) -> void:
 	if _player == null or camera == null:
 		return
-	var down: bool = Input.is_action_pressed(USE_ACTION)
+	# Behind an open screen (inventory, weapon rack) the player uses nothing, and a hold is let go.
+	var down: bool = Input.is_action_pressed(USE_ACTION) and not _game_data.freeze
 	var pressed: bool = down and not _was_down
 	_was_down = down
 	var found: Interactable = _find_focus(camera)

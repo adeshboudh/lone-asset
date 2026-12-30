@@ -197,7 +197,7 @@ func _arena_instance(scene_path: String) -> Node3D:
 	return node
 
 
-## Task 6: ui-min HUD reads live SlotData, Tab loadout equips + refills, PIP
+## Task 6: ui-min HUD reads live SlotData, rack equips + refills, PIP
 ## settles across pause. Objective text comes from the Mission autoload
 ## (read-only; Task 7 owns mission/flow internals); detection from the
 ## guards-group suspicion bands (the kept old-HUD source, simplified).
@@ -247,7 +247,7 @@ func test_hud_shows_slotdata_rounds_and_jam() -> void:
 	assert_bool(hud.is_spotted()).is_false()
 
 
-func test_tab_equip_swaps_rig_and_refills() -> void:
+func test_rack_equip_swaps_rig_and_refills() -> void:
 	var core: PlayerCore = await _t6_spawn_core(Vector3.ZERO)
 	var loadout: Loadout = auto_free(Loadout.new())
 	loadout.player = core
@@ -264,9 +264,9 @@ func test_tab_equip_swaps_rig_and_refills() -> void:
 	menu.loadout = loadout
 	add_child(menu)
 	await _t6_ticks(2)
-	menu.toggle()  # the same path the Tab key drives (LoadoutMenu._unhandled_input)
+	menu.open()
 	assert_bool(menu.is_open()).is_true()
-	menu.toggle()
+	menu.close()
 	assert_bool(menu.is_open()).is_false()
 	assert_bool(loadout.equip("m4a1", "", "", "")).is_true()
 	await _t6_ticks(2)

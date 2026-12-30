@@ -115,6 +115,7 @@ var slotData: SlotData
 # LONE-ASSET: what the player carries. Loadout.equip hands it on from gun to gun; without one, _ready() gives the
 # gun its starting kit (data/weapons/reload.tres).
 var supply: CarriedAmmo
+var chosenMagazine: Magazine = null  # the one LoadMagazine() asked for; null = the fullest
 var magazines: Array[int]:    # rounds in each spare magazine that fits this gun
 	get:
 		return supply.rounds_for(data)
@@ -494,7 +495,7 @@ func ReloadMagazine() -> void:
 			PlayMagazineAttachEmpty()
 			gameData.isReloading = true
 			await PulseCondition("Magazine_Attach_Empty")
-			slotData.chamber = true
+			ChamberFromMagazine()
 			magazine.show()
 			return
 
@@ -513,7 +514,7 @@ func ReloadMagazine() -> void:
 			PlayReloadEmpty()
 			gameData.isReloading = true
 			await PulseCondition("Reload_Empty")
-			slotData.chamber = true
+			ChamberFromMagazine()
 			return
 
 	# Magazine in, round chambered ("tactical reload": faster, bolt stays closed).
@@ -526,13 +527,35 @@ func ReloadMagazine() -> void:
 
 # Puts the fullest spare magazine that fits into the gun. `replace`: the one in the gun goes back to the supply.
 func GetMagazine(replace: bool) -> bool:
-	var rounds := supply.swap(data, slotData.amount, replace)
+	var rounds := supply.swap(data, slotData.amount, replace, chosenMagazine)
 	if rounds < 0:
 		return false
 	slotData.amount = rounds
 	return true
 
-# --- Swapping guns (Loadout.equip with keep_ammo) ---
+# LONE-ASSET: the round in the chamber comes out of the magazine. The original left the magazine full, which made a
+# round out of nothing with every empty reload.
+func ChamberFromMagazine() -> void:
+	slotData.chamber = true
+	slotData.amount -= 1
+
+# LONE-ASSET: the inventory screen reloads with one particular magazine. Asks the clip and not isReloading: that flag
+# stays on behind an open screen until the rig runs again.
+func CanLoadMagazine() -> bool:
+	return (magazine != null && !IsManual() && slotData.state != "Jammed" && !clipPulse && !gameData.isClearing
+		&& !gameData.isChecking && animator.get("parameters/playback").get_current_node() == &"Idle")
+
+func LoadMagazine(chosen: Magazine) -> bool:
+	if !CanLoadMagazine() || !supply.magazines.has(chosen) || !chosen.fits(data) || chosen.rounds <= 0:
+		return false
+	autoWait = 0.0
+	gameData.isFiring = false
+	chosenMagazine = chosen
+	ReloadMagazine()  # takes the magazine at once, then waits for its clip
+	chosenMagazine = null
+	return true
+
+# --- Handing out a gun ---
 
 func IsManual() -> bool:
 	return data.weaponAction == "Manual"
@@ -540,11 +563,7 @@ func IsManual() -> bool:
 func Capacity() -> int:
 	return data.maxAmount if IsManual() && data.maxAmount > 0 else data.magazineSize
 
-# Every round of this gun, and of the same gun as it is first handed out.
-func TotalRounds() -> int:
-	var none: Array[int] = []
-	return AmmoRules.total(slotData.amount, slotData.chamber, none if IsManual() else magazines, reserveAmmo if IsManual() else 0)
-
+# Every round of the gun as it is first handed out.
 func FullKit() -> int:
 	var spare := reloadSettings.spare_rounds if IsManual() else reloadSettings.spare_magazines * Capacity()
 	return 1 + Capacity() + spare

@@ -28,7 +28,7 @@ func test_empty_magazine_reloads_once_by_itself() -> void:
 	await _tap(&"fire")
 	assert_bool(_rig.slotData.chamber).is_false()
 	assert_bool(await _until(func() -> bool: return _rig.slotData.chamber)).is_true()
-	assert_int(_rig.slotData.amount).is_equal(30)
+	assert_int(_rig.slotData.amount).is_equal(29)  # one of the 30 is in the chamber: no round out of nothing
 	assert_array(_rig.magazines).is_equal([30, 30, 0])
 	assert_bool(await _until(func() -> bool: return _rig.currentState == "Idle")).is_true()
 	await _ticks(40)

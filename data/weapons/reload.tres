@@ -8,5 +8,6 @@ spare_magazines = 3
 spare_rounds = 60
 magazine_slots = 8
 bullets_per_caliber = 300
+bullet_move_s = 0.2
 auto_reload_delay_s = 0.35
 auto_cycle_delay_s = 0.15

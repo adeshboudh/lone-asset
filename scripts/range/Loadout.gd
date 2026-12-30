@@ -11,7 +11,7 @@ extends Node
 # and the optic brings none (attachmentData.hasMount). Jatimatic has useMount but no Mount node, so the
 # mount step guards for that like the original. A name the rig has no node for is ignored (equip still
 # swaps the gun) and reported in the return value.
-# "data" is the gun's WeaponData file (icon and stats for the Tab screen).
+# "data" is the gun's WeaponData file (icon and stats for the rack's screen and the inventory).
 # Wired in scenes/range.tscn: `player` is the Player node; the menu (LoadoutMenu.gd) calls equip().
 
 signal equipped(gun_id: String, optic: String, muzzle: String, laser: String)
@@ -43,9 +43,11 @@ var current_gun := ""
 var current_optic := ""
 var current_muzzle := ""
 var current_laser := ""
-var _ammo_share := 1.0  # part of a full kit the player has left, for the next gun
-var _issued_rounds := 0  # rounds the current gun was handed out with
 var gd: GameData = preload("res://resources/GameData.tres")
+
+static func data_of(gun_id: String) -> WeaponData:
+	return load(GUNS[gun_id]["data"]) as WeaponData
+
 
 func _ready() -> void:
 	equip(start_gun, "", "", "")
@@ -56,49 +58,19 @@ func _ready() -> void:
 # plus the gun's Mount when the gun takes one and the optic brings none. Unknown gun: returns
 # false, nothing changes. A name the rig has no node for leaves that slot empty and is reported
 # in the return value (the gun is still equipped).
-# keep_ammo (LONE-ASSET, the Tab screen): the same gun keeps its exact state; a gun that takes the same magazines keeps
-# the rounds in the gun and everything the player carries; any other gun gets the share of its full kit that is left of
-# the old one, so changing guns is never a refill. Without it the gun comes with a full kit.
-func equip(gun_id: String, optic: String = "", muzzle: String = "", laser: String = "", keep_ammo: bool = false) -> bool:
+# The gun comes with its full starting kit, which replaces the ammunition the player carried.
+func equip(gun_id: String, optic: String = "", muzzle: String = "", laser: String = "") -> bool:
 	if not GUNS.has(gun_id):
 		return false
 	var mount: Node3D = player.get_mount()
-	var old_slot: SlotData = null
-	var same_magazines := false
-	var supply: CarriedAmmo = null
-	if keep_ammo and current_rig != null and is_instance_valid(current_rig):
-		# Unfired since it was handed out: the share stays exact, so swapping back and forth loses nothing.
-		if current_rig.TotalRounds() != _issued_rounds:
-			_ammo_share = float(current_rig.TotalRounds()) / current_rig.FullKit()
-		same_magazines = Magazine.of(current_rig.data, 0).fits(load(GUNS[gun_id]["data"]))
-		if gun_id == current_gun or same_magazines:
-			old_slot = current_rig.slotData
-			supply = current_rig.supply
-	else:
-		_ammo_share = 1.0
 	# Remove first so the mount holds exactly one rig as soon as we return, then free it.
 	if current_rig != null and is_instance_valid(current_rig):
 		mount.remove_child(current_rig)
 		current_rig.queue_free()
 	current_rig = null
 	var rig: WeaponRig = load(GUNS[gun_id]["scene"]).instantiate()
-	rig.supply = supply
 	mount.add_child(rig)  # in the tree: _ready has run, slotData and attachments exist
 	_reset_flags()
-	if old_slot != null and gun_id != current_gun:
-		rig.slotData.amount = old_slot.amount
-		rig.slotData.chamber = old_slot.chamber
-		rig.slideLocked = not old_slot.chamber and rig.data.slideLock
-	elif old_slot != null:
-		rig.slotData.Update(old_slot)
-		rig.slideLocked = not old_slot.chamber and rig.data.slideLock
-		gd.firemode = old_slot.mode
-		if optic != current_optic:
-			rig.slotData.position = 0
-			rig.slotData.zoom = 1
-	elif keep_ammo:
-		rig.SetRounds(AmmoRules.rounds_of(_ammo_share, rig.FullKit()))
-	_issued_rounds = rig.TotalRounds()
 	for attachment in rig.attachments.get_children():
 		attachment.hide()
 	rig.activeMuzzle = null

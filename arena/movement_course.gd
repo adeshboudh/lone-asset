@@ -18,6 +18,7 @@ const MISSION: MissionDefinition = preload("res://data/missions/m1_prototype.tre
 
 var _loadout: Loadout
 var _menu: LoadoutMenu
+var _inventory: InventoryScreen
 var _hud: MinHud
 var _interactor: Interactor
 
@@ -35,7 +36,7 @@ func _ready() -> void:
 	add_child(_interactor)
 	if controller != null:
 		_interactor.setup(controller)
-	# Task 6: sandbox Tab loadout (equip swaps the rig, refills per sandbox)
+	# The weapon rack opens the gun list (a gun comes with a full kit), Tab the inventory;
 	# plus the minimal HUD reading the equipped rig's SlotData live.
 	_loadout = Loadout.new()
 	_loadout.player = _core
@@ -46,6 +47,10 @@ func _ready() -> void:
 		_menu = menu_packed.instantiate() as LoadoutMenu
 		_menu.loadout = _loadout
 		add_child(_menu)
+		($WeaponRack as WeaponRack).opened.connect(_menu.open)
+	_inventory = InventoryScreen.new()
+	_inventory.loadout = _loadout
+	add_child(_inventory)
 	var hud_packed: PackedScene = load("res://ui-min/min_hud.tscn")
 	if hud_packed != null:
 		_hud = hud_packed.instantiate() as MinHud

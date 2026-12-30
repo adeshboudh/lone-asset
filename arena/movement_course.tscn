@@ -42,6 +42,7 @@
 [ext_resource type="PackedScene" path="res://content/environment/props/city/sm_street_light.tscn" id="prop_sm_street_light"]
 [ext_resource type="PackedScene" path="res://content/environment/props/city/sm_post_barrier.tscn" id="prop_sm_post_barrier"]
 [ext_resource type="Script" path="res://arena/forest/forest_gate.gd" id="forest_gate"]
+[ext_resource type="PackedScene" path="res://game/interaction/weapon_rack.tscn" id="weapon_rack"]
 [ext_resource type="Script" path="res://game/world/night_mood.gd" id="night_mood"]
 [ext_resource type="Resource" path="res://data/world/night.tres" id="night_settings"]
 
@@ -277,6 +278,9 @@ material = ExtResource("hp_wall_mat")
 
 [node name="Core" parent="." unique_id=1474034375 instance=ExtResource("3_core")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 20)
+
+[node name="WeaponRack" parent="." instance=ExtResource("weapon_rack")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -17.86, 0, 18.3)
 
 [node name="Range" type="Node3D" parent="." unique_id=291938252]
 

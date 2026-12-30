@@ -36,7 +36,7 @@ func before_test() -> void:
 
 
 func after_test() -> void:
-	for action: StringName in [&"aim", &"forward"]:
+	for action: StringName in [&"aim", &"forward", &"right", &"fire"]:
 		Input.action_release(action)
 	Bullets.clear()
 
@@ -50,6 +50,44 @@ func test_every_kind_of_sight_is_exact_up_to_its_distance() -> void:
 		for distance: float in [5.0, 25.0, _sight_distance()]:
 			assert_float(await _error(distance)).override_failure_message("%s at %d m" % [setup, distance]).is_less(0.015)
 		Input.action_release(&"aim")
+
+
+## While turning, strafing and firing automatically the camera is a tick ahead of the gun when a shot is fired. The
+## bullet follows the sight as it was last drawn, or a strong scope shows the hole tens of pixels beside the reticle.
+@warning_ignore("unused_parameter")
+func test_shots_on_the_move_go_where_the_sight_was_last_seen(moving: bool, automatic: bool,
+		test_parameters := [[true, false], [false, true]]) -> void:
+	_loadout.equip("ak12", "ACOG")
+	var rig: WeaponRig = _loadout.current_rig
+	Input.action_press(&"aim")
+	await _ticks(70)
+	if moving:
+		Input.action_press(&"right")
+	if automatic:
+		rig.slotData.mode = 2
+	var camera: Camera3D = _core.get_camera()
+	var shots: int = 0
+	for i: int in 60:
+		if moving:
+			var turn: InputEventMouseMotion = InputEventMouseMotion.new()
+			turn.relative = Vector2(6.0, 0.0)
+			turn.screen_relative = turn.relative
+			Input.parse_input_event(turn)
+		_wall.global_transform = Transform3D(camera.global_basis, camera.global_position - camera.global_basis.z * 10.5)
+		await get_tree().process_frame  # drawn
+		var eye: Vector3 = camera.global_position
+		var aim: Vector3 = rig.raycast.global_basis.z.normalized()
+		_wall.hit = Vector3.INF
+		if automatic or i % 20 == 10:
+			Input.action_press(&"fire")
+		else:
+			Input.action_release(&"fire")
+		await _ticks(1)
+		await get_tree().process_frame
+		if _wall.hit != Vector3.INF:
+			shots += 1
+			assert_float(rad_to_deg((_wall.hit - eye).angle_to(aim))).is_less(0.02)
+	assert_int(shots).is_greater(2)
 
 
 func test_hip_shots_follow_the_view_and_not_the_offset_gun() -> void:

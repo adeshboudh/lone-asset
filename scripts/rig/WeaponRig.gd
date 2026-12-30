@@ -128,6 +128,8 @@ var reserveAmmo: int:         # loose bullets of this gun's calibre
 		supply.set_bullets(data.caliber, count)
 
 # --- Firing ---
+var sightEye := Vector3.ZERO  # the line of sight in the last drawn frame (RememberSightLine)
+var sightAim := Vector3.ZERO
 var fireRate := 0.0           # min seconds between shots; semi uses a fixed 0.1
 var fireTimer := 0.0
 var fireImpulse := 0.0        # how long gameData.isFiring stays true after a shot
@@ -275,6 +277,7 @@ func _process(delta: float) -> void:
 	Firemode()
 	Selector(delta)
 	Slide(delta)
+	RememberSightLine()
 
 # SANDBOX: the original rig embeds its clips with "method" tracks that call back into this script; the glb
 # clips we play do not have them. Add one method track per clip, keyed from clip_events, calling this node.
@@ -379,17 +382,27 @@ func FireEvent() -> void:
 
 	fireTimer = 0.0
 
-# Raycast(): fire one bullet. Tilts the ray randomly by up to `spread` degrees (yaw and pitch) and sends a
-# bullet along it.
+# Raycast(): fire one bullet along the line the sight showed, tilted randomly by up to `spread` degrees (yaw and pitch).
 func Raycast(spread: float) -> void:
-	raycast.rotation_degrees.x = randf_range(-spread, spread)
-	raycast.rotation_degrees.y = randf_range(-spread, spread)
+	if sightAim == Vector3.ZERO:
+		RememberSightLine()  # nothing drawn yet
+	var aim := sightAim
+	if spread > 0.0:
+		aim = aim.rotated(raycast.global_basis.x.normalized(), deg_to_rad(randf_range(-spread, spread)))
+		aim = aim.rotated(raycast.global_basis.y.normalized(), deg_to_rad(randf_range(-spread, spread)))
 	# LONE-ASSET: the ray node only says where the barrel is and points; Bullets (game/autoload/bullets.gd) flies the
 	# bullet and deals the damage. Looked up by path, so scripts run with -s (no autoloads) still load this file.
 	var bullets: Node = get_node_or_null("/root/Bullets")
 	if bullets != null:
-		bullets.call("fire_gun", SightOrigin(), raycast.global_basis.z.normalized(), data,
+		bullets.call("fire_gun", sightEye, aim, data,
 			raycast.collision_mask, SandboxExposureBridge.shooter_of(self))
+
+# LONE-ASSET: keeps the line the sight shows in the frame being drawn, for the next shot. When a shot is fired the camera
+# has already moved on in that physics tick and the gun on it has not: that mix was never on the screen, and while
+# turning, moving or firing it was up to 0.4 degrees beside the reticle, 40 pixels in a strong scope.
+func RememberSightLine() -> void:
+	sightEye = SightOrigin()
+	sightAim = raycast.global_basis.z.normalized()
 
 # LONE-ASSET: where bullets start, on the line the player aims along: the eye, because sights show their mark from there. From the
 # hip with the laser on it is the barrel, so the bullet lands on the laser point.

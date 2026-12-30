@@ -88,7 +88,7 @@ func test_no_spare_magazine_does_nothing() -> void:
 
 
 @warning_ignore("unused_parameter")
-func test_manual_gun_chambers_the_next_round(gun: String, test_parameters := [["mosin"], ["m28"], ["m28mod"], ["remington870"]]) -> void:
+func test_manual_gun_chambers_the_next_round(gun: String, test_parameters := [["mosin"], ["remington870"]]) -> void:
 	await _spawn(gun)
 	var full: int = _rig.slotData.amount
 	await _tap(&"fire")
@@ -141,9 +141,8 @@ func test_rifle_lowers_while_reloading_and_aims_again() -> void:
 	assert_bool(_game_data.isAiming).is_true()
 
 
-@warning_ignore("unused_parameter")
-func test_sniper_stays_aimed_while_the_bolt_works(gun: String, test_parameters := [["mosin"], ["m28"], ["m28mod"]]) -> void:
-	await _spawn(gun)
+func test_sniper_stays_aimed_while_the_bolt_works() -> void:
+	await _spawn("mosin")
 	Input.action_press(&"aim")
 	await _ticks(10)
 	await _tap(&"fire")

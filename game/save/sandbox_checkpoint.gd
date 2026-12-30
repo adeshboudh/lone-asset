@@ -47,15 +47,7 @@ static func apply(controller: Controller, loadout: Loadout, data: Dictionary) ->
 	controller.hasLanded = true
 	_apply_crouch(controller, bool(data.get("crouching", false)))
 	_reset_transients(bool(data.get("crouching", false)), data.get("gamedata", {}))
-	var rig_data: Dictionary = data.get("rig", {})
-	if loadout != null and not rig_data.is_empty() and String(rig_data.get("gun", "")) != "":
-		loadout.equip(
-			String(rig_data.get("gun", "")),
-			String(rig_data.get("optic", "")),
-			String(rig_data.get("muzzle", "")),
-			String(rig_data.get("laser", ""))
-		)
-	_apply_rig(_mounted_rig(controller, loadout), rig_data)
+	_restore_gun(controller, loadout, data.get("rig", {}))
 	_apply_vitals(controller, float(data.get("health", 100.0)), data.get("condition", {}))
 
 
@@ -64,15 +56,7 @@ static func apply_profile(controller: Controller, loadout: Loadout, profile: Dic
 	if profile.is_empty():
 		return
 	_reset_transients(false, profile.get("gamedata", {}))
-	var rig_data: Dictionary = profile.get("rig", {})
-	if loadout != null and not rig_data.is_empty() and String(rig_data.get("gun", "")) != "":
-		loadout.equip(
-			String(rig_data.get("gun", "")),
-			String(rig_data.get("optic", "")),
-			String(rig_data.get("muzzle", "")),
-			String(rig_data.get("laser", ""))
-		)
-	_apply_rig(_mounted_rig(controller, loadout), rig_data)
+	_restore_gun(controller, loadout, profile.get("rig", {}))
 	_apply_vitals(controller, float(profile.get("health", 100.0)), profile.get("condition", {}))
 
 
@@ -115,6 +99,22 @@ static func _rig_of(loadout: Loadout) -> Dictionary:
 		"magazines": rig.magazines.duplicate(),
 		"reserve_ammo": int(rig.reserveAmmo),
 	}
+
+
+## The saved gun with its attachments and rounds. A gun that is no longer in the game is skipped: the start gun stays
+## as it was handed out.
+static func _restore_gun(controller: Controller, loadout: Loadout, rig_data: Dictionary) -> void:
+	var gun: String = String(rig_data.get("gun", ""))
+	if gun != "" and not Loadout.GUNS.has(gun):
+		return
+	if loadout != null and gun != "":
+		loadout.equip(
+			gun,
+			String(rig_data.get("optic", "")),
+			String(rig_data.get("muzzle", "")),
+			String(rig_data.get("laser", ""))
+		)
+	_apply_rig(_mounted_rig(controller, loadout), rig_data)
 
 
 static func _mounted_rig(controller: Controller, loadout: Loadout) -> WeaponRig:

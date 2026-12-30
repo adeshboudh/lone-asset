@@ -58,6 +58,7 @@ tailIndoor = ExtResource("22")
 tailIndoorSuppressed = ExtResource("22")
 tailOutdoorSuppressed = ExtResource("23")
 caliber = "9x19"
+magazineFamily = "mp5"
 casing = 1
 damage = 25.0
 penetration = 1

@@ -150,6 +150,24 @@ func test_checkpoint_restores_jammed_but_clearable() -> void:
 	_free_spawn(setup2)
 
 
+## A gun that is no longer in the game: the start gun as it was handed out, never with the old gun's rounds in it.
+func test_save_with_a_removed_gun_gives_the_start_gun() -> void:
+	var saved_rig: Dictionary = {"gun": "kp31", "amount": 70, "chamber": false, "condition": 5, "magazines": [70]}
+	for profile: bool in [false, true]:
+		var setup: Array = await _spawn_core(Vector3.ZERO)
+		var loadout: Loadout = setup[2]
+		if profile:
+			SandboxCheckpoint.apply_profile(setup[1], loadout, {"health": 63.0, "rig": saved_rig})
+		else:
+			SandboxCheckpoint.apply(setup[1], loadout, {"position": [0.0, 0.0, 0.0], "health": 63.0, "rig": saved_rig})
+		assert_str(loadout.current_gun).is_equal(loadout.start_gun)
+		var slot: SlotData = loadout.current_rig.slotData
+		assert_array([slot.amount, slot.chamber, slot.condition]).is_equal([30, true, 100])
+		assert_array(loadout.current_rig.magazines).is_equal([30, 30, 30])
+		assert_float((setup[1] as Controller).health.health).is_equal(63.0)
+		_free_spawn(setup)
+
+
 func test_checkpoint_round_trip_mid_reload_reenters_clean() -> void:
 	var setup1: Array = await _spawn_core(Vector3.ZERO)
 	var controller1: Controller = setup1[1]

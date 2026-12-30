@@ -22,10 +22,8 @@ extends Resource
 @export var calibers: Array[CaliberDefinition] = []
 
 
-## The gun data writes some calibres with a multiplication sign (9×19) and some with an x.
 func caliber(id: String) -> CaliberDefinition:
-	var wanted: String = id.replace("×", "x")
 	for entry: CaliberDefinition in calibers:
-		if entry.id == wanted:
+		if entry.id == id:
 			return entry
 	return default_caliber

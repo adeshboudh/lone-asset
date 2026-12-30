@@ -37,7 +37,8 @@ So the rule flipped. Everything character-related comes from `rtv_sandbox/` verb
 
 ```
 scripts/           Sandbox character stack: player, rig, data, audio, range (Tab loadout)
-weapons/           29 sandbox WeaponRigs (rig scene + stats + audio + materials each)
+weapons/           29 sandbox WeaponRigs (rig scene + stats + audio + materials each; 13 are in the game,
+                   the list is `Loadout.GUNS`, the others are left out of the exports)
 attachments/       24 sandbox optics/muzzles/lasers
 audio/             Sandbox audio tree + Mixer.tres (bus layout owner)
 character/         Sandbox sleeve/glove materials

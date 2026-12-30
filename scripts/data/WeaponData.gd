@@ -39,6 +39,7 @@ class_name WeaponData
 @export_group("Caliber")  # ammo = the ItemData of the bullet used; casing = eject shell type
 @export var ammo: ItemData
 @export var caliber: String
+@export var magazineFamily: String  # LONE-ASSET: guns with the same one share magazines; "" = loads single rounds
 enum Casing{None, Pistol, Rifle, Shell}
 @export var casing = Casing.None
 

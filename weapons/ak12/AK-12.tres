@@ -25,6 +25,7 @@ weaponType = "Rifle"
 weaponAction = "Semi-Auto"
 ; --- Caliber group: ammo name; casing = shell type ejected (2 = rifle) ---
 caliber = "5.45x39"
+magazineFamily = "ak_545"
 casing = 2
 ; --- Fire group: damage per hit, penetration level, fireRate = SECONDS between auto shots (0.08 = 750 rpm), magazine capacity ---
 damage = 40.0

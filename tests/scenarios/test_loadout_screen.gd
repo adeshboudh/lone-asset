@@ -76,7 +76,7 @@ func test_equips_the_picked_gun_and_reopens_on_it() -> void:
 	assert_str(_loadout.current_gun).is_equal("m4a1")
 	assert_str(_loadout.current_optic).is_equal("Kobra")
 	assert_str(_loadout.current_muzzle).is_equal("SOCOM")
-	_menu.select_gun("makarov")
+	_menu.select_gun("glock17")
 	_menu.open()
 	assert_str(_menu.selected_gun).is_equal("m4a1")
 	assert_str(_menu.selection["optic"]).is_equal("Kobra")

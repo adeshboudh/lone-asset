@@ -59,6 +59,7 @@ tailIndoor = ExtResource("22")
 tailIndoorSuppressed = ExtResource("22")
 tailOutdoorSuppressed = ExtResource("24")
 caliber = "9x39"
+magazineFamily = "vss"
 casing = 2
 damage = 30.0
 penetration = 3

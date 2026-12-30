@@ -41,7 +41,8 @@
 script = ExtResource("15")
 weaponType = "Pistol"
 weaponAction = "Semi"
-caliber = "9×19"
+caliber = "9x19"
+magazineFamily = "glock_9"
 casing = 1
 damage = 25.0
 penetration = 1

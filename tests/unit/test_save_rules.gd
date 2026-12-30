@@ -5,7 +5,7 @@ const MISSION: MissionDefinition = preload("res://data/missions/m1_prototype.tre
 
 
 func _valid() -> Dictionary:
-	return {"schema_version": 5, "mission_id": "m1_prototype", "mission": {}, "objectives": {}, "player": {}, "guards": []}
+	return {"schema_version": SaveRules.SCHEMA_VERSION, "mission_id": "m1_prototype", "mission": {}, "objectives": {}, "player": {}, "guards": []}
 
 
 func test_a_complete_current_save_is_accepted() -> void:
@@ -59,10 +59,10 @@ func test_mission_progress_survives_save_and_load() -> void:
 	assert_bool(restored.combat_reached).is_true()
 
 
-## Task 7: schemas 1-4 (the retired Player/Weapon/Inventory payloads) are
+## Schemas 1-4 (the retired Player/Weapon/Inventory payloads) and 5 (reserve counters) are
 ## rejected explicitly — never migrated, never half-loaded.
 func test_old_schemas_are_rejected_explicitly() -> void:
-	for version: int in [1, 2, 3, 4]:
+	for version: int in [1, 2, 3, 4, 5]:
 		var data: Dictionary = _valid()
 		data["schema_version"] = version
 		assert_str(SaveRules.problem_with(data)).is_not_empty()

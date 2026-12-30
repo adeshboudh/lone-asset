@@ -56,23 +56,24 @@ func _ready() -> void:
 # plus the gun's Mount when the gun takes one and the optic brings none. Unknown gun: returns
 # false, nothing changes. A name the rig has no node for leaves that slot empty and is reported
 # in the return value (the gun is still equipped).
-# keep_ammo (LONE-ASSET, the Tab screen): the same gun keeps its exact state; another gun gets the share of its full
-# kit that is left of the old one, so changing guns is never a refill. Without it the gun comes fully loaded.
+# keep_ammo (LONE-ASSET, the Tab screen): the same gun keeps its exact state; a gun that takes the same magazines keeps
+# the rounds in the gun and everything the player carries; any other gun gets the share of its full kit that is left of
+# the old one, so changing guns is never a refill. Without it the gun comes with a full kit.
 func equip(gun_id: String, optic: String = "", muzzle: String = "", laser: String = "", keep_ammo: bool = false) -> bool:
 	if not GUNS.has(gun_id):
 		return false
 	var mount: Node3D = player.get_mount()
 	var old_slot: SlotData = null
-	var old_magazines: Array[int] = []
-	var old_loose := 0
+	var same_magazines := false
+	var supply: CarriedAmmo = null
 	if keep_ammo and current_rig != null and is_instance_valid(current_rig):
 		# Unfired since it was handed out: the share stays exact, so swapping back and forth loses nothing.
 		if current_rig.TotalRounds() != _issued_rounds:
 			_ammo_share = float(current_rig.TotalRounds()) / current_rig.FullKit()
-		if gun_id == current_gun:
+		same_magazines = Magazine.of(current_rig.data, 0).fits(load(GUNS[gun_id]["data"]))
+		if gun_id == current_gun or same_magazines:
 			old_slot = current_rig.slotData
-			old_magazines = current_rig.magazines
-			old_loose = current_rig.reserveAmmo
+			supply = current_rig.supply
 	else:
 		_ammo_share = 1.0
 	# Remove first so the mount holds exactly one rig as soon as we return, then free it.
@@ -81,12 +82,15 @@ func equip(gun_id: String, optic: String = "", muzzle: String = "", laser: Strin
 		current_rig.queue_free()
 	current_rig = null
 	var rig: WeaponRig = load(GUNS[gun_id]["scene"]).instantiate()
+	rig.supply = supply
 	mount.add_child(rig)  # in the tree: _ready has run, slotData and attachments exist
 	_reset_flags()
-	if old_slot != null:
+	if old_slot != null and gun_id != current_gun:
+		rig.slotData.amount = old_slot.amount
+		rig.slotData.chamber = old_slot.chamber
+		rig.slideLocked = not old_slot.chamber and rig.data.slideLock
+	elif old_slot != null:
 		rig.slotData.Update(old_slot)
-		rig.magazines = old_magazines
-		rig.reserveAmmo = old_loose
 		rig.slideLocked = not old_slot.chamber and rig.data.slideLock
 		gd.firemode = old_slot.mode
 		if optic != current_optic:

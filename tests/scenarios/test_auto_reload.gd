@@ -29,10 +29,10 @@ func test_empty_magazine_reloads_once_by_itself() -> void:
 	assert_bool(_rig.slotData.chamber).is_false()
 	assert_bool(await _until(func() -> bool: return _rig.slotData.chamber)).is_true()
 	assert_int(_rig.slotData.amount).is_equal(30)
-	assert_int(_rig.reserveMagazines).is_equal(2)
+	assert_array(_rig.magazines).is_equal([30, 30, 0])
 	assert_bool(await _until(func() -> bool: return _rig.currentState == "Idle")).is_true()
 	await _ticks(40)
-	assert_int(_rig.reserveMagazines).is_equal(2)
+	assert_array(_rig.magazines).is_equal([30, 30, 0])
 
 
 func test_reload_keeps_partial_magazines() -> void:
@@ -50,7 +50,7 @@ func test_reload_keeps_partial_magazines() -> void:
 func test_trigger_on_an_empty_gun_clicks_once_per_pull() -> void:
 	await _spawn("ak12")
 	_rig.slotData.amount = 0
-	_rig.reserveMagazines = 0
+	_rig.magazines = []
 	_rig.slotData.chamber = false
 	var event: AudioEvent = (load("res://resources/AudioLibrary.tres") as AudioLibrary).dryFireRifle
 	var clicks: Array[Node] = []
@@ -80,7 +80,7 @@ func test_each_kind_of_gun_has_its_own_click_and_casing() -> void:
 func test_no_spare_magazine_does_nothing() -> void:
 	await _spawn("ak12")
 	_rig.slotData.amount = 0
-	_rig.reserveMagazines = 0
+	_rig.magazines = []
 	await _tap(&"fire")
 	await _ticks(60)
 	assert_bool(_rig.slotData.chamber).is_false()

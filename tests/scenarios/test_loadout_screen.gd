@@ -106,6 +106,28 @@ func test_equip_never_refills() -> void:
 		assert_int(_loadout.current_rig.TotalRounds()).is_equal(0)
 
 
+## The RK-95 takes the AKM's magazines: everything stays, and comes back.
+func test_a_gun_with_the_same_magazines_keeps_the_ammunition() -> void:
+	_equip_with("akm")
+	var rig: WeaponRig = _loadout.current_rig
+	rig.slotData.amount = 7
+	rig.slotData.chamber = false
+	rig.magazines = [30, 4, 0]
+	rig.supply.add_bullets("9x19", 12)
+	var supply: CarriedAmmo = rig.supply
+	for id: String in ["rk95", "akm"]:
+		_equip_with(id)
+		rig = _loadout.current_rig
+		assert_str(rig.data.magazineFamily).is_equal("ak_762")
+		assert_object(rig.supply).is_same(supply)
+		assert_array([rig.slotData.amount, rig.slotData.chamber]).is_equal([7, false])
+		assert_array(rig.magazines).is_equal([30, 4, 0])
+	assert_int(supply.bullets_of("9x19")).is_equal(12)
+	# The M4A1 takes none of them, and gets the share of its kit that is left: 41 of 121.
+	_equip_with("m4a1")
+	assert_int(_loadout.current_rig.TotalRounds()).is_equal(41)
+
+
 func _equip_with(id: String, optic: String = "") -> void:
 	_menu.open()
 	_menu.selection = {"optic": optic, "muzzle": "", "laser": ""}

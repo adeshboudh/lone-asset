@@ -6,7 +6,8 @@ extends RefCounted
 ## SandboxCheckpoint snapshot (place, vitals, stance flags, gun SlotData +
 ## reserves), not the retired Player/Weapon/Inventory payload. Schemas 1–4 are
 ## rejected explicitly by problem_with (never migrated, never half-loaded).
-const SCHEMA_VERSION: int = 5
+## 6: the player carries magazines and bullets of their own (CarriedAmmo) instead of the gun's reserve counters.
+const SCHEMA_VERSION: int = 6
 
 
 ## "" if the data can be loaded, otherwise a reason to show the player.

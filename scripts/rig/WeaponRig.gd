@@ -112,16 +112,19 @@ var reticleSize := 0.1        # reticle size, driven by ADS()
 
 # --- Ammo state. In the game this is an inventory SlotData handed over by RigManager. ---
 var slotData: SlotData
-# SANDBOX: stand in for the player's inventory; filled in _ready() from data/weapons/reload.tres.
-var magazines: Array[int] = []  # LONE-ASSET: rounds in each spare magazine, so a partial one keeps its rounds
-var reserveMagazines: int:      # how many spare magazines; setting it gives that many full ones
+# LONE-ASSET: what the player carries. Loadout.equip hands it on from gun to gun; without one, _ready() gives the
+# gun its starting kit (data/weapons/reload.tres).
+var supply: CarriedAmmo
+var magazines: Array[int]:    # rounds in each spare magazine that fits this gun
 	get:
-		return magazines.size()
+		return supply.rounds_for(data)
+	set(rounds):
+		supply.set_rounds_for(data, rounds)
+var reserveAmmo: int:         # loose bullets of this gun's calibre
+	get:
+		return supply.bullets_of(data.caliber)
 	set(count):
-		magazines.clear()
-		for i in count:
-			magazines.append(data.magazineSize)
-var reserveAmmo := 0          # SANDBOX EDIT (Task 8): loose rounds in the inventory, for manual guns (GetAmmo)
+		supply.set_bullets(data.caliber, count)
 
 # --- Firing ---
 var fireRate := 0.0           # min seconds between shots; semi uses a fixed 0.1
@@ -166,8 +169,9 @@ func _ready() -> void:
 	if data.weaponAction == "Manual" && data.maxAmount > 0:
 		slotData.amount = data.maxAmount
 	slotData.chamber = true
-	reserveMagazines = reloadSettings.spare_magazines
-	reserveAmmo = reloadSettings.spare_rounds
+	if supply == null:
+		supply = CarriedAmmo.new()
+		SetRounds(FullKit())
 	slotData.mode = 1          # 1 = semi, 2 = auto
 	slotData.condition = 100   # 0-100; low condition makes the gun jam (Malfunction)
 	slotData.zoom = 1          # variable-zoom scopes: 1/2/3, changed with the wheel while aiming
@@ -520,17 +524,12 @@ func ReloadMagazine() -> void:
 			await PulseCondition("Reload_Tactical")
 			return
 
-# SANDBOX STAND-IN for `interface.GetMagazine(data, weaponSlot, replace)` (the inventory grid).
-# Takes the fullest spare magazine. LONE-ASSET: `replace` puts the old one back with its rounds; an empty one is dropped.
+# Puts the fullest spare magazine that fits into the gun. `replace`: the one in the gun goes back to the supply.
 func GetMagazine(replace: bool) -> bool:
-	var best := AmmoRules.fullest(magazines)
-	if best < 0:
+	var rounds := supply.swap(data, slotData.amount, replace)
+	if rounds < 0:
 		return false
-	var old: int = slotData.amount
-	slotData.amount = magazines[best]
-	magazines.remove_at(best)
-	if replace && old > 0:
-		magazines.append(old)
+	slotData.amount = rounds
 	return true
 
 # --- Swapping guns (Loadout.equip with keep_ammo) ---
@@ -560,13 +559,9 @@ func SetRounds(rounds: int) -> void:
 		magazines = split["magazines"]
 	slideLocked = !slotData.chamber && data.slideLock
 
-# SANDBOX STAND-IN for `interface.GetAmmo(data)` (loose rounds of the gun's ammo in the inventory).
-# Takes one round from reserveAmmo; false when there is none left.
+# Takes one loose bullet of the gun's calibre; false when there is none left.
 func GetAmmo(_data: Resource) -> bool:
-	if reserveAmmo <= 0:
-		return false
-	reserveAmmo -= 1
-	return true
+	return supply.take_bullet(data.caliber)
 
 # Manual guns (shotgun tube, bolt-action): load rounds one by one.
 #   StartLoading()  -> Insert_Start clip, then Insert_Idle (gun turned to the loading port).

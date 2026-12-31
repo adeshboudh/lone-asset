@@ -100,11 +100,16 @@ static func _rig_of(loadout: Loadout) -> Dictionary:
 	}
 
 
+## The gun in hand in a saved player section, "" when there is none.
+static func gun_of(player: Dictionary) -> String:
+	return String(player.get("rig", {}).get("gun", ""))
+
+
 ## The saved gun with its attachments and rounds, and the ammunition carried. A gun that is no longer in the game is
 ## skipped: the start gun stays as it was handed out, with its own kit.
 static func _restore_gun(controller: Controller, loadout: Loadout, player: Dictionary) -> void:
 	var rig_data: Dictionary = player.get("rig", {})
-	var gun: String = String(rig_data.get("gun", ""))
+	var gun: String = gun_of(player)
 	if gun != "" and not Loadout.GUNS.has(gun):
 		return
 	if loadout != null and gun != "":

@@ -23,6 +23,8 @@ var state: GameStateMachine.State:
 var _machine: GameStateMachine = GameStateMachine.new()
 var _pause_menu: PauseMenu
 var _death_screen: DeathScreen
+var _loader: LevelLoader = LevelLoader.new()
+var _loading_screen: LoadingScreen = LoadingScreen.new()
 var _mission_succeeded: bool = false
 ## True while the benchmark runs: no mouse capture needed, no checkpoints.
 var is_benchmark: bool = false
@@ -32,6 +34,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_machine.state_changed.connect(_on_state_changed)
 
+	add_child(_loader)
+	add_child(_loading_screen)
 	_pause_menu = PAUSE_MENU_SCENE.instantiate()
 	add_child(_pause_menu)
 	_pause_menu.resume_requested.connect(resume)
@@ -66,6 +70,24 @@ func _unhandled_input(event: InputEvent) -> void:
 func enter_title() -> void:
 	if state != GameStateMachine.State.TITLE:
 		_machine.transition(GameStateMachine.State.TITLE)
+	_read_ahead()
+
+
+## Reads the level while the player looks at the title screen.
+func _read_ahead() -> void:
+	# The title screen is drawn first.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await _loader.draw_baked_light()
+	_loader.read(_level_files())
+
+
+## The level starts with the start gun; a checkpoint then puts its own gun in its place.
+func _level_files() -> PackedStringArray:
+	var guns: PackedStringArray = [Loadout.START_GUN]
+	if Saves.has_checkpoint():
+		guns.append(SandboxCheckpoint.gun_of(Saves.read_checkpoint().get("player", {})))
+	return LevelLoader.files(FIRST_LEVEL_SCENE, guns)
 
 
 ## Called from the "Play" click, which is the user gesture that allows mouse capture and audio.
@@ -108,10 +130,17 @@ func end_benchmark() -> void:
 func _load_level(scene_path: String = FIRST_LEVEL_SCENE) -> void:
 	if not _machine.transition(GameStateMachine.State.LOADING):
 		return
-	_watch_loading()
 	if not is_benchmark:
 		Platform.capture_mouse()
-	var error: Error = get_tree().change_scene_to_file(scene_path)
+	_loader.read(_level_files())
+	# The loading screen is drawn before the level stops everything while it is put together.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if _loader.is_busy():
+		await _loader.finished
+	_watch_loading()
+	var scene: PackedScene = _loader.scene(scene_path)
+	var error: Error = get_tree().change_scene_to_packed(scene) if scene != null else get_tree().change_scene_to_file(scene_path)
 	if error != OK:
 		Log.error(&"game", "Could not load %s (%s)" % [scene_path, error_string(error)])
 		_machine.transition(GameStateMachine.State.TITLE)
@@ -185,6 +214,7 @@ func _on_state_changed(old_state: GameStateMachine.State, new_state: GameStateMa
 		_pause_menu.open()
 	else:
 		_pause_menu.close()
+	_loading_screen.visible = new_state == GameStateMachine.State.LOADING
 	if new_state == GameStateMachine.State.MISSION_END:
 		_death_screen.open(_mission_succeeded, Mission.summary_text() if _mission_succeeded else "")
 	else:

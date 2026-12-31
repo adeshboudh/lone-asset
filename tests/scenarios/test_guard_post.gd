@@ -39,6 +39,30 @@ func test_night_falls_outside_and_day_returns() -> void:
 	assert_bool(_mood.world.environment.fog_enabled).is_false()
 
 
+func test_sun_and_moon_are_painted_where_the_light_comes_from() -> void:
+	var sun: DirectionalLight3D = _mood.get_node("MovingSky/SunLight")
+	var moon: DirectionalLight3D = _mood.get_node("MovingSky/MoonLight")
+	var light: Vector3 = _mood.sun.global_basis.z
+	assert_vector(sun.global_basis.z).is_equal_approx(light, Vector3.ONE * 0.01)
+	await _go(IN_THE_DARK)
+	assert_float(sun.global_basis.z.y).is_less(0.0)
+	assert_vector(moon.global_basis.z).is_equal_approx(light, Vector3.ONE * 0.01)
+	# These lamps only paint the sky; the level's own lamp lights the ground.
+	assert_int(sun.sky_mode).is_equal(DirectionalLight3D.SKY_MODE_SKY_ONLY)
+	assert_int(moon.sky_mode).is_equal(DirectionalLight3D.SKY_MODE_SKY_ONLY)
+
+
+func test_clouds_stand_still_on_low_graphics() -> void:
+	var before: int = Settings.quality
+	Settings.quality = SettingsRules.Quality.LOW
+	await _pictures(2)
+	assert_bool(_mood.get_node("MovingSky").is_processing()).is_false()
+	Settings.quality = SettingsRules.Quality.MEDIUM
+	await _pictures(2)
+	assert_bool(_mood.get_node("MovingSky").is_processing()).is_true()
+	Settings.quality = before
+
+
 func test_a_guard_walks_its_round_and_falls_when_killed() -> void:
 	await _go(IN_THE_DARK)
 	var people: Node = _course.get_node("ForestGate/Forest/GuardPost/People")
@@ -97,6 +121,11 @@ func _go(to: Vector3) -> void:
 	_controller.velocity = Vector3.ZERO
 	await _ticks(6)
 	await get_tree().process_frame
+
+
+func _pictures(count: int) -> void:
+	for i: int in count:
+		await get_tree().process_frame
 
 
 func _ticks(count: int) -> void:

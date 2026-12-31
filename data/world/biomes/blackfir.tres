@@ -7,6 +7,7 @@ script = ExtResource("1")
 tree_density = 5.0
 tree_size = 5.0
 dead_share = 0.1
+clouds = 4.0
 undergrowth = 4.0
 boulders = 2.0
 dead_wood = 4.0

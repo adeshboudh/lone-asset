@@ -45,6 +45,8 @@
 [ext_resource type="PackedScene" path="res://game/interaction/weapon_rack.tscn" id="weapon_rack"]
 [ext_resource type="Script" path="res://game/world/night_mood.gd" id="night_mood"]
 [ext_resource type="Resource" path="res://data/world/night.tres" id="night_settings"]
+[ext_resource type="Resource" path="res://data/world/biomes/blackfir.tres" id="biome"]
+[ext_resource type="PackedScene" path="res://arena/horizon/horizon.tscn" id="horizon"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 
@@ -641,11 +643,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -26, 0, 11.5)
 [node name="PostBarrier" parent="Props" instance=ExtResource("prop_sm_post_barrier")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -21, 0, 12.8)
 
-[node name="NightMood" type="Node" parent="." node_paths=PackedStringArray("world", "sun")]
+[node name="Horizon" parent="." instance=ExtResource("horizon")]
+
+[node name="NightMood" type="Node" parent="." node_paths=PackedStringArray("world", "sun", "horizon")]
 script = ExtResource("night_mood")
 world = NodePath("../WorldEnvironment")
 sun = NodePath("../Sun")
 settings = ExtResource("night_settings")
+biome = ExtResource("biome")
+horizon = NodePath("../Horizon")
 
 [node name="ForestGate" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 20)

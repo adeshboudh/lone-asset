@@ -5,6 +5,9 @@ extends Node
 @export var world: WorldEnvironment
 @export var sun: DirectionalLight3D
 @export var settings: NightSettings
+@export var biome: BiomeSettings
+## The ring of far mountains (arena/horizon/); all its parts share one material.
+@export var horizon: Node3D
 ## Half the side of the course; outside of it the dusk begins.
 @export var course_half_m: float = 30.5
 @export var starts_m: float = 6.0
@@ -17,7 +20,8 @@ const LAMPS: StringName = &"shadow_lamps"
 var weight: float = 0.0
 
 var _environment: Environment
-var _sky: ProceduralSkyMaterial
+var _sky: MovingSky
+var _mountains: ShaderMaterial
 var _day: Dictionary = {}
 var _rain: GPUParticles3D
 var _quality: int = -1
@@ -26,12 +30,20 @@ var _quality: int = -1
 func _ready() -> void:
 	# The level's own environment stays as it is on disk, also for the next time the level is loaded.
 	_environment = world.environment.duplicate()
-	_environment.sky = _environment.sky.duplicate()
-	_sky = _environment.sky.sky_material.duplicate()
-	_environment.sky.sky_material = _sky
+	_sky = MovingSky.new()
+	_sky.name = "MovingSky"
+	add_child(_sky)
+	_sky.setup(_environment, sun.global_basis.z, biome.clouds, settings)
+	_environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	_environment.ambient_light_sky_contribution = settings.ambient_from_sky
 	world.environment = _environment
-	_day = {"top": _sky.sky_top_color, "horizon": _sky.sky_horizon_color, "ground": _sky.ground_bottom_color,
-		"ground_horizon": _sky.ground_horizon_color, "sun_color": sun.light_color, "sun_energy": sun.light_energy}
+	# The painted sky has its own lamps.
+	sun.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
+	_day = {"sun_color": sun.light_color, "sun_energy": sun.light_energy}
+	for part: MeshInstance3D in horizon.get_children():
+		if _mountains == null:
+			_mountains = part.material_override.duplicate()
+		part.material_override = _mountains
 	_make_rain()
 
 
@@ -54,21 +66,24 @@ func _process(_delta: float) -> void:
 func _apply() -> void:
 	var values: Dictionary = SettingsRules.preset(Settings.quality)
 	var night: bool = weight > 0.0
-	_sky.sky_top_color = (_day.top as Color).lerp(settings.sky_top, weight)
-	_sky.sky_horizon_color = (_day.horizon as Color).lerp(settings.sky_horizon, weight)
-	_sky.ground_bottom_color = (_day.ground as Color).lerp(settings.sky_top, weight)
-	_sky.ground_horizon_color = (_day.ground_horizon as Color).lerp(settings.sky_horizon, weight)
+	_sky.show_night(weight)
+	_sky.set_moving(values["moving_sky"])
+	var haze: Color = settings.haze_day.lerp(settings.haze_night, weight)
+	_mountains.set_shader_parameter(&"haze_color", haze)
+	_mountains.set_shader_parameter(&"mist", lerpf(settings.mist_day, settings.mist_night, weight))
 	sun.light_color = (_day.sun_color as Color).lerp(settings.moon_color, weight)
 	sun.light_energy = lerpf(_day.sun_energy, settings.moon_energy, weight)
 	# The moon is too faint for its shadows to be worth their cost on slower computers.
 	sun.shadow_enabled = weight < 0.5 or values["moon_shadow"]
 	for lamp: Node in get_tree().get_nodes_in_group(LAMPS):
 		(lamp as Light3D).shadow_enabled = values["lamp_shadows"]
+	_environment.ambient_light_color = settings.ambient_day.lerp(settings.ambient_night, weight)
 	_environment.ambient_light_energy = lerpf(1.0, settings.ambient_energy, weight)
 	_environment.fog_enabled = night
-	_environment.fog_light_color = (_day.horizon as Color).lerp(settings.fog_color, weight)
+	_environment.fog_light_color = settings.haze_day.lerp(settings.fog_color, weight)
 	_environment.fog_density = settings.fog_density * weight
-	_environment.fog_sky_affect = 0.6
+	_environment.fog_sky_affect = settings.fog_over_sky
+	_environment.volumetric_fog_sky_affect = settings.fog_over_sky
 	_environment.volumetric_fog_enabled = night and values["volumetric_fog"]
 	_environment.volumetric_fog_density = settings.volumetric_density * weight
 	_environment.volumetric_fog_albedo = settings.volumetric_albedo

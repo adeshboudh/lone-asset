@@ -189,6 +189,24 @@ SPDX-FileCopyrightText = "HungryProton and contributors (ProtonScatter)"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
+path = "addons/sky_3d/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2023-2026 Cory Petkovsek and Contributors, 2021 J. Cuellar (Sky3D)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "addons/sky_3d/assets/thirdparty/textures/milkyway/**"
+precedence = "override"
+SPDX-FileCopyrightText = "ESO/S. Brunier (The Milky Way panorama)"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "addons/sky_3d/assets/thirdparty/textures/moon/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2019 GPoSM (moon map)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
 path = "addons/cosmo_tree_gen/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 CosmonautFrog (Cosmo Tree Gen)"

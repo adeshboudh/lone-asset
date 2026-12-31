@@ -13,6 +13,13 @@ const PLACES: Array = [
 	["wood", Vector2(-120.0, -30.0), Vector2(-160.0, -50.0), 4.0],
 	["far", Vector2(-190.0, 60.0), Vector2(-120.0, 10.0), 2.0],
 ]
+## Only photographed: the Warden from above the trees (last number: metres above the ground), and the sky above the
+## training course.
+const VIEWS: Array = [
+	["warden", Vector2(-60.0, 33.0), Vector2(-120.0, 62.0), 45.0, 42.0],
+	["course", Vector2(20.0, -10.0), Vector2(-20.0, 10.0), 9.0],
+	["moon", Vector2(-60.0, 33.0), Vector2(-28.0, 89.0), 119.0, 42.0],
+]
 ## Quality level and render scale.
 const LEVELS: Array = [[0, 0.6], [1, 0.75]]
 const SETTLE_S: float = 1.2
@@ -33,7 +40,7 @@ func _ready() -> void:
 	_night = _course.find_children("*", "NightMood", true, false)[0]
 	_camera = Camera3D.new()
 	_camera.fov = 70.0
-	_camera.far = 600.0
+	_camera.far = 1800.0
 	add_child(_camera)
 	var player: Node3D = (_course.get_node("Core") as PlayerCore).controller
 	player.process_mode = PROCESS_MODE_DISABLED
@@ -63,17 +70,20 @@ func _measure(run: String, level: Array, player: Node3D, forest: Node3D) -> void
 			await get_tree().process_frame
 			frames += 1
 			gpu.append(RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid()))
+		var sum: float = 0.0
+		for one: float in gpu:
+			sum += one
 		gpu.sort()
-		print("%s | %s | %s | %.0f fps | graphics card %.1f ms | %d draws | %d triangles" % [run,
+		print("%s | %s | %s | %.0f fps | graphics card %.1f ms (average %.1f) | %d draws | %d triangles" % [run,
 			["Low", "Medium", "High", "Ultra"][level[0]], place[0], frames * 1e6 / (Time.get_ticks_usec() - start),
-			gpu[gpu.size() / 2], Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+			gpu[gpu.size() / 2], sum / gpu.size(), Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 			Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)])
 
 
 func _look(run: String, player: Node3D, forest: Node3D) -> void:
 	_quality([1, 1.0])
 	for night: bool in [false, true]:
-		for place: Array in PLACES + [_beside(forest, "Stones", "stone"), _beside(forest, "DeadWood", "log")]:
+		for place: Array in PLACES + VIEWS + [_beside(forest, "Stones", "stone"), _beside(forest, "DeadWood", "log")]:
 			_stand(place, player, forest)
 			if not night:
 				# The mood follows the player's distance from the course.
@@ -101,11 +111,17 @@ func _stand(place: Array, player: Node3D, forest: Node3D) -> void:
 	var terrain: Terrain3D = forest.get_node("Terrain")
 	var at: Vector2 = place[1]
 	var to: Vector2 = place[2]
-	var eye: Vector3 = Vector3(at.x, terrain.data.get_height(Vector3(at.x, 0.0, at.y)) + 1.65, at.y)
+	var eye: Vector3 = Vector3(at.x, _ground(terrain, at) + (place[4] if place.size() > 4 else 1.65), at.y)
 	player.global_position = eye + Vector3.DOWN * 30.0
-	_camera.look_at_from_position(eye, Vector3(to.x, terrain.data.get_height(Vector3(to.x, 0.0, to.y)) + place[3], to.y))
+	_camera.look_at_from_position(eye, Vector3(to.x, _ground(terrain, to) + place[3], to.y))
 	_camera.make_current()
 	terrain.set_camera(_camera)
+
+
+## The training course stands beside the land, at height 0.
+func _ground(terrain: Terrain3D, at: Vector2) -> float:
+	var height: float = terrain.data.get_height(Vector3(at.x, 0.0, at.y))
+	return 0.0 if is_nan(height) else height
 
 
 func _wait(seconds: float) -> void:

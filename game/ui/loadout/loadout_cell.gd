@@ -50,7 +50,11 @@ func show_item(picture: Texture2D, caption: String) -> void:
 
 
 static func part_icon(part: String) -> Texture2D:
-	return (load("res://attachments/%s/%s.tres" % [part.to_lower(), part]) as ItemData).icon
+	return (load(part_path(part)) as ItemData).icon
+
+
+static func part_path(part: String) -> String:
+	return "res://attachments/%s/%s.tres" % [part.to_lower(), part]
 
 
 func caption() -> String:

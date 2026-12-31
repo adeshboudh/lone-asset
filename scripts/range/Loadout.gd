@@ -34,8 +34,10 @@ const GUNS := {
 	"mp5sd": {"name": "MP5SD", "scene": "res://weapons/mp5sd/mp5sd_rig.tscn", "data": "res://weapons/mp5sd/MP5SD.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": [], "lasers": ["OZ5"]},
 }
 
+const START_GUN := "ak12"
+
 @export var player: PlayerCore
-@export var start_gun := "ak12"
+@export var start_gun := START_GUN
 var current_rig: WeaponRig = null
 ## Task 7: the equipped selection, kept alongside the rig so checkpoints and
 ## profiles can re-equip the same gun with the same attachments after a load.

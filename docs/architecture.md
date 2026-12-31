@@ -83,7 +83,7 @@ tools/ci           CI scripts (tests, export, budgets)
 | Settings | Options, quality presets, render scale, graphics apply |
 | Mission | Mission progress, objective signals, summary stats |
 | Saves | Checkpoint read/write/apply, save export/import |
-| Game | Top-level flow: title, loading, playing, paused, mission end, benchmark |
+| Game | Top-level flow: title, loading, playing, paused, mission end, benchmark. Its `LevelLoader` (`game/core/level_loader.gd`) reads the level in the background while the title is shown; a new file the level loads when it starts belongs in `LevelLoader.files()` |
 | NoiseSystem | Noise events and propagation |
 | Audio | Sound playback through the sandbox mixer buses |
 | PerceptionScheduler | Spreads guard sight checks within the ray budget |

@@ -11,6 +11,11 @@ extends Resource
 @export var door_m: float = 10.0
 @export var impact_m: float = 12.0
 
+## Brushing against ferns and small firs, by how the player moves.
+@export var rustle_walk_m: float = 7.0
+@export var rustle_sprint_m: float = 15.0
+@export var rustle_crouch_m: float = 2.5
+
 @export_group("Stride length (m between footsteps)")
 @export var stride_walk_m: float = 1.8
 @export var stride_sprint_m: float = 2.4
@@ -32,6 +37,17 @@ func footstep_radius(type: StringName) -> float:
 			return footstep_crouch_m
 		_:
 			return footstep_walk_m
+
+
+## `step` is the footstep type that goes with the way the player moves.
+func rustle_radius(step: StringName) -> float:
+	match step:
+		NoiseEvent.FOOTSTEP_SPRINT:
+			return rustle_sprint_m
+		NoiseEvent.FOOTSTEP_CROUCH:
+			return rustle_crouch_m
+		_:
+			return rustle_walk_m
 
 
 func stride(type: StringName) -> float:

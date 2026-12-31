@@ -247,3 +247,9 @@ path = ["arena/forest/source/**", "arena/forest/t_*", "arena/forest/fir_*.res", 
 precedence = "override"
 SPDX-FileCopyrightText = "Poly Haven (see content/LICENSES.md)"
 SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["arena/forest/needles.gdshader", "arena/forest/bend_needles.gdshader"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 CosmonautFrog (Cosmo Tree Gen)", "2026 Lone Asset contributors"]
+SPDX-License-Identifier = "MIT"

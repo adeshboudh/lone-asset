@@ -4,13 +4,13 @@
 [ext_resource type="ArrayMesh" path="res://arena/forest/rock_c_lod1.res" id="2_6v8ps"]
 [ext_resource type="ArrayMesh" path="res://arena/forest/rock_c_lod2.res" id="3_r5ddx"]
 
-[node name="RockC" type="Node3D" unique_id=702248420]
+[node name="RockC" type="Node3D" unique_id=2009307636]
 
-[node name="RockCLOD0" type="MeshInstance3D" parent="." unique_id=1816616726]
+[node name="RockCLOD0" type="MeshInstance3D" parent="." unique_id=824394519]
 mesh = ExtResource("1_2wu45")
 
-[node name="RockCLOD1" type="MeshInstance3D" parent="." unique_id=1837993767]
+[node name="RockCLOD1" type="MeshInstance3D" parent="." unique_id=1799221768]
 mesh = ExtResource("2_6v8ps")
 
-[node name="RockCLOD2" type="MeshInstance3D" parent="." unique_id=71159656]
+[node name="RockCLOD2" type="MeshInstance3D" parent="." unique_id=168839640]
 mesh = ExtResource("3_r5ddx")

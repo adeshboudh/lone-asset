@@ -4,13 +4,13 @@
 [ext_resource type="ArrayMesh" path="res://arena/forest/log_b_lod1.res" id="2_p678g"]
 [ext_resource type="ArrayMesh" path="res://arena/forest/log_b_lod2.res" id="3_1o2l3"]
 
-[node name="LogB" type="Node3D" unique_id=908558866]
+[node name="LogB" type="Node3D" unique_id=1508617464]
 
-[node name="LogBLOD0" type="MeshInstance3D" parent="." unique_id=1587990634]
+[node name="LogBLOD0" type="MeshInstance3D" parent="." unique_id=1730743960]
 mesh = ExtResource("1_k6280")
 
-[node name="LogBLOD1" type="MeshInstance3D" parent="." unique_id=1117094523]
+[node name="LogBLOD1" type="MeshInstance3D" parent="." unique_id=73282556]
 mesh = ExtResource("2_p678g")
 
-[node name="LogBLOD2" type="MeshInstance3D" parent="." unique_id=2032095215]
+[node name="LogBLOD2" type="MeshInstance3D" parent="." unique_id=676853229]
 mesh = ExtResource("3_1o2l3")

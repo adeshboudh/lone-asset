@@ -92,7 +92,7 @@ func test_nothing_solid_stands_where_guards_walk() -> void:
 	var post: Vector3 = (regions[0] as NavigationRegion3D).get_bounds().get_center()
 	assert_float(NavigationServer3D.map_get_closest_point(map, post).distance_to(post)).is_less(5.0)
 	var things: Array[Node] = []
-	for body: String in ["Trunks", "Stones", "DeadWood"]:
+	for body: String in ["Trunks", "ThinTrees", "Stones", "DeadWood"]:
 		things.append_array(_gate.forest.get_node(body).get_children())
 		assert_int(_gate.forest.get_node(body).get_child_count()).is_greater(100)
 	var blocking: Array[Vector3] = []
@@ -115,3 +115,29 @@ func test_a_boulder_stops_bullets_and_the_player() -> void:
 	assert_object(hit["collider"]).is_same(stones)
 	assert_int(stones.collision_layer & _controller.collision_mask).is_not_equal(0)
 	assert_str(String(stones.get_meta(&"surface"))).is_equal("concrete")
+
+
+## The land's edge lies under the training course, where guards walk.
+func test_the_ground_has_a_height_everywhere() -> void:
+	(_gate.get_node("Door") as Door).open(_controller)
+	await _ticks(3)
+	var body: RID = (_gate.forest.get_node("Terrain") as Terrain3D).collision.get_rid()
+	assert_int(PhysicsServer3D.body_get_shape_count(body)).is_equal(4)
+	for i: int in PhysicsServer3D.body_get_shape_count(body):
+		var heights: PackedFloat32Array = PhysicsServer3D.shape_get_data(PhysicsServer3D.body_get_shape(body, i))["heights"]
+		assert_int(Array(heights).filter(func(height: float) -> bool: return is_nan(height)).size()).is_equal(0)
+
+
+## Lamps keep their shadows only while no plant uses Godot's own clock.
+func test_plants_sway_without_the_engines_clock() -> void:
+	(_gate.get_node("Door") as Door).open(_controller)
+	await _ticks(3)
+	var plants: Undergrowth = _gate.forest.get_node("Undergrowth")
+	var clock: RegEx = RegEx.create_from_string("(?m)^(?!\\s*//).*\\bTIME\\b")
+	for material: ShaderMaterial in plants.materials + [plants.needles]:
+		assert_object(clock.search(material.shader.code)).is_null()
+	assert_object(clock.search(FileAccess.get_file_as_string("res://arena/forest/bend.gdshaderinc"))).is_null()
+	var before: float = plants.needles.get_shader_parameter(&"wind_time")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_float(plants.needles.get_shader_parameter(&"wind_time")).is_greater(before)

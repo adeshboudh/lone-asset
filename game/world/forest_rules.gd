@@ -51,3 +51,16 @@ static func cell(at: Vector2) -> Vector2i:
 
 static func place(at: Vector2, room: float, placed: Dictionary) -> void:
 	placed.get_or_add(cell(at), []).append([at, room])
+
+
+## `heights` of a ground shape, `width` in a row, in which every missing height (not a number) has that of its neighbour.
+static func without_gaps(heights: PackedFloat32Array, width: int) -> PackedFloat32Array:
+	var mended: PackedFloat32Array = heights.duplicate()
+	for i: int in mended.size():
+		if not is_nan(mended[i]):
+			continue
+		for other: int in [i - 1 if i % width > 0 else -1, i - width, i + 1 if i % width < width - 1 else -1, i + width]:
+			if other >= 0 and other < mended.size() and not is_nan(mended[other]):
+				mended[i] = mended[other]
+				break
+	return mended

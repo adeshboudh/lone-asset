@@ -94,16 +94,10 @@ static func materials(dir: String) -> void:
 		ResourceSaver.save(material, dir + "m_%s.tres" % id)
 	var mask: Image = _picture("fern_alpha.png")
 	mask.convert(Image.FORMAT_L8)
-	var fern: StandardMaterial3D = StandardMaterial3D.new()
-	fern.albedo_texture = ForestTextures.save_cutout(ForestTextures.with_alpha(_picture("fern_color.jpg"), mask),
+	var picture: Texture2D = ForestTextures.save_cutout(ForestTextures.with_alpha(_picture("fern_color.jpg"), mask),
 		dir + "t_fern.res")
-	fern.albedo_color = Color(0.72, 0.78, 0.66)
-	fern.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	fern.alpha_scissor_threshold = 0.5
-	fern.cull_mode = BaseMaterial3D.CULL_DISABLED
-	fern.backlight_enabled = true
-	fern.backlight = Color(0.1, 0.13, 0.05)
-	fern.roughness = 0.9
+	var fern: ShaderMaterial = ForestTrees.bending(picture, Color(0.72, 0.78, 0.66), Color(0.1, 0.13, 0.05))
+	fern.set_shader_parameter(&"wind_strength", 0.03)
 	ResourceSaver.save(fern, dir + "m_fern.tres")
 
 

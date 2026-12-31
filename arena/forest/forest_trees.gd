@@ -8,7 +8,7 @@ const IMPOSTOR: GDScript = preload(COSMO + "impostor_gen.gd")
 const TRUNK: GDScript = preload(COSMO + "trunk_gen.gd")
 const LIMBS: GDScript = preload(COSMO + "branch_gen.gd")
 const MESHES: GDScript = preload(COSMO + "mesh_utils.gd")
-const LEAVES: Shader = preload("res://addons/cosmo_tree_gen/shaders/leaves.gdshader")
+const LEAVES: Shader = preload("res://arena/forest/needles.gdshader")
 const SOURCE: String = "res://arena/forest/source/"
 ## One repeat of the bark picture covers this many metres.
 const BARK_M: float = 1.6
@@ -26,6 +26,14 @@ const KINDS: Dictionary = {
 		"length": 0.3, "stubs": 0, "droop": -0.1, "quality": 1, "ranges": [16.0, 40.0, 180.0]},
 }
 
+## Small firs in the undergrowth. They bend when somebody walks through, so they have materials of their own.
+const SAPLING: Dictionary = {"id": "fir_sapling", "seed": 14, "height": 1.35, "radius": 0.016, "crown": 0.04, "limbs": 52, "tip": 0.5,
+	"length": 0.36, "stubs": 0, "droop": -0.05, "quality": 1, "ranges": [14.0, 48.0]}
+const BEND_FERN: Shader = preload("res://arena/forest/bend_plant.gdshader")
+const BEND_NEEDLES: Shader = preload("res://arena/forest/bend_needles.gdshader")
+## Where a thin tree breaks, at size 1.
+const BREAK_M: float = 0.45
+
 
 ## Saves the tree's meshes and scene in `dir` and returns the scene's path. Needs a window for the pictures.
 static func make(kind: ForestRules.Kind, dir: String) -> String:
@@ -36,6 +44,66 @@ static func make(kind: ForestRules.Kind, dir: String) -> String:
 	var middle: ArrayMesh = _mesh(shape, bark, needles, true)
 	var meshes: Array[Mesh] = [near, middle, await _flat_picture(near, needles)]
 	return save_levels(shape.id, meshes, dir)
+
+
+static func make_sapling(dir: String) -> String:
+	var bark: ShaderMaterial = load(dir + "m_sapling_bark.tres")
+	var needles: ShaderMaterial = load(dir + "m_sapling_needles.tres")
+	return save_levels(SAPLING.id, [_mesh(SAPLING, bark, needles, false), _mesh(SAPLING, bark, needles, true)], dir)
+
+
+## Cuts the near mesh of a thin tree in two: "fir_broken.res" (its foot at the break) and "fir_stump.res".
+static func make_broken(kind: ForestRules.Kind, dir: String) -> void:
+	var whole: Mesh = load(dir + KINDS[kind].id + "_lod0.res")
+	for upper: bool in [true, false]:
+		var part: ArrayMesh = ArrayMesh.new()
+		for surface: int in whole.get_surface_count():
+			# Flat needles pressed against the cut would look odd, so the stump has none.
+			if not upper and surface > 0:
+				continue
+			var arrays: Array = whole.surface_get_arrays(surface)
+			var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var faces: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			var kept: PackedInt32Array = PackedInt32Array()
+			for i: int in range(0, faces.size(), 3):
+				var inside: bool = false
+				for k: int in 3:
+					inside = inside or (points[faces[i + k]].y > BREAK_M) == upper
+				if inside:
+					kept.append_array(faces.slice(i, i + 3))
+			# The torn end is a little uneven.
+			for i: int in points.size():
+				if (points[i].y > BREAK_M) != upper:
+					points[i].y = BREAK_M + sin(i * 2.4) * 0.035
+				if upper:
+					points[i].y -= BREAK_M
+			arrays[Mesh.ARRAY_VERTEX] = points
+			arrays[Mesh.ARRAY_INDEX] = kept
+			part.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			part.surface_set_material(surface, whole.surface_get_material(surface))
+		ResourceSaver.save(part, dir + ("fir_broken.res" if upper else "fir_stump.res"), ResourceSaver.FLAG_COMPRESS)
+
+
+## What hides people behind the crown: a cone inside the needles, `size` times as large as the mesh. Between the tips
+## of the branches guards still see through.
+static func crown_shape(mesh: Mesh, size: float) -> ConvexPolygonShape3D:
+	var points: PackedVector3Array = mesh.surface_get_arrays(1)[Mesh.ARRAY_VERTEX]
+	var low: float = INF
+	var top: float = 0.0
+	var wide: float = 0.0
+	for p: Vector3 in points:
+		low = minf(low, p.y)
+		top = maxf(top, p.y)
+		wide = maxf(wide, Vector2(p.x, p.z).length())
+	low = maxf(low, 0.0)
+	var cone: PackedVector3Array = PackedVector3Array([Vector3.UP * top * 0.96 * size])
+	for i: int in 8:
+		var out: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, i * TAU / 8.0) * wide
+		cone.append((out * 0.55 + Vector3.UP * lerpf(low, top, 0.05)) * size)
+		cone.append((out * 0.62 + Vector3.UP * lerpf(low, top, 0.2)) * size)
+	var shape: ConvexPolygonShape3D = ConvexPolygonShape3D.new()
+	shape.points = cone
+	return shape
 
 
 ## Saves a thing's meshes, nearest first, and a scene that Terrain3D can plant. Returns the scene's path.
@@ -94,6 +162,23 @@ static func materials(dir: String) -> void:
 	needles.set_shader_parameter(&"backlight", Color(0.1, 0.13, 0.05))
 	needles.set_shader_parameter(&"wind_strength", 0.05)
 	ResourceSaver.save(needles, dir + "m_needles.tres")
+	var small: ShaderMaterial = ShaderMaterial.new()
+	small.shader = BEND_NEEDLES
+	small.set_shader_parameter(&"albedo_texture", needles.get_shader_parameter(&"albedo_texture"))
+	small.set_shader_parameter(&"albedo", needles.get_shader_parameter(&"albedo"))
+	small.set_shader_parameter(&"backlight", needles.get_shader_parameter(&"backlight"))
+	ResourceSaver.save(small, dir + "m_sapling_needles.tres")
+	ResourceSaver.save(bending(bark, Color(1.0, 0.97, 0.93), Color.BLACK), dir + "m_sapling_bark.tres")
+
+
+## A material for plants that give way.
+static func bending(picture: Texture2D, tint: Color, backlight: Color) -> ShaderMaterial:
+	var material: ShaderMaterial = ShaderMaterial.new()
+	material.shader = BEND_FERN
+	material.set_shader_parameter(&"albedo_texture", picture)
+	material.set_shader_parameter(&"albedo", tint)
+	material.set_shader_parameter(&"backlight", backlight)
+	return material
 
 
 static func _picture(file: String) -> Image:
@@ -150,7 +235,7 @@ static func _limbs(shape: Dictionary) -> CosmoBranchLevel:
 	cone.add_point(Vector2(0.0, 0.7))
 	cone.add_point(Vector2(shape.crown, 0.8))
 	cone.add_point(Vector2(shape.crown + 0.12, 1.0))
-	cone.add_point(Vector2(1.0, 0.2))
+	cone.add_point(Vector2(1.0, shape.get("tip", 0.2)))
 	var level: CosmoBranchLevel = CosmoBranchLevel.new()
 	level.count = shape.limbs
 	level.start = shape.crown

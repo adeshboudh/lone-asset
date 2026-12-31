@@ -10,6 +10,9 @@ const SHOT_SUPPRESSED: StringName = &"shot_suppressed"
 const SHOT: StringName = &"shot"
 const DOOR: StringName = &"door"
 const IMPACT: StringName = &"impact"
+## Somebody brushed against a fern or a small fir.
+const RUSTLE: StringName = &"rustle"
+const TREE_FALL: StringName = &"tree_fall"
 
 var type: StringName = &""
 var position: Vector3 = Vector3.ZERO

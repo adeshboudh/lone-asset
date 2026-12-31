@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://addons/cosmo_tree_gen/shaders/leaves.gdshader" id="1_5rx73"]
+[ext_resource type="Shader" path="res://arena/forest/needles.gdshader" id="1_5rx73"]
 [ext_resource type="Texture2D" path="res://arena/forest/t_fir_branch.res" id="2_5o82j"]
 
 [resource]
@@ -11,6 +11,7 @@ shader_parameter/albedo_texture = ExtResource("2_5o82j")
 shader_parameter/alpha_scissor_threshold = 0.5
 shader_parameter/backlight = Color(0.1, 0.13, 0.05, 1)
 shader_parameter/ao_light_affect = 0.5
+shader_parameter/wind_time = 0.0
 shader_parameter/wind_direction = Vector3(1, 0, 0.3)
 shader_parameter/wind_strength = 0.05
 shader_parameter/wind_speed = 1.0

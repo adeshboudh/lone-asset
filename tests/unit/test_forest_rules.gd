@@ -37,3 +37,8 @@ func test_trees_keep_their_distance_also_across_cells() -> void:
 func test_no_tree_wants_more_room_than_is_looked_at() -> void:
 	for room: float in ForestRules.ROOM_M.values():
 		assert_float(room).is_less_equal(ForestRules.LARGEST_ROOM_M)
+
+
+func test_missing_heights_are_those_of_the_neighbour() -> void:
+	var ground: PackedFloat32Array = PackedFloat32Array([NAN, NAN, NAN, 1.0, 2.0, NAN, 3.0, 4.0, NAN])
+	assert_array(ForestRules.without_gaps(ground, 3)).is_equal(PackedFloat32Array([1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 3.0, 4.0, 4.0]))

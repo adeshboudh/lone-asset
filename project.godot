@@ -184,6 +184,7 @@ interact_use={
 3d_physics/layer_2="characters"
 3d_physics/layer_3="hit_shapes"
 3d_physics/layer_4="interactables"
+3d_physics/layer_5="foliage"
 
 [shader_globals]
 

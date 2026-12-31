@@ -1,11 +1,15 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" format=4]
 
-[ext_resource type="Texture2D" path="res://arena/forest/t_grass.res" id="1_yi2en"]
+[ext_resource type="Shader" path="res://arena/forest/bend_plant.gdshader" id="1_pgl5g"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_grass.res" id="2_m24lk"]
 
 [resource]
-transparency = 2
-alpha_scissor_threshold = 0.4
-alpha_antialiasing_mode = 0
-cull_mode = 2
-specular_mode = 2
-albedo_texture = ExtResource("1_yi2en")
+render_priority = 0
+shader = ExtResource("1_pgl5g")
+shader_parameter/walkers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/wind_time = 0.0
+shader_parameter/wind_strength = 0.02
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/albedo_texture = ExtResource("2_m24lk")
+shader_parameter/alpha_scissor_threshold = 0.4
+shader_parameter/backlight = Color(0, 0, 0, 1)

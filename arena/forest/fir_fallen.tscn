@@ -3,10 +3,10 @@
 [ext_resource type="ArrayMesh" path="res://arena/forest/fir_fallen_lod0.res" id="1_sss62"]
 [ext_resource type="ArrayMesh" path="res://arena/forest/fir_fallen_lod1.res" id="2_rfkkp"]
 
-[node name="FirFallen" type="Node3D" unique_id=537031484]
+[node name="FirFallen" type="Node3D" unique_id=65161618]
 
-[node name="FirFallenLOD0" type="MeshInstance3D" parent="." unique_id=1207576360]
+[node name="FirFallenLOD0" type="MeshInstance3D" parent="." unique_id=72503969]
 mesh = ExtResource("1_sss62")
 
-[node name="FirFallenLOD1" type="MeshInstance3D" parent="." unique_id=1380374855]
+[node name="FirFallenLOD1" type="MeshInstance3D" parent="." unique_id=2046454943]
 mesh = ExtResource("2_rfkkp")

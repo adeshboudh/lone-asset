@@ -157,6 +157,8 @@ func _hit(bullet: Bullet, hit: Dictionary, space: PhysicsDirectSpaceState3D) -> 
 		info.direction = direction
 		health.apply_damage(info)
 		return false
+	if collider is ThinTrees:
+		(collider as ThinTrees).take_shot(hit["shape"], bullet.damage, direction)
 	var surface: SurfaceDefinition = ImpactEffects.surface_of(collider)
 	if ImpactRules.ricochets(surface.ricochet_max_angle_deg, ImpactRules.grazing_angle_deg(direction, normal),
 			bullet.ricochets, SETTINGS.max_ricochets):

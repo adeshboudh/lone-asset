@@ -121,6 +121,22 @@
 [ext_resource type="AudioStream" path="res://content/audio/sfx/impact_player_1.wav" id="520_impact_player_1"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/impact_player_2.wav" id="521_impact_player_2"]
 [ext_resource type="AudioStream" path="res://content/audio/sfx/impact_player_3.wav" id="522_impact_player_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/rustle_1.wav" id="900_rustle_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/rustle_2.wav" id="901_rustle_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/rustle_3.wav" id="902_rustle_3"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/rustle_4.wav" id="903_rustle_4"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/rustle_1_muffled.wav" id="904_rustle_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/rustle_2_muffled.wav" id="905_rustle_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/rustle_3_muffled.wav" id="906_rustle_3_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/rustle_4_muffled.wav" id="907_rustle_4_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/tree_crack_1.wav" id="908_tree_crack_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/tree_crack_2.wav" id="909_tree_crack_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/tree_crack_1_muffled.wav" id="910_tree_crack_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/tree_crack_2_muffled.wav" id="911_tree_crack_2_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/tree_fall_1.wav" id="912_tree_fall_1"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/tree_fall_2.wav" id="913_tree_fall_2"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/tree_fall_1_muffled.wav" id="914_tree_fall_1_muffled"]
+[ext_resource type="AudioStream" path="res://content/audio/sfx/tree_fall_2_muffled.wav" id="915_tree_fall_2_muffled"]
 
 [resource]
 script = ExtResource("1_bank")
@@ -195,4 +211,10 @@ sounds = {
 &"m4a1_fire_suppressed": [ExtResource("76_m4a1_fire_suppressed")],
 &"m4a1_fire_suppressed_muffled": [ExtResource("77_m4a1_fire_suppressed_muffled")],
 &"ui_hover": [ExtResource("70_ui_hover")],
+&"rustle": [ExtResource("900_rustle_1"), ExtResource("901_rustle_2"), ExtResource("902_rustle_3"), ExtResource("903_rustle_4")],
+&"rustle_muffled": [ExtResource("904_rustle_1_muffled"), ExtResource("905_rustle_2_muffled"), ExtResource("906_rustle_3_muffled"), ExtResource("907_rustle_4_muffled")],
+&"tree_crack": [ExtResource("908_tree_crack_1"), ExtResource("909_tree_crack_2")],
+&"tree_crack_muffled": [ExtResource("910_tree_crack_1_muffled"), ExtResource("911_tree_crack_2_muffled")],
+&"tree_fall": [ExtResource("912_tree_fall_1"), ExtResource("913_tree_fall_2")],
+&"tree_fall_muffled": [ExtResource("914_tree_fall_1_muffled"), ExtResource("915_tree_fall_2_muffled")],
 }

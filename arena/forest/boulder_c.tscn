@@ -4,13 +4,13 @@
 [ext_resource type="ArrayMesh" path="res://arena/forest/boulder_c_lod1.res" id="2_m8nqg"]
 [ext_resource type="ArrayMesh" path="res://arena/forest/boulder_c_lod2.res" id="3_gxnuw"]
 
-[node name="BoulderC" type="Node3D" unique_id=1595237966]
+[node name="BoulderC" type="Node3D" unique_id=253832784]
 
-[node name="BoulderCLOD0" type="MeshInstance3D" parent="." unique_id=1079337873]
+[node name="BoulderCLOD0" type="MeshInstance3D" parent="." unique_id=214340000]
 mesh = ExtResource("1_2ysf5")
 
-[node name="BoulderCLOD1" type="MeshInstance3D" parent="." unique_id=273953010]
+[node name="BoulderCLOD1" type="MeshInstance3D" parent="." unique_id=632350906]
 mesh = ExtResource("2_m8nqg")
 
-[node name="BoulderCLOD2" type="MeshInstance3D" parent="." unique_id=1914539254]
+[node name="BoulderCLOD2" type="MeshInstance3D" parent="." unique_id=1035167645]
 mesh = ExtResource("3_gxnuw")

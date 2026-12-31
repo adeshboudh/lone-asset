@@ -104,3 +104,25 @@ static func save_cutout(image: Image, path: String) -> Texture2D:
 	ResourceSaver.save(texture, path, ResourceSaver.FLAG_COMPRESS)
 	texture.take_over_path(path)
 	return texture
+
+
+## A scanned ground as Terrain3D wants it: colour with height, normal with roughness. `path` is the start of the names
+## <path>_color.jpg, _normal.jpg and _rough.jpg. Bright spots count as high, so stones stick out where grounds meet.
+static func ground(path: String) -> Array[Image]:
+	var file: String = ProjectSettings.globalize_path(path)
+	var color: Image = Image.load_from_file(file + "_color.jpg")
+	var normal: Image = Image.load_from_file(file + "_normal.jpg")
+	var rough: Image = Image.load_from_file(file + "_rough.jpg")
+	var height: Image = color.duplicate()
+	height.convert(Image.FORMAT_L8)
+	rough.convert(Image.FORMAT_L8)
+	return [with_alpha(color, height), with_alpha(normal, rough)]
+
+
+static func with_alpha(image: Image, alpha: Image) -> Image:
+	image.convert(Image.FORMAT_RGBA8)
+	var pixels: PackedByteArray = image.get_data()
+	var values: PackedByteArray = alpha.get_data()
+	for i: int in values.size():
+		pixels[i * 4 + 3] = values[i]
+	return Image.create_from_data(image.get_width(), image.get_height(), false, Image.FORMAT_RGBA8, pixels)

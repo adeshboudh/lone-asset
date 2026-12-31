@@ -17,7 +17,7 @@ enum Quality { LOW, MEDIUM, HIGH, ULTRA }
 const PRESETS: Dictionary = {
 	Quality.LOW: {"shadow_size": 1024, "soft_shadows": 0, "msaa": 0, "fxaa": true, "ssao": false, "glow": false,
 		"lamp_shadows": false, "moon_shadow": false, "volumetric_fog": false, "ssr": false, "ssil": false, "sdfgi": false, "rain": 0.4,
-		"tree_detail": 0.5},
+		"tree_detail": 0.4},
 	Quality.MEDIUM: {"shadow_size": 2048, "soft_shadows": 1, "msaa": 0, "fxaa": true, "ssao": false, "glow": true,
 		"lamp_shadows": true, "moon_shadow": false, "volumetric_fog": true, "ssr": false, "ssil": false, "sdfgi": false, "rain": 0.7,
 		"tree_detail": 1.0},

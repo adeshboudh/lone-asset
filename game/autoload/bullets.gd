@@ -136,7 +136,7 @@ func _advance(bullet: Bullet, delta: float) -> bool:
 
 ## True when the bullet flies on.
 func _hit(bullet: Bullet, hit: Dictionary, space: PhysicsDirectSpaceState3D) -> bool:
-	var collider: Node = hit["collider"]  # null for a body without a node, such as the forest's rocks
+	var collider: Node = hit["collider"]  # null for a body without a node (made in the physics server)
 	var point: Vector3 = hit["position"]
 	var direction: Vector3 = bullet.velocity.normalized()
 	var normal: Vector3 = hit["normal"]

@@ -18,12 +18,12 @@ The forest behind the training course's west door is upgraded in place (`arena/f
 | Tree kinds | One shape, 11 and 15 m | Giant 25 to 30 m, grown 15 m, young 3 to 6 m, dead without needles |
 | Density | 420 trees, even | Dense groups and clearings, close to the path; the number follows from the speed test |
 | Undergrowth | Grass cards | Ferns (`fern_02`), young firs, moss, thinner grass under dense trees |
-| Forest floor | Drawn pictures | Scanned ground (`forest_ground_04`, `brown_mud_leaves_01`), rock (`rock_face_03`), fallen trunks, stumps, roots |
-| Rocks | 130 small blobs | Mossy sets, and boulders of 2 to 8 m made from scanned rock, usable as cover |
+| Forest floor | Drawn pictures | Scanned ground (`forest_ground_04`, `brown_mud_leaves_01`), rock (`mossy_rock`), fallen trunks, stumps, roots |
+| Rocks | 130 small blobs | Mossy sets, and boulders of 2 to 8 m made from the same scans with a fine stone picture on top, usable as cover |
 | Horizon | The land ends | A ring of far mountains with the Warden, one simple mesh that nobody can reach |
 | Sky | One colour | Sky3D: moving clouds by day, stars and moon by night, driven by `NightMood` |
 
-Scans are reduced to game size: about 2,000 triangles for the nearest tree and at most 3,000 for a boulder, textures 1k (2k for the ground).
+Scans are reduced to game size: about 2,000 triangles for the nearest tree and at most 3,000 for a boulder (the nearest giant fir has 3,600), textures 1k (2k for the ground).
 
 ## Trees and physics
 

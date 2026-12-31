@@ -1,0 +1,33 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://arena/forest/t_rock_grey_albedo.res" id="1_n1ny4"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_stone_detail.res" id="2_pq347"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_rock_normal.res" id="3_ys4vy"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_rock_grey_normal.res" id="4_5vxhd"]
+
+[sub_resource type="Image" id="Image_0siaf"]
+data = {
+"data": PackedByteArray(191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255, 191, 191, 191, 255),
+"format": "RGBA8",
+"height": 4,
+"mipmaps": false,
+"width": 4
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_lsdka"]
+image = SubResource("Image_0siaf")
+
+[resource]
+albedo_color = Color(0.5, 0.53, 0.55, 1)
+albedo_texture = ExtResource("1_n1ny4")
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("4_5vxhd")
+detail_enabled = true
+detail_mask = SubResource("ImageTexture_lsdka")
+detail_uv_layer = 1
+detail_albedo = ExtResource("2_pq347")
+detail_normal = ExtResource("3_ys4vy")
+uv2_scale = Vector3(0.4, 0.4, 0.4)
+uv2_triplanar = true
+uv2_world_triplanar = true

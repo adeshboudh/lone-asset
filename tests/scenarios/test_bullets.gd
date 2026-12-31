@@ -145,7 +145,7 @@ func test_chips_fall_and_come_to_rest_on_the_floor() -> void:
 		assert_float(chip.linear_velocity.length()).is_less(0.3)
 
 
-## The forest's rocks are made like this.
+## ProtonScatter makes such bodies.
 func test_a_body_without_a_node_is_hit_like_stone() -> void:
 	var shape: RID = PhysicsServer3D.box_shape_create()
 	PhysicsServer3D.shape_set_data(shape, Vector3.ONE)

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://arena/forest/log_a_lod0.res" id="1_dmwfs"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/log_a_lod1.res" id="2_ya6c8"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/log_a_lod2.res" id="3_iydv4"]
+
+[node name="LogA" type="Node3D" unique_id=557264559]
+
+[node name="LogALOD0" type="MeshInstance3D" parent="." unique_id=374358207]
+mesh = ExtResource("1_dmwfs")
+
+[node name="LogALOD1" type="MeshInstance3D" parent="." unique_id=1379493919]
+mesh = ExtResource("2_ya6c8")
+
+[node name="LogALOD2" type="MeshInstance3D" parent="." unique_id=1319306226]
+mesh = ExtResource("3_iydv4")

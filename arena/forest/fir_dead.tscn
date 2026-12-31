@@ -4,13 +4,13 @@
 [ext_resource type="ArrayMesh" path="res://arena/forest/fir_dead_lod1.res" id="2_bawca"]
 [ext_resource type="QuadMesh" path="res://arena/forest/fir_dead_lod2.res" id="3_wuf55"]
 
-[node name="FirDead" type="Node3D" unique_id=1871401132]
+[node name="FirDead" type="Node3D" unique_id=911064203]
 
-[node name="FirDeadLOD0" type="MeshInstance3D" parent="." unique_id=959436070]
+[node name="FirDeadLOD0" type="MeshInstance3D" parent="." unique_id=1184095448]
 mesh = ExtResource("1_rk231")
 
-[node name="FirDeadLOD1" type="MeshInstance3D" parent="." unique_id=1562198499]
+[node name="FirDeadLOD1" type="MeshInstance3D" parent="." unique_id=1730318097]
 mesh = ExtResource("2_bawca")
 
-[node name="FirDeadLOD2" type="MeshInstance3D" parent="." unique_id=880054530]
+[node name="FirDeadLOD2" type="MeshInstance3D" parent="." unique_id=774799862]
 mesh = ExtResource("3_wuf55")

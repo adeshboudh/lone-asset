@@ -99,7 +99,7 @@ func show_pass(point: Vector3, supersonic: bool) -> void:
 
 ## Anything with health is flesh; otherwise the `surface` metadata on the collider or a near parent.
 static func surface_of(collider: Node) -> SurfaceDefinition:
-	# The forest's scattered rocks are bodies without a node (ProtonScatter makes them in the physics server).
+	# Bodies made in the physics server have no node (ProtonScatter makes such ones).
 	if collider == null:
 		return SURFACES.lookup(&"concrete")
 	if HealthComponent.of(collider) != null:

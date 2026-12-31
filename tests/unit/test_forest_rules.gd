@@ -26,8 +26,14 @@ func test_only_strong_tree_size_brings_giants() -> void:
 
 func test_trees_keep_their_distance_also_across_cells() -> void:
 	var placed: Dictionary = {}
-	ForestRules.place(Vector2(7.1, 0.0), ForestRules.Kind.GIANT, placed)
-	assert_bool(ForestRules.has_room(Vector2(0.0, 0.0), ForestRules.Kind.GIANT, placed)).is_false()
-	assert_bool(ForestRules.has_room(Vector2(-0.2, 0.0), ForestRules.Kind.GIANT, placed)).is_true()
-	assert_bool(ForestRules.has_room(Vector2(2.4, 0.0), ForestRules.Kind.YOUNG, placed)).is_true()
-	assert_bool(ForestRules.has_room(Vector2(2.6, 0.0), ForestRules.Kind.YOUNG, placed)).is_false()
+	var most: float = ForestRules.LARGEST_ROOM_M
+	ForestRules.place(Vector2(8.3, 0.0), most, placed)
+	assert_bool(ForestRules.has_room(Vector2(0.0, 0.0), most, placed)).is_false()
+	assert_bool(ForestRules.has_room(Vector2(-0.2, 0.0), most, placed)).is_true()
+	assert_bool(ForestRules.has_room(Vector2(3.0, 0.0), 1.0, placed)).is_true()
+	assert_bool(ForestRules.has_room(Vector2(3.2, 0.0), 1.0, placed)).is_false()
+
+
+func test_no_tree_wants_more_room_than_is_looked_at() -> void:
+	for room: float in ForestRules.ROOM_M.values():
+		assert_float(room).is_less_equal(ForestRules.LARGEST_ROOM_M)

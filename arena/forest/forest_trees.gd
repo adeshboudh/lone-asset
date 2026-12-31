@@ -35,12 +35,17 @@ static func make(kind: ForestRules.Kind, dir: String) -> String:
 	var near: ArrayMesh = _mesh(shape, bark, needles, false)
 	var middle: ArrayMesh = _mesh(shape, bark, needles, true)
 	var meshes: Array[Mesh] = [near, middle, await _flat_picture(near, needles)]
+	return save_levels(shape.id, meshes, dir)
+
+
+## Saves a thing's meshes, nearest first, and a scene that Terrain3D can plant. Returns the scene's path.
+static func save_levels(id: String, meshes: Array[Mesh], dir: String) -> String:
 	var scene: Node3D = Node3D.new()
-	scene.name = (shape.id as String).to_pascal_case()
+	scene.name = id.to_pascal_case()
 	for lod: int in meshes.size():
 		var part: MeshInstance3D = MeshInstance3D.new()
 		part.name = "%sLOD%d" % [scene.name, lod]
-		var path: String = dir + "%s_lod%d.res" % [shape.id, lod]
+		var path: String = dir + "%s_lod%d.res" % [id, lod]
 		ResourceSaver.save(meshes[lod], path, ResourceSaver.FLAG_COMPRESS)
 		part.mesh = load(path)
 		scene.add_child(part)
@@ -48,9 +53,9 @@ static func make(kind: ForestRules.Kind, dir: String) -> String:
 		print(part.name, " triangles ", part.mesh.get_faces().size() / 3)
 	var packed: PackedScene = PackedScene.new()
 	packed.pack(scene)
-	ResourceSaver.save(packed, dir + shape.id + ".tscn")
+	ResourceSaver.save(packed, dir + id + ".tscn")
 	scene.free()
-	return dir + shape.id + ".tscn"
+	return dir + id + ".tscn"
 
 
 ## The tool only wants a tree generator that holds the finished mesh. It must stay out of the scene: there it would

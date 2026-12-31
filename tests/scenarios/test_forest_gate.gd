@@ -73,7 +73,7 @@ func test_low_graphics_change_to_simple_trees_sooner() -> void:
 	var far: float = fir.lod2_range
 	Settings.quality = SettingsRules.Quality.LOW
 	await _ticks(3)
-	assert_float(fir.lod0_range).is_equal_approx(near * 0.5, 0.01)
+	assert_float(fir.lod0_range).is_equal_approx(near * SettingsRules.preset(SettingsRules.Quality.LOW)["tree_detail"], 0.01)
 	assert_float(fir.lod2_range).is_equal(far)
 	Settings.quality = SettingsRules.Quality.MEDIUM
 	await _ticks(3)
@@ -81,8 +81,8 @@ func test_low_graphics_change_to_simple_trees_sooner() -> void:
 	Settings.quality = before
 
 
-## Guards walk on the post's navigation mesh; a trunk on it would stop them.
-func test_no_trunk_stands_where_guards_walk() -> void:
+## Guards walk on the post's navigation mesh; a trunk or stone on it would stop them.
+func test_nothing_solid_stands_where_guards_walk() -> void:
 	(_gate.get_node("Door") as Door).open(_controller)
 	await _ticks(3)
 	var regions: Array[Node] = _gate.forest.find_children("*", "NavigationRegion3D", true, false)
@@ -91,12 +91,27 @@ func test_no_trunk_stands_where_guards_walk() -> void:
 	var map: RID = (regions[0] as NavigationRegion3D).get_navigation_map()
 	var post: Vector3 = (regions[0] as NavigationRegion3D).get_bounds().get_center()
 	assert_float(NavigationServer3D.map_get_closest_point(map, post).distance_to(post)).is_less(5.0)
-	var trunks: Array[Node] = _gate.forest.get_node("Trunks").get_children()
-	assert_int(trunks.size()).is_greater(1000)
+	var things: Array[Node] = []
+	for body: String in ["Trunks", "Stones", "DeadWood"]:
+		things.append_array(_gate.forest.get_node(body).get_children())
+		assert_int(_gate.forest.get_node(body).get_child_count()).is_greater(100)
 	var blocking: Array[Vector3] = []
-	for trunk: Node3D in trunks:
-		var foot: Vector3 = trunk.global_position + Vector3.DOWN * 3.5
+	for thing: CollisionShape3D in things:
+		var foot: Vector3 = thing.global_position
 		var walkable: Vector3 = NavigationServer3D.map_get_closest_point(map, foot)
-		if Vector2(foot.x - walkable.x, foot.z - walkable.z).length() < 0.3 and absf(foot.y - walkable.y) < 2.0:
+		if Vector2(foot.x - walkable.x, foot.z - walkable.z).length() < 0.3 and absf(foot.y - walkable.y) < 5.0:
 			blocking.append(foot)
 	assert_array(blocking).is_empty()
+
+
+func test_a_boulder_stops_bullets_and_the_player() -> void:
+	(_gate.get_node("Door") as Door).open(_controller)
+	await _ticks(3)
+	var stones: StaticBody3D = _gate.forest.get_node("Stones")
+	var middle: Vector3 = (stones.get_child(0) as Node3D).global_position + Vector3.UP * 0.8
+	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(middle + Vector3.UP * 12.0, middle)
+	var hit: Dictionary = _course.get_world_3d().direct_space_state.intersect_ray(ray)
+	assert_dict(hit).is_not_empty()
+	assert_object(hit["collider"]).is_same(stones)
+	assert_int(stones.collision_layer & _controller.collision_mask).is_not_equal(0)
+	assert_str(String(stones.get_meta(&"surface"))).is_equal("concrete")

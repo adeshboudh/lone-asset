@@ -35,16 +35,17 @@ func _physics_process(_delta: float) -> void:
 		forest.get_node("GuardPost/People").process_mode = PROCESS_MODE_INHERIT if needed else PROCESS_MODE_DISABLED
 
 
-## Lower graphics levels change to the simpler trees nearer to the player. The flat pictures reach as far as ever.
+## Lower graphics levels change to the simpler trees nearer to the player. Trees and stones are seen as far
+## as ever, ferns only near the player.
 func _set_tree_detail(detail: float) -> void:
 	var assets: Terrain3DAssets = (forest.get_node("Terrain") as Terrain3D).assets
 	for id: int in assets.get_mesh_count():
 		var mesh: Terrain3DMeshAsset = assets.get_mesh_asset(id)
-		if mesh.last_lod < 2:
-			continue  # grass
 		var made: Array = _ranges.get_or_add(mesh, [mesh.lod0_range, mesh.lod1_range])
-		mesh.lod0_range = made[0] * detail
-		mesh.lod1_range = made[1] * detail
+		if mesh.last_lod > 0 or mesh.name.begins_with("fern"):
+			mesh.lod0_range = made[0] * detail
+		if mesh.last_lod > 1:
+			mesh.lod1_range = made[1] * detail
 
 
 ## Outside is anywhere beyond the course's walls.

@@ -73,7 +73,7 @@ func _measure(run: String, level: Array, player: Node3D, forest: Node3D) -> void
 func _look(run: String, player: Node3D, forest: Node3D) -> void:
 	_quality([1, 1.0])
 	for night: bool in [false, true]:
-		for place: Array in PLACES:
+		for place: Array in PLACES + [_beside(forest, "Stones", "stone"), _beside(forest, "DeadWood", "log")]:
 			_stand(place, player, forest)
 			if not night:
 				# The mood follows the player's distance from the course.
@@ -83,6 +83,12 @@ func _look(run: String, player: Node3D, forest: Node3D) -> void:
 			await _wait(0.8)
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s%s_%s_%s.png" % [OUT, run, "night" if night else "day", place[0]])
+
+
+## A place 8 m from the first piece of `body`, looking at it.
+func _beside(forest: Node3D, body: String, called: String) -> Array:
+	var piece: Vector3 = (forest.get_node(body).get_child(0) as Node3D).global_position
+	return [called, Vector2(piece.x + 6.5, piece.z + 4.5), Vector2(piece.x, piece.z), 0.6]
 
 
 func _quality(level: Array) -> void:

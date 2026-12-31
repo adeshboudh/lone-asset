@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://arena/forest/t_stump_a_albedo.res" id="1_4avqf"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_stump_a_normal.res" id="2_kwjfc"]
+
+[resource]
+albedo_texture = ExtResource("1_4avqf")
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_kwjfc")

@@ -12,8 +12,9 @@ extends RefCounted
 ##   a load re-enters clean, see the mid-reload round-trip test).
 ## - gun: equipped gun + attachments (re-equipped through Loadout) with the
 ##   live SlotData fields (amount/chamber/casing/state/condition/mode/rail
-##   position/zoom) and the reserve counters, so a jam restores
+##   position/zoom), so a jam restores
 ##   jammed-but-clearable instead of bricking or silently clearing.
+## - supply: the magazines and bullets carried (CarriedAmmo).
 
 const GAME_DATA: GameData = preload("res://resources/GameData.tres")
 
@@ -31,6 +32,7 @@ static func build(controller: Controller, loadout: Loadout) -> Dictionary:
 			"firemode": int(GAME_DATA.get("firemode")),
 		},
 		"rig": _rig_of(loadout),
+		"supply": _supply_of(loadout),
 	}
 	return state
 
@@ -47,15 +49,7 @@ static func apply(controller: Controller, loadout: Loadout, data: Dictionary) ->
 	controller.hasLanded = true
 	_apply_crouch(controller, bool(data.get("crouching", false)))
 	_reset_transients(bool(data.get("crouching", false)), data.get("gamedata", {}))
-	var rig_data: Dictionary = data.get("rig", {})
-	if loadout != null and not rig_data.is_empty() and String(rig_data.get("gun", "")) != "":
-		loadout.equip(
-			String(rig_data.get("gun", "")),
-			String(rig_data.get("optic", "")),
-			String(rig_data.get("muzzle", "")),
-			String(rig_data.get("laser", ""))
-		)
-	_apply_rig(_mounted_rig(controller, loadout), rig_data)
+	_restore_gun(controller, loadout, data)
 	_apply_vitals(controller, float(data.get("health", 100.0)), data.get("condition", {}))
 
 
@@ -64,15 +58,7 @@ static func apply_profile(controller: Controller, loadout: Loadout, profile: Dic
 	if profile.is_empty():
 		return
 	_reset_transients(false, profile.get("gamedata", {}))
-	var rig_data: Dictionary = profile.get("rig", {})
-	if loadout != null and not rig_data.is_empty() and String(rig_data.get("gun", "")) != "":
-		loadout.equip(
-			String(rig_data.get("gun", "")),
-			String(rig_data.get("optic", "")),
-			String(rig_data.get("muzzle", "")),
-			String(rig_data.get("laser", ""))
-		)
-	_apply_rig(_mounted_rig(controller, loadout), rig_data)
+	_restore_gun(controller, loadout, profile)
 	_apply_vitals(controller, float(profile.get("health", 100.0)), profile.get("condition", {}))
 
 
@@ -111,10 +97,33 @@ static func _rig_of(loadout: Loadout) -> Dictionary:
 		"mode": int(slot.mode),
 		"position": float(slot.position),
 		"zoom": int(slot.zoom),
-		"reserve_magazines": int(rig.reserveMagazines),
-		"magazines": rig.magazines.duplicate(),
-		"reserve_ammo": int(rig.reserveAmmo),
 	}
+
+
+## The saved gun with its attachments and rounds, and the ammunition carried. A gun that is no longer in the game is
+## skipped: the start gun stays as it was handed out, with its own kit.
+static func _restore_gun(controller: Controller, loadout: Loadout, player: Dictionary) -> void:
+	var rig_data: Dictionary = player.get("rig", {})
+	var gun: String = String(rig_data.get("gun", ""))
+	if gun != "" and not Loadout.GUNS.has(gun):
+		return
+	if loadout != null and gun != "":
+		loadout.equip(
+			gun,
+			String(rig_data.get("optic", "")),
+			String(rig_data.get("muzzle", "")),
+			String(rig_data.get("laser", ""))
+		)
+	var rig: WeaponRig = _mounted_rig(controller, loadout)
+	_apply_rig(rig, rig_data)
+	if rig != null and player.has("supply"):
+		rig.supply.load_state(player["supply"])
+
+
+static func _supply_of(loadout: Loadout) -> Dictionary:
+	if loadout == null or loadout.current_rig == null:
+		return CarriedAmmo.new().save_state()
+	return loadout.current_rig.supply.save_state()
 
 
 static func _mounted_rig(controller: Controller, loadout: Loadout) -> WeaponRig:
@@ -146,11 +155,6 @@ static func _apply_rig(rig: WeaponRig, rig_data: Dictionary) -> void:
 	slot.mode = int(rig_data.get("mode", slot.mode))
 	slot.position = float(rig_data.get("position", slot.position))
 	slot.zoom = int(rig_data.get("zoom", slot.zoom))
-	rig.reserveMagazines = int(rig_data.get("reserve_magazines", rig.reserveMagazines))
-	# Rounds per spare magazine; saves from before 2026-12-27 have only the count above.
-	if rig_data.get("magazines") is Array:
-		rig.magazines.assign((rig_data["magazines"] as Array).map(func(rounds: Variant) -> int: return int(rounds)))
-	rig.reserveAmmo = int(rig_data.get("reserve_ammo", rig.reserveAmmo))
 
 
 ## A load re-enters clean: no stale reload/clear/fire/aim flags (aim included:

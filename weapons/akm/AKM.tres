@@ -63,6 +63,7 @@ tailIndoor = ExtResource("25")
 tailIndoorSuppressed = ExtResource("26")
 tailOutdoorSuppressed = ExtResource("28")
 caliber = "7.62x39"
+magazineFamily = "ak_762"
 casing = 2
 damage = 40.0
 penetration = 4

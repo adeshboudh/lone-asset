@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## Pure rules of the Tab loadout screen.
+## Pure rules of the weapon rack's gun list.
 
 const GUN: Dictionary = {"optics": ["Kobra", "ACOG"], "muzzles": ["PBS"], "lasers": []}
 

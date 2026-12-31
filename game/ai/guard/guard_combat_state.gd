@@ -57,6 +57,12 @@ func tick(delta: float) -> StringName:
 	if guard.time - blackboard.last_contact_time > guard.profile.target_lost_s:
 		return GuardState.SEARCH
 
+	if guard.weapon.is_reloading:
+		# Hands are busy: stand still, facing the enemy. This is the player's opening.
+		guard.stop()
+		guard.look_towards(blackboard.last_known_position - guard.global_position)
+		return &""
+
 	match phase:
 		Phase.ENGAGE:
 			_tick_engage(delta, player)
@@ -68,7 +74,8 @@ func tick(delta: float) -> StringName:
 
 
 func debug_text() -> String:
-	return "%s  ammo %d" % [Phase.keys()[phase], guard.weapon.shots_fired]
+	return "%s  %s" % [Phase.keys()[phase],
+		"reloading" if guard.weapon.is_reloading else "ammo %d" % guard.weapon.rounds_left]
 
 
 func _tick_engage(delta: float, player: Controller) -> void:

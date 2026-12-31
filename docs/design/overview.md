@@ -411,7 +411,7 @@ Rules:
 - prefer baked lighting for the static world; limit real-time shadow-casting lights
 - strict per-level budgets for triangles, draw calls, materials and texture memory
 - texture atlasing and material sharing to reduce draw calls
-- quality presets (Low / Medium / High) selectable at runtime; Low must look acceptable on the OpenGL fallback
+- quality presets (Low / Medium / High / Ultra) selectable at runtime; Low must look acceptable on the OpenGL fallback
 
 Performance must be treated as an engineering requirement rather than something addressed at the end.
 

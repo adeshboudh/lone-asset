@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=4]
+
+[ext_resource type="Shader" path="res://arena/forest/bend_plant.gdshader" id="1_m1o4u"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_bark_albedo.res" id="2_ay7tu"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_m1o4u")
+shader_parameter/walkers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/wind_time = 0.0
+shader_parameter/wind_strength = 0.02
+shader_parameter/albedo = Color(1, 0.97, 0.93, 1)
+shader_parameter/albedo_texture = ExtResource("2_ay7tu")
+shader_parameter/alpha_scissor_threshold = 0.5
+shader_parameter/backlight = Color(0, 0, 0, 1)

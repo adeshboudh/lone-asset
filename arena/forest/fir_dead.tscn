@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://arena/forest/fir_dead_lod0.res" id="1_rk231"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/fir_dead_lod1.res" id="2_bawca"]
+[ext_resource type="QuadMesh" path="res://arena/forest/fir_dead_lod2.res" id="3_wuf55"]
+
+[node name="FirDead" type="Node3D" unique_id=2142941581]
+
+[node name="FirDeadLOD0" type="MeshInstance3D" parent="." unique_id=1109451876]
+mesh = ExtResource("1_rk231")
+
+[node name="FirDeadLOD1" type="MeshInstance3D" parent="." unique_id=434559248]
+mesh = ExtResource("2_bawca")
+
+[node name="FirDeadLOD2" type="MeshInstance3D" parent="." unique_id=1642774554]
+mesh = ExtResource("3_wuf55")

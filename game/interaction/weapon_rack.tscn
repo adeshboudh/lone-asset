@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/interaction/weapon_rack.gd" id="rack"]
+[ext_resource type="Script" path="res://game/interaction/interactable.gd" id="inter"]
+[ext_resource type="Resource" path="res://data/interaction/weapon_rack.tres" id="def"]
+[ext_resource type="Material" path="res://content/environment/materials/m_arena_cover.tres" id="frame"]
+[ext_resource type="ArrayMesh" path="res://game/ai/guard/soldier/guard_rifle.res" id="rifle"]
+[ext_resource type="ArrayMesh" path="res://game/ai/guard/soldier/guard_magazine.res" id="magazine"]
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(2.2, 1.9, 0.3)
+
+[sub_resource type="BoxMesh" id="board"]
+size = Vector3(2.2, 1.9, 0.05)
+
+[sub_resource type="BoxMesh" id="shelf"]
+size = Vector3(2.2, 0.06, 0.3)
+
+[sub_resource type="BoxShape3D" id="use_shape"]
+size = Vector3(2.2, 2.0, 0.6)
+
+[node name="WeaponRack" type="Node3D"]
+script = ExtResource("rack")
+
+[node name="Body" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("body_shape")
+
+[node name="Board" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.12)
+material_override = ExtResource("frame")
+mesh = SubResource("board")
+
+[node name="Shelf" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+material_override = ExtResource("frame")
+mesh = SubResource("shelf")
+
+[node name="Gun1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.1, 1.1, 0)
+mesh = ExtResource("rifle")
+
+[node name="Magazine" type="MeshInstance3D" parent="Gun1"]
+mesh = ExtResource("magazine")
+
+[node name="Gun2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.1, 1.5, 0)
+mesh = ExtResource("rifle")
+
+[node name="Magazine" type="MeshInstance3D" parent="Gun2"]
+mesh = ExtResource("magazine")
+
+[node name="Sign" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0.05)
+pixel_size = 0.004
+text = "WEAPON RACK"
+font_size = 48
+
+[node name="Interactable" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.15)
+script = ExtResource("inter")
+definition = ExtResource("def")
+interactable_id = &"weapon_rack"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("use_shape")

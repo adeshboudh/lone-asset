@@ -55,10 +55,10 @@ func add_noise(type: StringName) -> void:
 	match type:
 		NoiseEvent.SHOT:
 			_set_value(maxf(value, profile.noise_loud_level))
-		NoiseEvent.SHOT_SUPPRESSED, NoiseEvent.IMPACT:
+		NoiseEvent.SHOT_SUPPRESSED, NoiseEvent.IMPACT, NoiseEvent.TREE_FALL:
 			_set_value(value + profile.noise_quiet_gain)
 		_:
-			# Footsteps, landings and doors: a nudge that cannot push past the cap.
+			# Footsteps, landings, doors and rustling plants: a nudge that cannot push past the cap.
 			if value < profile.noise_step_cap:
 				_set_value(minf(value + profile.noise_step_gain, profile.noise_step_cap))
 	_since_stimulus = 0.0

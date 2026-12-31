@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://arena/forest/stump_a_lod0.res" id="1_u3cml"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/stump_a_lod1.res" id="2_1gl42"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/stump_a_lod2.res" id="3_yx2e4"]
+
+[node name="StumpA" type="Node3D" unique_id=1992968984]
+
+[node name="StumpALOD0" type="MeshInstance3D" parent="." unique_id=1329201728]
+mesh = ExtResource("1_u3cml")
+
+[node name="StumpALOD1" type="MeshInstance3D" parent="." unique_id=1760029940]
+mesh = ExtResource("2_1gl42")
+
+[node name="StumpALOD2" type="MeshInstance3D" parent="." unique_id=2089174791]
+mesh = ExtResource("3_yx2e4")

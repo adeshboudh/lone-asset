@@ -11,7 +11,7 @@ extends Node
 # and the optic brings none (attachmentData.hasMount). Jatimatic has useMount but no Mount node, so the
 # mount step guards for that like the original. A name the rig has no node for is ignored (equip still
 # swaps the gun) and reported in the return value.
-# "data" is the gun's WeaponData file (icon and stats for the Tab screen).
+# "data" is the gun's WeaponData file (icon and stats for the rack's screen and the inventory).
 # Wired in scenes/range.tscn: `player` is the Player node; the menu (LoadoutMenu.gd) calls equip().
 
 signal equipped(gun_id: String, optic: String, muzzle: String, laser: String)
@@ -25,29 +25,13 @@ const GUNS := {
 	"mosin": {"name": "Mosin", "scene": "res://weapons/mosin/mosin_rig.tscn", "data": "res://weapons/mosin/Mosin.tres", "optics": ["PU"], "muzzles": [], "lasers": []},
 	"akm": {"name": "AKM", "scene": "res://weapons/akm/akm_rig.tscn", "data": "res://weapons/akm/AKM.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["PBS", "PTN"], "lasers": []},
 	"aks74u": {"name": "AKS-74U", "scene": "res://weapons/aks74u/aks74u_rig.tscn", "data": "res://weapons/aks74u/AKS-74U.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["PBS", "PTN"], "lasers": []},
-	"rk62": {"name": "RK-62", "scene": "res://weapons/rk62/rk62_rig.tscn", "data": "res://weapons/rk62/RK-62.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": []},
-	"rk62m": {"name": "RK-62M", "scene": "res://weapons/rk62m/rk62m_rig.tscn", "data": "res://weapons/rk62m/RK-62M.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": ["ANPEQ", "OZ5"]},
 	"rk95": {"name": "RK-95", "scene": "res://weapons/rk95/rk95_rig.tscn", "data": "res://weapons/rk95/RK-95.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": []},
 	"m4a1": {"name": "M4A1", "scene": "res://weapons/m4a1/m4a1_rig.tscn", "data": "res://weapons/m4a1/M4A1.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": ["ANPEQ", "OZ5"]},
 	"mk18": {"name": "MK18", "scene": "res://weapons/mk18/mk18_rig.tscn", "data": "res://weapons/mk18/MK18.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": ["ANPEQ", "OZ5"]},
-	"hk416": {"name": "HK416", "scene": "res://weapons/hk416/hk416_rig.tscn", "data": "res://weapons/hk416/HK416.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": ["ANPEQ", "OZ5"]},
-	"m78": {"name": "M78", "scene": "res://weapons/m78/m78_rig.tscn", "data": "res://weapons/m78/M78.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": []},
-	"kar21223": {"name": "KAR-21 (.223)", "scene": "res://weapons/kar21223/kar21223_rig.tscn", "data": "res://weapons/kar21223/KAR-21_223.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": ["ANPEQ", "OZ5"]},
-	"kar21308": {"name": "KAR-21 (.308)", "scene": "res://weapons/kar21308/kar21308_rig.tscn", "data": "res://weapons/kar21308/KAR-21_308.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Monster", "SOCOM", "Thor"], "lasers": ["ANPEQ", "OZ5"]},
 	"svd": {"name": "SVD", "scene": "res://weapons/svd/svd_rig.tscn", "data": "res://weapons/svd/SVD.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "POSP", "PRO", "Vudu"], "muzzles": ["PBS", "PTN"], "lasers": []},
 	"vss": {"name": "VSS", "scene": "res://weapons/vss/vss_rig.tscn", "data": "res://weapons/vss/VSS.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "POSP", "PRO", "Vudu"], "muzzles": [], "lasers": []},
 	"mp5": {"name": "MP5", "scene": "res://weapons/mp5/mp5_rig.tscn", "data": "res://weapons/mp5/MP5.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Navy"], "lasers": []},
-	"mp5k": {"name": "MP5K", "scene": "res://weapons/mp5k/mp5k_rig.tscn", "data": "res://weapons/mp5k/MP5K.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid", "Navy"], "lasers": []},
 	"mp5sd": {"name": "MP5SD", "scene": "res://weapons/mp5sd/mp5sd_rig.tscn", "data": "res://weapons/mp5sd/MP5SD.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": [], "lasers": ["OZ5"]},
-	"mp7": {"name": "MP7", "scene": "res://weapons/mp7/mp7_rig.tscn", "data": "res://weapons/mp7/MP7.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "Vudu"], "muzzles": ["Hybrid"], "lasers": ["ANPEQ", "OZ5"]},
-	"kp31": {"name": "KP-31", "scene": "res://weapons/kp31/kp31_rig.tscn", "data": "res://weapons/kp31/KP-31.tres", "optics": [], "muzzles": [], "lasers": []},
-	"jatimatic": {"name": "Jatimatic", "scene": "res://weapons/jatimatic/jatimatic_rig.tscn", "data": "res://weapons/jatimatic/Jatimatic.tres", "optics": [], "muzzles": [], "lasers": []},
-	"colt1911": {"name": "Colt 1911", "scene": "res://weapons/colt1911/colt1911_rig.tscn", "data": "res://weapons/colt1911/Colt_1911.tres", "optics": [], "muzzles": ["Rider"], "lasers": []},
-	"hpda": {"name": "HP-DA", "scene": "res://weapons/hpda/hpda_rig.tscn", "data": "res://weapons/hpda/HP-DA.tres", "optics": ["RMR", "SRO"], "muzzles": ["Rider"], "lasers": []},
-	"makarov": {"name": "Makarov", "scene": "res://weapons/makarov/makarov_rig.tscn", "data": "res://weapons/makarov/Makarov.tres", "optics": [], "muzzles": [], "lasers": []},
-	"p320": {"name": "P320", "scene": "res://weapons/p320/p320_rig.tscn", "data": "res://weapons/p320/P320.tres", "optics": ["RMR", "SRO"], "muzzles": ["Rider"], "lasers": []},
-	"m28": {"name": "M28", "scene": "res://weapons/m28/m28_rig.tscn", "data": "res://weapons/m28/M28.tres", "optics": ["PU"], "muzzles": [], "lasers": []},
-	"m28mod": {"name": "M28 MOD", "scene": "res://weapons/m28mod/m28mod_rig.tscn", "data": "res://weapons/m28mod/M28_MOD.tres", "optics": ["ACOG", "EXPS", "HMR", "Kobra", "Leopard", "MRO", "Micro", "PRO", "PU", "Vudu"], "muzzles": [], "lasers": []},
 }
 
 @export var player: PlayerCore
@@ -59,9 +43,11 @@ var current_gun := ""
 var current_optic := ""
 var current_muzzle := ""
 var current_laser := ""
-var _ammo_share := 1.0  # part of a full kit the player has left, for the next gun
-var _issued_rounds := 0  # rounds the current gun was handed out with
 var gd: GameData = preload("res://resources/GameData.tres")
+
+static func data_of(gun_id: String) -> WeaponData:
+	return load(GUNS[gun_id]["data"]) as WeaponData
+
 
 func _ready() -> void:
 	equip(start_gun, "", "", "")
@@ -72,25 +58,11 @@ func _ready() -> void:
 # plus the gun's Mount when the gun takes one and the optic brings none. Unknown gun: returns
 # false, nothing changes. A name the rig has no node for leaves that slot empty and is reported
 # in the return value (the gun is still equipped).
-# keep_ammo (LONE-ASSET, the Tab screen): the same gun keeps its exact state; another gun gets the share of its full
-# kit that is left of the old one, so changing guns is never a refill. Without it the gun comes fully loaded.
-func equip(gun_id: String, optic: String = "", muzzle: String = "", laser: String = "", keep_ammo: bool = false) -> bool:
+# The gun comes with its full starting kit, which replaces the ammunition the player carried.
+func equip(gun_id: String, optic: String = "", muzzle: String = "", laser: String = "") -> bool:
 	if not GUNS.has(gun_id):
 		return false
 	var mount: Node3D = player.get_mount()
-	var old_slot: SlotData = null
-	var old_magazines: Array[int] = []
-	var old_loose := 0
-	if keep_ammo and current_rig != null and is_instance_valid(current_rig):
-		# Unfired since it was handed out: the share stays exact, so swapping back and forth loses nothing.
-		if current_rig.TotalRounds() != _issued_rounds:
-			_ammo_share = float(current_rig.TotalRounds()) / current_rig.FullKit()
-		if gun_id == current_gun:
-			old_slot = current_rig.slotData
-			old_magazines = current_rig.magazines
-			old_loose = current_rig.reserveAmmo
-	else:
-		_ammo_share = 1.0
 	# Remove first so the mount holds exactly one rig as soon as we return, then free it.
 	if current_rig != null and is_instance_valid(current_rig):
 		mount.remove_child(current_rig)
@@ -99,18 +71,6 @@ func equip(gun_id: String, optic: String = "", muzzle: String = "", laser: Strin
 	var rig: WeaponRig = load(GUNS[gun_id]["scene"]).instantiate()
 	mount.add_child(rig)  # in the tree: _ready has run, slotData and attachments exist
 	_reset_flags()
-	if old_slot != null:
-		rig.slotData.Update(old_slot)
-		rig.magazines = old_magazines
-		rig.reserveAmmo = old_loose
-		rig.slideLocked = not old_slot.chamber and rig.data.slideLock
-		gd.firemode = old_slot.mode
-		if optic != current_optic:
-			rig.slotData.position = 0
-			rig.slotData.zoom = 1
-	elif keep_ammo:
-		rig.SetRounds(AmmoRules.rounds_of(_ammo_share, rig.FullKit()))
-	_issued_rounds = rig.TotalRounds()
 	for attachment in rig.attachments.get_children():
 		attachment.hide()
 	rig.activeMuzzle = null

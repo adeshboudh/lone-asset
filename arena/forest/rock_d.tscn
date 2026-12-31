@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://arena/forest/rock_d_lod0.res" id="1_e6sul"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/rock_d_lod1.res" id="2_sgtqg"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/rock_d_lod2.res" id="3_1d4v8"]
+
+[node name="RockD" type="Node3D" unique_id=1527184419]
+
+[node name="RockDLOD0" type="MeshInstance3D" parent="." unique_id=1117303135]
+mesh = ExtResource("1_e6sul")
+
+[node name="RockDLOD1" type="MeshInstance3D" parent="." unique_id=409518071]
+mesh = ExtResource("2_sgtqg")
+
+[node name="RockDLOD2" type="MeshInstance3D" parent="." unique_id=1586171729]
+mesh = ExtResource("3_1d4v8")

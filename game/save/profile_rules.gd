@@ -1,11 +1,11 @@
 class_name ProfileRules
 extends RefCounted
 ## Pure rules for the profile that carries the operative between missions (Task 7):
-## health, condition, the gun SlotData snapshot + reserves, and stance flags.
+## health, condition, the gun SlotData snapshot, the ammunition carried, and stance flags.
 ## Position, stance pose and the mission belong to a checkpoint, not the profile.
 
-const VERSION: int = 2
-const KEPT_KEYS: Array[String] = ["health", "condition", "gamedata", "rig"]
+const VERSION: int = 3
+const KEPT_KEYS: Array[String] = ["health", "condition", "gamedata", "rig", "supply"]
 
 
 ## The profile for a SandboxCheckpoint snapshot (place keys are dropped).

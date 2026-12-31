@@ -25,13 +25,8 @@ class_name WeaponRig
 #   callbacks and its PlayMagazineDetach (only the inventory calls it), UpdateBullets (bullet counters).
 # SANDBOX EDIT: no suppressor can be fitted yet, so activeMuzzle stays null and the suppressed shot and tails
 #   never play.
-# SANDBOX EDIT (Task 4): Raycast(spread) is back, simplified: no Hitbox/Mine/Pickup/surface effects;
-#   a collider with take_hit() (scripts/range/Target.gd) gets data.damage, and shot_hit is emitted.
-# SANDBOX EDIT (final review): Raycast order differs from the original. The original calls
-#   `raycast.force_raycast_update()` AFTER each Raycast(1.0) in the shotgun loop (Scripts/WeaponRig.gd ~411-413), so its pellet 1
-#   reads the cached result of the previous shot's last ray and every pellet's result runs one ray behind; its single-ray
-#   Raycast(0.0) never forces an update. Here Raycast() forces the update itself BEFORE reading the result, so every ray
-#   (pellet or single) reports its own hit. Better behavior, not a faithful port.
+# LONE-ASSET: Raycast(spread) sends a flying bullet along the barrel (Bullets autoload); the original hit at once
+#   with the ray itself.
 # ADDED LATER: ADS() dot + scope/PIP visuals, EquipOptic(), UpdateAimOffset(), rail movement in _input.
 # REPLACED: `interface.GetMagazine()` (inventory) is a tiny reserve-magazine counter below, and
 #   `interface.GetAmmo()` (loose rounds for manual guns) a reserve-round counter (reserveAmmo).
@@ -94,11 +89,8 @@ var audioInstance2D = preload("res://resources/AudioInstance2D.tscn")
 # (InstallClipEvents); methods this script does not have (UpdateBullets...) are skipped.
 @export var clip_events: Array = []
 
-const CHARACTERS_LAYER: int = 2   # project.godot 3d_physics/layer_2
+const HIT_LAYER: int = 3   # project.godot 3d_physics/layer_3
 const PELLET_SPREAD_DEG: float = 1.0   # each shotgun pellet flies up to this far off the barrel
-
-# Emitted when a shot hits something that has take_hit(). distance = metres from the ray origin.
-signal shot_hit(collider: Object, point: Vector3, distance: float)
 
 # Original stores bone indices in the .tscn (AK-12: slideIndex = 4, selectorIndex = 5). We look them up
 # by bone name (slide_bone / selector_bone) instead so you can see what they refer to. -1 = no such bone.
@@ -120,18 +112,24 @@ var reticleSize := 0.1        # reticle size, driven by ADS()
 
 # --- Ammo state. In the game this is an inventory SlotData handed over by RigManager. ---
 var slotData: SlotData
-# SANDBOX: stand in for the player's inventory; filled in _ready() from data/weapons/reload.tres.
-var magazines: Array[int] = []  # LONE-ASSET: rounds in each spare magazine, so a partial one keeps its rounds
-var reserveMagazines: int:      # how many spare magazines; setting it gives that many full ones
+# LONE-ASSET: what the player carries. Loadout.equip hands it on from gun to gun; without one, _ready() gives the
+# gun its starting kit (data/weapons/reload.tres).
+var supply: CarriedAmmo
+var chosenMagazine: Magazine = null  # the one LoadMagazine() asked for; null = the fullest
+var magazines: Array[int]:    # rounds in each spare magazine that fits this gun
 	get:
-		return magazines.size()
+		return supply.rounds_for(data)
+	set(rounds):
+		supply.set_rounds_for(data, rounds)
+var reserveAmmo: int:         # loose bullets of this gun's calibre
+	get:
+		return supply.bullets_of(data.caliber)
 	set(count):
-		magazines.clear()
-		for i in count:
-			magazines.append(data.magazineSize)
-var reserveAmmo := 0          # SANDBOX EDIT (Task 8): loose rounds in the inventory, for manual guns (GetAmmo)
+		supply.set_bullets(data.caliber, count)
 
 # --- Firing ---
+var sightEye := Vector3.ZERO  # the line of sight in the last drawn frame (RememberSightLine)
+var sightAim := Vector3.ZERO
 var fireRate := 0.0           # min seconds between shots; semi uses a fixed 0.1
 var fireTimer := 0.0
 var fireImpulse := 0.0        # how long gameData.isFiring stays true after a shot
@@ -174,16 +172,17 @@ func _ready() -> void:
 	if data.weaponAction == "Manual" && data.maxAmount > 0:
 		slotData.amount = data.maxAmount
 	slotData.chamber = true
-	reserveMagazines = reloadSettings.spare_magazines
-	reserveAmmo = reloadSettings.spare_rounds
+	if supply == null:
+		supply = CarriedAmmo.new()
+		SetRounds(FullKit())
 	slotData.mode = 1          # 1 = semi, 2 = auto
 	slotData.condition = 100   # 0-100; low condition makes the gun jam (Malfunction)
 	slotData.zoom = 1          # variable-zoom scopes: 1/2/3, changed with the wheel while aiming
 	muzzlePosition = muzzle.position  # rest position; fitting a suppressor pushes it 0.2 m forward
 
-	# LONE-ASSET: guards are on the "characters" layer, which the original mask (93) leaves out. The player's own
-	# body is on it too, so it is excepted. hit_from_inside: a guard at arm's length can already contain the barrel.
-	raycast.set_collision_mask_value(CHARACTERS_LAYER, true)
+	# LONE-ASSET: what bullets hit on people is on the "hit_shapes" layer; "characters" is only for walking. The
+	# player's own body is on it too, so it is excepted. hit_from_inside: a guard at arm's length can already contain the barrel.
+	raycast.set_collision_mask_value(HIT_LAYER, true)
 	raycast.hit_from_inside = true
 	var shooter: Node = SandboxExposureBridge.shooter_of(self)
 	if shooter is CollisionObject3D:
@@ -278,6 +277,7 @@ func _process(delta: float) -> void:
 	Firemode()
 	Selector(delta)
 	Slide(delta)
+	RememberSightLine()
 
 # SANDBOX: the original rig embeds its clips with "method" tracks that call back into this script; the glb
 # clips we play do not have them. Add one method track per clip, keyed from clip_events, calling this node.
@@ -382,28 +382,37 @@ func FireEvent() -> void:
 
 	fireTimer = 0.0
 
-# Raycast(): fire one bullet ray. Tilts the ray randomly by up to `spread` degrees (yaw and pitch),
-# forces a physics query now, and if it hits something with take_hit() applies data.damage.
+# Raycast(): fire one bullet along the line the sight showed, tilted randomly by up to `spread` degrees (yaw and pitch).
 func Raycast(spread: float) -> void:
-	raycast.rotation_degrees.x = randf_range(-spread, spread)
-	raycast.rotation_degrees.y = randf_range(-spread, spread)
-	# SANDBOX EDIT: force the update BEFORE reading (the original forces it after the shotgun's Raycast(1.0) and
-	# never for Raycast(0.0), so its results run one ray behind). See the header note.
-	raycast.force_raycast_update()
-	if raycast.is_colliding():
-		var hit_collider: Object = raycast.get_collider()
-		var hit_point := raycast.get_collision_point()
-		var hit_distance := raycast.global_position.distance_to(hit_point)
-		# LONE-ASSET SEAM: the shooter goes along (kill count, hit marker, where guards look), and the level's
-		# ImpactEffects shows the hit. By group, so scripts run with -s and bare rigs work without one.
-		var shooter: Node = SandboxExposureBridge.shooter_of(self)
-		var hit_normal := raycast.get_collision_normal()
-		if hit_normal.is_zero_approx():   # the barrel is already inside the target
-			hit_normal = (raycast.global_position - raycast.to_global(raycast.target_position)).normalized()
-		get_tree().call_group(&"impact_effects", &"show_hit", hit_collider, hit_point, hit_normal, shooter)
-		if hit_collider != null and hit_collider.has_method("take_hit"):
-			hit_collider.take_hit(data.damage, hit_point, hit_distance, shooter)
-			shot_hit.emit(hit_collider, hit_point, hit_distance)
+	if sightAim == Vector3.ZERO:
+		RememberSightLine()  # nothing drawn yet
+	var aim := sightAim
+	if spread > 0.0:
+		aim = aim.rotated(raycast.global_basis.x.normalized(), deg_to_rad(randf_range(-spread, spread)))
+		aim = aim.rotated(raycast.global_basis.y.normalized(), deg_to_rad(randf_range(-spread, spread)))
+	# LONE-ASSET: the ray node only says where the barrel is and points; Bullets (game/autoload/bullets.gd) flies the
+	# bullet and deals the damage. Looked up by path, so scripts run with -s (no autoloads) still load this file.
+	var bullets: Node = get_node_or_null("/root/Bullets")
+	if bullets != null:
+		bullets.call("fire_gun", sightEye, aim, data,
+			raycast.collision_mask, SandboxExposureBridge.shooter_of(self))
+
+# LONE-ASSET: keeps the line the sight shows in the frame being drawn, for the next shot. When a shot is fired the camera
+# has already moved on in that physics tick and the gun on it has not: that mix was never on the screen, and while
+# turning, moving or firing it was up to 0.4 degrees beside the reticle, 40 pixels in a strong scope.
+func RememberSightLine() -> void:
+	sightEye = SightOrigin()
+	sightAim = raycast.global_basis.z.normalized()
+
+# LONE-ASSET: where bullets start, on the line the player aims along: the eye, because sights show their mark from there. From the
+# hip with the laser on it is the barrel, so the bullet lands on the laser point.
+func SightOrigin() -> Vector3:
+	if !gameData.isAiming:
+		for attachment in attachments.get_children():
+			if attachment.visible && attachment.get("active") == true:
+				return raycast.global_position
+	var camera := get_viewport().get_camera_3d()
+	return camera.global_position if camera != null else raycast.global_position
 
 # Jam chance grows as condition drops: <10 -> 10%, <25 -> 5%, <50 -> 2%, else 0%, 0 -> always.
 func Malfunction() -> bool:
@@ -499,7 +508,7 @@ func ReloadMagazine() -> void:
 			PlayMagazineAttachEmpty()
 			gameData.isReloading = true
 			await PulseCondition("Magazine_Attach_Empty")
-			slotData.chamber = true
+			ChamberFromMagazine()
 			magazine.show()
 			return
 
@@ -518,7 +527,7 @@ func ReloadMagazine() -> void:
 			PlayReloadEmpty()
 			gameData.isReloading = true
 			await PulseCondition("Reload_Empty")
-			slotData.chamber = true
+			ChamberFromMagazine()
 			return
 
 	# Magazine in, round chambered ("tactical reload": faster, bolt stays closed).
@@ -529,20 +538,37 @@ func ReloadMagazine() -> void:
 			await PulseCondition("Reload_Tactical")
 			return
 
-# SANDBOX STAND-IN for `interface.GetMagazine(data, weaponSlot, replace)` (the inventory grid).
-# Takes the fullest spare magazine. LONE-ASSET: `replace` puts the old one back with its rounds; an empty one is dropped.
+# Puts the fullest spare magazine that fits into the gun. `replace`: the one in the gun goes back to the supply.
 func GetMagazine(replace: bool) -> bool:
-	var best := AmmoRules.fullest(magazines)
-	if best < 0:
+	var rounds := supply.swap(data, slotData.amount, replace, chosenMagazine)
+	if rounds < 0:
 		return false
-	var old: int = slotData.amount
-	slotData.amount = magazines[best]
-	magazines.remove_at(best)
-	if replace && old > 0:
-		magazines.append(old)
+	slotData.amount = rounds
 	return true
 
-# --- Swapping guns (Loadout.equip with keep_ammo) ---
+# LONE-ASSET: the round in the chamber comes out of the magazine. The original left the magazine full, which made a
+# round out of nothing with every empty reload.
+func ChamberFromMagazine() -> void:
+	slotData.chamber = true
+	slotData.amount -= 1
+
+# LONE-ASSET: the inventory screen reloads with one particular magazine. Asks the clip and not isReloading: that flag
+# stays on behind an open screen until the rig runs again.
+func CanLoadMagazine() -> bool:
+	return (magazine != null && !IsManual() && slotData.state != "Jammed" && !clipPulse && !gameData.isClearing
+		&& !gameData.isChecking && animator.get("parameters/playback").get_current_node() == &"Idle")
+
+func LoadMagazine(chosen: Magazine) -> bool:
+	if !CanLoadMagazine() || !supply.magazines.has(chosen) || !chosen.fits(data) || chosen.rounds <= 0:
+		return false
+	autoWait = 0.0
+	gameData.isFiring = false
+	chosenMagazine = chosen
+	ReloadMagazine()  # takes the magazine at once, then waits for its clip
+	chosenMagazine = null
+	return true
+
+# --- Handing out a gun ---
 
 func IsManual() -> bool:
 	return data.weaponAction == "Manual"
@@ -550,11 +576,7 @@ func IsManual() -> bool:
 func Capacity() -> int:
 	return data.maxAmount if IsManual() && data.maxAmount > 0 else data.magazineSize
 
-# Every round of this gun, and of the same gun as it is first handed out.
-func TotalRounds() -> int:
-	var none: Array[int] = []
-	return AmmoRules.total(slotData.amount, slotData.chamber, none if IsManual() else magazines, reserveAmmo if IsManual() else 0)
-
+# Every round of the gun as it is first handed out.
 func FullKit() -> int:
 	var spare := reloadSettings.spare_rounds if IsManual() else reloadSettings.spare_magazines * Capacity()
 	return 1 + Capacity() + spare
@@ -569,13 +591,9 @@ func SetRounds(rounds: int) -> void:
 		magazines = split["magazines"]
 	slideLocked = !slotData.chamber && data.slideLock
 
-# SANDBOX STAND-IN for `interface.GetAmmo(data)` (loose rounds of the gun's ammo in the inventory).
-# Takes one round from reserveAmmo; false when there is none left.
+# Takes one loose bullet of the gun's calibre; false when there is none left.
 func GetAmmo(_data: Resource) -> bool:
-	if reserveAmmo <= 0:
-		return false
-	reserveAmmo -= 1
-	return true
+	return supply.take_bullet(data.caliber)
 
 # Manual guns (shotgun tube, bolt-action): load rounds one by one.
 #   StartLoading()  -> Insert_Start clip, then Insert_Idle (gun turned to the loading port).

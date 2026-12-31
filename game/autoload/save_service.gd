@@ -65,6 +65,8 @@ func save_checkpoint() -> bool:
 	for node: Node in get_tree().get_nodes_in_group(&"terminals"):
 		var terminal: Terminal = node as Terminal
 		data["world"]["terminals"][String(terminal.terminal_id)] = terminal.save_state()
+	for node: Node in get_tree().get_nodes_in_group(ForestGate.GROUP):
+		data["world"]["broken_trees"] = (node as ForestGate).save_state()
 	var ok: bool = _write(data)
 	if ok:
 		Log.info(&"save", "Checkpoint saved")
@@ -91,6 +93,8 @@ func apply(data: Dictionary) -> void:
 	for node: Node in get_tree().get_nodes_in_group(&"terminals"):
 		var terminal: Terminal = node as Terminal
 		terminal.load_state(world.get("terminals", {}).get(String(terminal.terminal_id), {}))
+	for node: Node in get_tree().get_nodes_in_group(ForestGate.GROUP):
+		(node as ForestGate).load_state(world.get("broken_trees", []))
 	Mission.load_state(data.get("mission", {}), data.get("objectives", {}))
 
 

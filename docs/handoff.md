@@ -5,7 +5,65 @@ SPDX-License-Identifier: CC-BY-4.0
 
 # Handoff and progress
 
-Last updated: 2026-12-28. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
+Last updated: 2026-12-30. Read `docs/architecture.md` first (rewritten for the rehost; the M1 sections below are history).
+
+## Next up (2026-12-30, start here on the Windows machine)
+
+Work continues on `fix/general-fixes` on the Windows laptop with the 5050 card. No pull request into `dev` is open yet; open one when the developer asks. This list replaces the older "Where we stopped", "Tomorrow" and "Next steps" sections below, which are history. Items marked *proposed* are suggestions the developer has not approved yet: confirm before building them.
+
+### 1. Set up
+
+1. `git switch fix/general-fixes`, `git pull`, then `git lfs pull` (models and sounds are in Git LFS).
+2. `make import`, then `make run`. The Makefile expects Godot 4.7.2 at `%USERPROFILE%/tools/godot/`; otherwise add `GODOT=<path>`. Close a running game first: an open game keeps the old code.
+3. `make test` (353 tests passed on Linux on 2026-12-29; not yet run on Windows).
+
+### 2. Playtest what is waiting
+
+- Hip fire at 5 to 10 m and through the fence at the start, then scopes at the farthest target. Hip drift is `hip_drift` in `data/weapons/gun_pose.tres` (0 removes it); sight distances are `zero_m` in `data/weapons/bullets.tres`.
+- Guard hits on vest, helmet and leg, and the sound of being hit. The arm and leg sound is the weakest: one recording at three pitches.
+- Material hits, bounces, passing bullets, wall chips and guard muzzle flash.
+- Guard deaths, flinching, searching and reloading; the guard post at night.
+- Everything else marked "waiting for a playtest" under Status.
+
+### 3. Measure and optimise on the 5050
+
+- Measure Low, Medium, High and Ultra, in the course and at the guard post, with `--print-fps --disable-vsync` after the Godot command. Note resolution and render scale. The only figures so far are from the Intel laptop (see "Graphics levels").
+- `make benchmark` covers only the course. Add a route through the forest and guard post, then store results in `docs/benchmarks/`.
+- Look at frame spikes: opening the forest door the first time, many bullets hitting walls, several bodies falling at once.
+- Retune the quality levels from the numbers and decide the minimum computer.
+- Shrink the build: about 689 MB against the 250 MB limit, measured before the cut to 13 guns. The zipped game data alone is 357 MB after it (2026-12-30); measure a full export again.
+
+### 4. Guards (*proposed*, the suggested next feature)
+
+- Hit areas that follow the moving body; today the hit shapes do not follow the animation.
+- Different reactions to hits from the left and the right.
+- Dead bodies that react to shots, and blood marks.
+- Guards that hear bullets land near them.
+- Feet that follow slopes.
+
+### 5. World reactions (*proposed*)
+
+- Breaking glass (the booth glass does not react) and lamps that can be shot out.
+- Visible casings, drums and crates that move, doors and targets that react.
+- Rain sound. Water has a hit sound, but no level has water yet.
+
+### 6. Known faults to fix
+
+- A guard killed at the post is alive again after loading a checkpoint, because the forest loads after the save is applied.
+- The first opening of the forest door probably freezes the game for a moment; measure it first.
+- The laser is on T, which is reserved for thermal vision, so it has to move.
+
+### 7. Sounds
+
+- ElevenLabs works only for simple single sounds (thud, click, knock). Its ricochet was not good and is not used; look for a real recording for complicated sounds.
+- If the arm and leg sound is weak, try the prompt "Single heavy punch on a thick jacket, close, dry".
+- Before any public release: check that the ElevenLabs plan allows commercial use, and settle the sounds of unknown licence listed in `content/LICENSES.md`.
+
+### 8. Waiting for the developer
+
+- The story and build order questions in `docs/design/game-vision.md`, section 7. They decide the first real base.
+- Permission to download Poly Haven assets.
+- Whether to improve the reload animations in Blender.
 
 ## Status
 
@@ -21,9 +79,43 @@ Mouse sensitivity (2026-12-22, same state): it is a typed number in Settings > C
 
 Reloading and keys (2026-12-27, waiting for a playtest): a gun whose magazine and chamber are empty reloads by itself when a spare magazine is left; bolt guns and the shotgun chamber the next round after each shot, and load rounds by themselves when empty. R tops up a bolt gun or the shotgun until it is full; R or fire stops the loading. `GameData.isReloading` now lasts for the whole magazine reload (it was cleared at once), so the gun lowers and aims again afterwards; working a bolt or pump does not set it, so snipers stay in the scope. Decision: `ReloadRules`; delays: `data/weapons/reload.tres`; tests: `test_reload_rules.gd`, `test_auto_reload.gd`. Use is now F (was G) and fire mode X (was F). Reserved for later (developer decision): B for binoculars, T for thermal vision; the laser is on T until then and has to move. The actions `prepare`, `insert`, `binoculars`, `zoom_in` and `zoom_out` are gone.
 
-Forest test (2026-12-27, waiting for a playtest): the door marked FOREST TEST in the training course's west wall, 8 m from the start, opens onto a 256 x 256 m test area (`arena/forest/`): Terrain3D land with a path, 420 firs made with Cosmo Tree Gen (two meshes and a flat picture far away), grass, and 130 rocks placed by ProtonScatter. `ForestGate` loads it when the door first opens (about 1 s) and hides it when the door is shut and the player is inside. `arena/forest/build_forest.gd` makes everything and overwrites hand edits. Known gaps: no guards or navigation outside, and light volumes and the mission ignore it. Terrain3D needs `collision_mode` FULL_GAME, or the ground is only solid near the player.
+Forest speed and loading (2026-12-31, `feat/blackfir-forest`, measured on the i7-13620H at 1280x720): plants sway on `wind_time`, which `Undergrowth` sets, and never on the shader's `TIME`: with `TIME` Godot draws the shadows of every lamp again for each picture, which cost 1.2 to 1.6 ms and 1.1 million triangles at Medium. The large firs therefore use `arena/forest/needles.gdshader`, a changed copy of Cosmo Tree Gen's. `ForestGate` reads the forest in the background after the level starts; opening the door the first time now stops the game for about 0.6 s instead of about 4 s. It also gives the outermost row of Terrain3D's solid ground a height: that row had none, and a course guard walking over it made the engine log warnings in every tick. Cheap already: a guard's animation (12 guards well under 1 ms). Not done: the course itself takes about 11 s the first time (reading 2.8 s, the first gun 3.2 s, the gun list 1.0 s, the second picture 2.9 s).
 
-Crosshair (2026-12-27, waiting for a playtest): a plus instead of a dot. Its gap covers where a shot can land from the hip: the drift of the gun for the current way of moving, plus recoil and turning as they happen (`HudRules.crosshair_gap`, numbers under Crosshair in `data/ui/hud.tres`). Bullets themselves are unchanged. Within a few metres shots land a little further off, because the muzzle sits beside the eye.
+Blackfir Forest, step 4: physics (2026-12-31, `feat/blackfir-forest`, waiting for a playtest): the 396 young firs are solid now and break after enough bullets (about 4 rifle hits for a middle-sized one), fall away from the shooter and stay lying; nobody trips over them. `ThinTrees` (`game/world/thin_trees.gd`) holds the trunks and takes the tree out of Terrain3D's lists, `FallingTree` is the falling body. Broken trees are saved as `world.broken_trees`; `ForestGate` keeps them until the forest is loaded. `Undergrowth` (`game/world/undergrowth.gd`) bends ferns, grass and 562 new small firs away from the player and the three nearest guards, and makes ferns and small firs rustle; guards hear the player's rustling at 2.5 m crouched, 7 m walking and 15 m running (`NoiseProfiles`), and a landing tree at 45 m. Tree crowns and small firs block guards' eyes but not bullets: physics layer 5, "foliage", with shapes smaller than the needles. Ferns do not hide anybody. Numbers: `data/world/tree_physics.tres`. The sounds are generated (`tools/audio/make_forest_sounds.py`) and could be replaced by recordings. Tests: `test_tree_rules.gd`, `test_forest_plants.gd`.
+
+Blackfir Forest, step 3: sky (2026-12-31, `feat/blackfir-forest`, waiting for a playtest): moving clouds, sunset on the way out of the west door, moon and stars behind the clouds at night, and a ring of far mountains with the Warden in the west, also visible from the training course. `MovingSky` (`game/world/moving_sky.gd`) uses only the painting part of the Sky3D add-on (`SkyDome`); light, fog and rain stay with `NightMood`. The add-on's own plugin is not switched on. When updating it, set the size in `addons/sky_3d/assets/resources/cumulus_noise_3d.tres` to 8 again: only its high-detail clouds use that noise, and at 128 every level load spends up to 6 s of processor time on it. Colours and brightness are in `NightSettings` (`game/world/night_settings.gd`), cloud strength is `clouds` in the biome file. The mountains are `arena/horizon/horizon.tscn`, made by `godot --headless --path . -s res://arena/horizon/build_horizon.gd`; they have no collision. The player's camera sees 1,800 m instead of 400 m. Speed: compared inside one run, sky and mountains cost no measurable graphics card time (within 0.1 ms on Low; no clear difference on Medium). Separate runs differ by up to 2 ms because the laptop warms up, so compare variants inside one run. Low keeps the clouds still. Before release: the game needs a credits screen, at least for the star picture (CC BY 4.0). Next: step 4, tree physics.
+
+Blackfir Forest, step 2: ground (2026-12-30, `feat/blackfir-forest`, waiting for a playtest): scanned forest floor, path and mossy rock; 35 boulders up to 8 m long as cover, 156 rocks, 39 fallen firs, 121 logs, 86 stumps, roots and about 7,600 ferns. `ForestProps` (`arena/forest/forest_props.gd`) has the list with sizes and numbers per hectare; the biome file sets their strength (`undergrowth`, `boulders`, `dead_wood`). Models come from `tools/blender/reduce_forest_props.py`. Terrain3D plants everything now, the solid parts are the bodies `Trunks`, `Stones` and `DeadWood` of `forest.tscn`; ProtonScatter is no longer used by the forest (the add-on is still installed). Graphics card time at the same four places as in step 1: Low 2.5 to 3.7 ms, Medium 6.0 to 9.8 ms. `arena/forest/` grew to about 38 MB on disk; the build size against the 250 MB limit is still to be measured. Known limits: ferns do not move or rustle yet (step 4).
+
+Blackfir Forest, step 1: trees (2026-12-30, `feat/blackfir-forest`, waiting for a playtest): the forest behind the west door has about 1,780 firs of four kinds (giant 27 m, grown 15 m, dead, young) instead of 420 of one shape. `ForestTrees` (`arena/forest/forest_trees.gd`) grows trunk and limbs with Cosmo Tree Gen and puts a bent card with a scanned fir branch on every limb; numbers and spacing are in `ForestRules`, biome strengths in `data/world/biomes/blackfir.tres`. Rebuild with `godot --path . res://arena/forest/build_forest.tscn` (15 s); things placed by hand belong in `arena/forest/forest_by_hand.tscn`, which a rebuild leaves alone. Low graphics change to simple trees at 0.4 of the distance (`tree_detail` in `SettingsRules`). Graphics card time at 1280x720 on the i7-13620H (Intel UHD), before and after, at four places (`measure_forest.tscn`): Low 2.6 to 4.0 ms, now 2.5 to 3.8; Medium 4.5 to 8.0 ms, now 5.0 to 10.5. Not measured on the older i5 laptop. Known limits: branches hide the player from the player's eyes only, guards see through them; young firs are not solid (step 4). Next: step 2, the ground.
+
+World map (2026-12-30, approved by the developer): ten missions with one biome each, places and biome strengths in `docs/design/world-map.md`, drawn by `tools/world/draw_world_map.py`. Next: the Blackfir Forest sample on `feat/blackfir-forest`, design in `docs/superpowers/specs/2026-12-30-blackfir-forest-sample-design.md`; Sky3D was read, not run.
+
+Hits on guards (2026-12-30, `feat/magazines-and-loot`, waiting for a playtest): bullets used the old box figure, which stood still inside the animated soldier, so 48 to 81% of the visible head and helmet could not be hit (91% from the side while running). Each body part now has a shape made from the model, helmet and clothes included, that follows the animation; 97 to 100% of the visible head counts as head. Helmet hits do head damage; armour stops nothing yet. Test: `test_hit_shapes.gd`.
+
+Shots beside the reticle (2026-12-30, `feat/magazines-and-loot`, waiting for a playtest): while turning, strafing or firing automatically, bullets left up to 0.4 degrees beside the sight, about 30 to 40 pixels in a scope. The camera moves before the shot in a physics tick and the gun after it. `WeaponRig.RememberSightLine` now keeps the line of the last drawn frame, and shots use that one. At rest all guns and optics were exact, except the Remington 870 bead (aim position raised 7 mm). Test: `test_sights.gd`.
+
+Inventory and weapon rack (2026-12-30, `feat/magazines-and-loot`, waiting for a playtest): step 3 of the same design. Tab opens `InventoryScreen`: the gun with its attachments and magazine, the 8 magazine slots, and loose bullets by calibre. A magazine can be filled or emptied (0.2 s per bullet, `bullet_move_s` in `data/weapons/reload.tres`; closing, a hit or death stops it), put into the gun, or dropped for good. The gun list left Tab: the `WeaponRack` on the wall right of the start opens it, and EQUIP gives a full kit that replaces the ammunition carried, so attachments also change only there. An empty reload no longer creates a round (30 in the magazine become 29 and one in the chamber). The use key does nothing behind an open screen. Loose bullets for magazine guns come only from emptying magazines so far. Next is step 4: guards' supply, body search, gun swap.
+
+Carried ammunition (2026-12-30, `feat/magazines-and-loot`, waiting for a playtest): step 2 of the same design. The player carries magazines (8 slots) and bullets by calibre (300 each) in `CarriedAmmo`; limits and the starting kit are in `data/weapons/reload.tres`. A reload takes the fullest magazine that fits, and the old one is kept even when empty (the HUD counts only magazines with rounds). Guns of one family share: AKM and RK-95, AK-12 and AKS-74U, M4A1 and MK18, MP5 and MP5SD. Checkpoints are schema 6, older ones are rejected.
+
+Gun list and magazine families (2026-12-30, `feat/magazines-and-loot`, waiting for a playtest): step 1 of `docs/superpowers/specs/2026-12-30-magazines-loot-gun-swap-design.md`. The game has 13 guns (`Loadout.GUNS`); the other 16 stay in `weapons/` but not in the exports (`export_presets.cfg`; `test_gun_list.gd` keeps both lists in step). Each gun names its `magazineFamily` and `caliber`; step 2 uses them. A save with a removed gun gives the start gun.
+
+Bullets and impacts (2026-12-29, `fix/general-fixes`, waiting for a playtest): bullets fly instead of hitting at once (`Bullets` autoload, `BulletRules`; speed, drag and sight distance per calibre in `data/weapons/bullets.tres`). They drop, bounce off metal and concrete at shallow angles, and pass through thin wood, sheet metal and fence wire with less damage; how thick depends on the gun's `penetration` (shown in the loadout) and the surface (`data/surfaces/surface_table.tres`). Guards shoot the same bullets and now show a muzzle flash. Every material has its own hit sound, and so do a guard's vest, helmet and limbs, and the player being hit, passing bullets crack or whizz, walls throw solid chips that land on the floor (`ImpactShards`), and debris leans the way the bullet went. Fences are a concrete base plus wire. The player's bullets start at the eye and fly along the line the sight shows (`WeaponRig.SightOrigin`), exact up to the calibre's `zero_m` (rifles 200 m, 9x39 and 4.6x30 100 m, pistols, SMGs and the shotgun 50 m) and below the sight past it; pinned by `test_sights.gd`. This also applies from the hip, where shots used to land as far right and low as the gun is held; with the laser on, hip shots go to its point. Walking no longer tips the gun down, and a gun that is not aimed drifts 65 % less (`hip_drift` in `data/weapons/gun_pose.tres`). `ImpactEffects` prepares its materials while the level loads; before, the first hit froze the laptop for about half a second. Not built yet: booth glass (bullets pass without a mark), guards hearing impacts, tracers, visible casings, dead bodies and props reacting to shots.
+
+Guard post and night (2026-12-29, waiting for a playtest): the graphics showcase. Behind the forest door, about 50 m along the path, stands a guard post at night: lit booth, barrier, lamps in fog, wet concrete with puddles, light rain, two guards. `NightMood` (`game/world/night_mood.gd`, numbers in `data/world/night.tres`) turns day into night between 6 and 30 m outside the course and back again; the course itself keeps its daylight. `LightVolume` boxes tell the guards the same: dark forest 0.12, under the gate lamp 1.0. The post is made by `arena/guard_post/build_guard_post.tscn` (hand edits are lost), its level ground by `arena/forest/build_forest.tscn` (`PostSite`). Guards leave the post only as far as its own navigation mesh (30 x 30 m).
+
+Guard look (2026-12-29, same state): all guards are soldiers now instead of boxes (`game/ai/guard/soldier/guard_soldier.tscn`, built on `guard.tscn`; AI, health and hit shapes are unchanged). `SoldierBody` plays idle, walk, run, ready, ready_walk, aim, aim_walk or reload from what the guard does. The clips come from the Kimodo motions through `arena/guard_post/build_soldier.tscn`. Known limits: the feet do not follow slopes.
+
+Guard deaths (2026-12-29, waiting for a playtest): the death clip is gone; `SoldierRagdoll` moves a killed soldier with the physics engine from the pose he died in (eleven parts and joints, made at death, removed once he lies still). The bullet pushes the part it hits: a head shot makes him go limp at once and crumple, a torso shot throws him the way the bullet flies, a leg shot takes the leg away, a running guard stumbles on. The rifle falls by itself. Every joint has human limits (`HUMAN` in the script: spine 30 degrees forward and 10 back, neck, hips, knees and elbows one way only), the knees give way first, and the big joints keep some muscle resistance. The physics engine counts joint angles the other way round, which mirrored the limits at first; `test_guard_ragdoll.gd` measures the drawn joints. Numbers: `data/ai/soldier_ragdoll.tres`. Tests: `test_guard_ragdoll.gd`. Known limits: parts of one body pass through each other, bodies do not touch the player or other bodies, and shooting a body does not move it.
+
+Guard animations (2026-12-29, waiting for a playtest): hit reaction, searching and reload, all made in code. `SoldierMotion` (a skeleton modifier, numbers in `data/ai/soldier_motion.tres`) throws the upper body and rifle the way the bullet flies, more for the head than for the legs, on top of any clip; while a guard investigates or searches it leans forward and turns the head from side to side (looks only, the guard's sight does not turn with it). The reload clip is baked by `build_soldier.tscn`. Gameplay change: guards now have 30 rounds (`magazine_rounds` in the guard profile) and stand still for 2.4 s (`reload_time_empty` in `rifle_guard.tres`) to change an empty magazine, or one less than half full when a fight turns into a search. Spare magazines never run out.
+
+Graphics levels (2026-12-29, same state): new level Ultra (bounced light, screen-space reflections and light). Low has no fog lit by lamps and no lamp shadows. Measured at the gate on the Intel UHD laptop, 960x1054: Low at render scale 0.6 29 fps; Medium at 0.75 19 fps; Ultra at 1.0 about 4 fps. Not measured on a gaming PC. Known limit: a guard killed at the post is alive again after loading a checkpoint, because the forest loads after the save is applied.
+
+Forest test (2026-12-27, waiting for a playtest): the door marked FOREST AND GUARD POST in the training course's west wall, 8 m from the start, opens onto a 256 x 256 m test area (`arena/forest/`): Terrain3D land with a path, 420 firs made with Cosmo Tree Gen (two meshes and a flat picture far away), grass, and 130 rocks placed by ProtonScatter. `ForestGate` loads it when the door first opens (about 1 s) and hides it when the door is shut and the player is inside. `arena/forest/build_forest.gd` makes everything and overwrites hand edits. Known gaps: no guards or navigation outside, and light volumes and the mission ignore it. Terrain3D needs `collision_mode` FULL_GAME, or the ground is only solid near the player.
+
+Crosshair (2026-12-27, waiting for a playtest): a plus instead of a dot. Its gap covers where a shot can land from the hip: the drift of the gun for the current way of moving, plus recoil and turning as they happen (`HudRules.crosshair_gap`, numbers under Crosshair in `data/ui/hud.tres`).
 
 Vision and world research (2026-12-27, waiting for the developer's answers): story, operation rules and the first base are in `docs/design/game-vision.md` (open questions in its section 7); tools and assets are in `docs/design/world-tools-and-assets.md`. Nothing from that list is installed in the game. Terrain3D and ProtonScatter were tested in a separate project (section 6 there): both work, but a small forest scene ran at 26 to 38 fps on the laptop, so trees need levels of detail and the minimum computer must be decided.
 
@@ -31,7 +123,7 @@ Empty gun and casing sounds (2026-12-27, waiting for a playtest): the trigger on
 
 Pace (2026-12-27, waiting for a playtest): movement, stance, lean, gun poses and reloads are faster, all in `data/player/pace.tres` (walk 3.2, sprint 6.0, crouch 1.6 m/s; reload clips and their sounds x1.2). Gun poses, aiming included, follow a critically damped spring (`AdsRules.spring_vector`): they ease in and out. Head bob, gun bob and footsteps follow the speed (`PaceRules.step_rate`). `WeaponRig` advances its AnimationTree itself. Guards run at 5.2 and search at 2.4 m/s to keep up.
 
-Ammo that counts (2026-12-27, waiting for a playtest): EQUIP on the Tab screen no longer refills. The same gun keeps its exact state; another gun gets the share of its full kit that the old one has left (`Loadout.equip(..., keep_ammo)`, `AmmoRules`). Spare magazines keep their own rounds (`WeaponRig.magazines`, also in checkpoints as the optional key `magazines`): a reload takes the fullest one and puts the old one back, and R does nothing when no spare has more rounds. The HUD shows how full each spare is. Bolt guns do 110 damage, one torso hit for a 100 health guard. Starting spares: `data/weapons/reload.tres`.
+Ammo that counts (2026-12-27, waiting for a playtest; the EQUIP rule was replaced by the weapon rack on 2026-12-30): EQUIP on the Tab screen no longer refills. The same gun keeps its exact state; another gun gets the share of its full kit that the old one has left (`Loadout.equip(..., keep_ammo)`, `AmmoRules`). Spare magazines keep their own rounds (`WeaponRig.magazines`, also in checkpoints as the optional key `magazines`): a reload takes the fullest one and puts the old one back, and R does nothing when no spare has more rounds. The HUD shows how full each spare is. Bolt guns do 110 damage, one torso hit for a 100 health guard. Starting spares: `data/weapons/reload.tres`.
 
 Esc key (2026-12-27, waiting for a playtest): Esc pauses, resumes from the pause menu, and closes the top screen first (Settings returns to the menu below it, the loadout returns to play). `Game._unhandled_input` handles pause and resume; a screen on top takes the key in its own `_input`. The end screen ignores Esc. Tests: `test_escape_key.gd`.
 
@@ -43,7 +135,7 @@ Reconnected gameplay links (2026-12-26, `feat/hud-and-gameplay-links`, waiting f
 
 In-game HUD (2026-12-26, `feat/hud-and-gameplay-links`, waiting for a playtest): `MinHud` is rebuilt to the approved design. An arc of thin lines around the centre points at each guard that has noticed something and fills from the middle with its suspicion (white "?" noticing, amber "?" searching, red "!" has seen the player, with a "Spotted" banner); the current objective is top left with a world marker and distance, which slides to the screen edge when out of view; health and stance are bottom left; rounds and spare magazines (`WeaponRig.reserveMagazines`) bottom right; reload, last-magazine and jam prompts show only when needed, and gun condition only at 50 or below. Rules: `HudRules` (`game/ui/hud/hud_rules.gd`); numbers: `data/ui/hud.tres`; tests: `test_hud_rules.gd`, `test_hud.gd`. The other designed screens (briefing, loading, pause, death, result, settings) are not built. The inventory is design only: it needs the "retired systems" rule in `docs/architecture.md` changed first.
 
-Tab loadout screen (2026-12-26, `feat/hud-and-gameplay-links`, waiting for a playtest): Tab now opens an inventory-style glass screen (`scripts/range/LoadoutMenu.gd`, cells in `game/ui/loadout/`, rules in `LoadoutScreenRules`): picture cells for all guns, optic/muzzle/laser slots, click or drag, EQUIP. It is still the one loadout menu, not an inventory system. It also no longer opens the pause menu: the old menu set `Input.mouse_mode` itself, which `Platform` reported as a lost capture and `Game` paused; mouse changes must go through `Platform.release_mouse()` / `capture_mouse()`.
+Tab loadout screen (2026-12-26, `feat/hud-and-gameplay-links`, waiting for a playtest; opened by the weapon rack instead of Tab since 2026-12-30): Tab now opens an inventory-style glass screen (`scripts/range/LoadoutMenu.gd`, cells in `game/ui/loadout/`, rules in `LoadoutScreenRules`): picture cells for all guns, optic/muzzle/laser slots, click or drag, EQUIP. It is still the one loadout menu, not an inventory system. It also no longer opens the pause menu: the old menu set `Input.mouse_mode` itself, which `Platform` reported as a lost capture and `Game` paused; mouse changes must go through `Platform.release_mouse()` / `capture_mouse()`.
 
 Sandbox suites removed (developer decision, 2026-12-22, same state): `tests/sandbox/` and its two runners are gone. All 12 suites failed in this repo (cut range scene and `Target`, untyped code under warnings-as-errors); they stay in git history (`ea0443f`). `tools/ci/run_tests.sh` is the only test runner.
 
@@ -102,7 +194,7 @@ First-person arms: `FpsArms` (`game/player/fps_arms.gd`, model `content/characte
 
 All tests pass in CI. Acceptance rows 6, 10, 11, 13 and 16 are automated. `main` is protected.
 
-## Where we stopped (resume here on another machine)
+## Where we stopped (history, November; see "Next up" at the top)
 
 Branch `fix/pistol-grip-scale` (from `dev`), not merged, nothing pending in the working tree. Everything below is committed.
 
@@ -137,7 +229,7 @@ Controls: WASD move, Shift sprint, C crouch, Q/E lean, Space jump, mouse aim, le
 
 Prototype mission on the graybox course: reach the compound, download data at the terminal (hold F), reach the extraction zone. Optional stealth objective: stay undetected. Checkpoints are saved at each objective; the title screen has Continue.
 
-## Tomorrow: Windows test checklist
+## Windows test checklist (history, November)
 
 1. Download the `preview` release (wait for PR #14 to merge and the release to refresh if you want the newest docs; the game build is identical).
 2. Launch `LoneAsset.exe`. Note renderer (Vulkan or OpenGL) from the log.
@@ -203,7 +295,7 @@ Debug-only spawn for the playtest, no loadout UI: F1 opens `DebugConsole` (debug
 
 Needs eyes in the playtest: ADS alignment per gun (especially RK62/RK95 6.4 cm, MP7 6.6 cm, Jatimatic 5.6 cm, AKS-74U 6.5 cm through its baked-in optic - all straight from the art); slide direction/sign; suppressor visuals; red-dot mounting; pistol ADS (-0.0295 vs the old -0.02). Gate: 77 suites, 648 cases, 643 green; 5 pre-existing failures from tasks 1-5 scope (stale `rifle_suppressed` expectation in `test_fitted_variant_is_saved_and_restored`; `test_ammo_inventory` fills rtv_545x39 into a 5.56 STANAG); texture budget still lists the imported 4096 px art (untouched by this task); `reuse lint` passes. Leave everything uncommitted for developer review.
 
-## Next steps, in order
+## Next steps, in order (history, November; see "Next up" at the top)
 
 1. Run the Windows checklist above and report back.
 2. Tune presets from the benchmark numbers; add results under `docs/benchmarks/`.

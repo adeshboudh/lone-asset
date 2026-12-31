@@ -63,6 +63,7 @@ tailIndoor = ExtResource("25")
 tailIndoorSuppressed = ExtResource("26")
 tailOutdoorSuppressed = ExtResource("28")
 caliber = "7.62x54R"
+magazineFamily = "svd"
 casing = 2
 damage = 50.0
 penetration = 4

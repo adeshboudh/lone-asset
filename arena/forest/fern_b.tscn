@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://arena/forest/fern_b_lod0.res" id="1_o4c1n"]
+
+[node name="FernB" type="Node3D" unique_id=1211691321]
+
+[node name="FernBLOD0" type="MeshInstance3D" parent="." unique_id=285869218]
+mesh = ExtResource("1_o4c1n")

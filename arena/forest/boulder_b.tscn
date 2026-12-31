@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://arena/forest/boulder_b_lod0.res" id="1_7k7qq"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/boulder_b_lod1.res" id="2_nwo3s"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/boulder_b_lod2.res" id="3_g3cjx"]
+
+[node name="BoulderB" type="Node3D" unique_id=1527442778]
+
+[node name="BoulderBLOD0" type="MeshInstance3D" parent="." unique_id=1664204253]
+mesh = ExtResource("1_7k7qq")
+
+[node name="BoulderBLOD1" type="MeshInstance3D" parent="." unique_id=1928157786]
+mesh = ExtResource("2_nwo3s")
+
+[node name="BoulderBLOD2" type="MeshInstance3D" parent="." unique_id=1868816619]
+mesh = ExtResource("3_g3cjx")

@@ -147,12 +147,6 @@ def impact_world(rng: np.random.Generator) -> np.ndarray:
     return normalise(track, 0.7)
 
 
-def impact_body(rng: np.random.Generator) -> np.ndarray:
-    track = np.zeros(int(0.25 * SR))
-    place(track, noise(0.25, rng, 100, 1500) * decay(0.25, 0.04), 0.0, 0.9)
-    place(track, thump(0.25, 170, 80, 0.06), 0.0, 0.8)
-    return normalise(track, 0.7)
-
 
 def hit_marker() -> np.ndarray:
     t = t_axis(0.07)
@@ -280,7 +274,6 @@ def main() -> None:
     click(rng, 0.9)  # recordings now (convert_recorded_shots.py); the draw keeps the random stream
     add_recorded("rifle_dry", muffled=False)
     add("impact_world", [impact_world(rng) for _ in range(3)], muffled=True)
-    add("impact_body", [impact_body(rng) for _ in range(2)], muffled=True)
     add("hit_marker", [hit_marker()])
     add("ui_click", [ui_click()])
     wind, wind_sr = wind_loop(rng)

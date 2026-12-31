@@ -44,7 +44,7 @@ var _overlay: Control
 var _spare: int = 0
 ## How full each spare magazine is (0-1), fullest first.
 var _spare_fill: Array[float] = []
-## Most spare magazines seen with the gun in hand, so used ones stay visible as empty outlines.
+## Most spare magazines with rounds seen with the gun in hand, so used ones stay visible as empty outlines.
 var _spare_max: int = 0
 var _spare_rig: WeaponRig
 ## One per guard that shows an arc: {"alert": HudRules.Alert, "angle": screen angle, "fill": 0-1}.
@@ -188,13 +188,15 @@ func _update_ammo() -> void:
 		var manual: bool = rig.IsManual()
 		if rig != _spare_rig:
 			_spare_max = 0
-		_spare = 0 if manual else rig.reserveMagazines
 		_spare_fill.clear()
 		if not manual:
 			for rounds: int in rig.magazines:
+				if rounds == 0:
+					continue
 				_spare_fill.append(clampf(float(rounds) / rig.Capacity(), 0.0, 1.0))
 			_spare_fill.sort()
 			_spare_fill.reverse()
+		_spare = _spare_fill.size()
 		_spare_max = maxi(_spare_max, _spare)
 		_spare_count.text = "+%d" % rig.reserveAmmo if manual else ("+%d" % _spare if _spare_max > MAX_PIPS else "")
 	_spare_rig = rig
@@ -203,9 +205,8 @@ func _update_ammo() -> void:
 	_pips.queue_redraw()
 
 
-## Bullets fly straight out of the barrel, so the cross covers where the barrel can point: the slow drift of the gun
+## Bullets land where the barrel's direction points from the eye (WeaponRig.SightOrigin), so the cross covers where the barrel can point: the slow drift of the gun
 ## (steady for each way of moving, so the cross does not pulse), plus recoil and turning as they happen.
-## Not counted: the muzzle sits beside the eye, so within a few metres shots land a little further off.
 func _update_crosshair(delta: float) -> void:
 	var camera: Camera3D = _core.get_camera()
 	var rig: WeaponRig = _rig()
@@ -266,7 +267,7 @@ func _on_damage_applied(target: Node, info: DamageInfo, killed: bool) -> void:
 		return
 	if target == _core.controller:
 		_hurt_flash = 1.0
-		Audio.play_2d(&"impact_body")
+		Audio.play_2d(&"impact_player")
 		var shooter: Node3D = info.source as Node3D
 		if shooter != null:
 			_hits_taken.append({"position": shooter.global_position, "age": 0.0})

@@ -55,13 +55,20 @@ After the twist, HQ's advice still arrives, but the player must judge it. HQ cha
 
 ### Campaign outline [P]
 
-| Act | Operation | Place | Proof | What changes |
+Ten missions **[D]**, after a training mission at Camp Hollis. Their order, places and content are a proposal; the places are on the [world map](world-map.md).
+
+| Act | Mission | Place | Proof | What changes |
 |---|---|---|---|---|
-| 1 | "First Light" | Border radar station in the hills | Flight logs that show the border is being tested | Teaches the base that remembers |
-| 1 | "Dead Air" | Relay and jamming site in a pine forest | Orders sent by the security agency | HQ goes silent for part of the operation |
-| 2 | "Empty Shelves" | Rail depot and warehouses | Attack supplies hidden as normal freight | The target is already gone: first strong sign of the leak |
-| 2 | "Inside Voice" | Security agency compound | HQ's own files, found in enemy hands | **The twist** |
-| 3 | "Quiet War" | Command bunker in the mountains | The signed attack order | You choose what to tell HQ, and the Colonel knows your habits |
+| 1 | 1 "First Light" | Border radar station in the hills | Flight logs that show the border is being tested | Teaches the base that remembers |
+| 1 | 2 "Dead Air" | Relay and jamming site in a fir forest | Orders sent by the security agency; they name Zhelin | HQ goes silent for part of the operation |
+| 1 | 3 "Cold Ashes" | Zhelin, a burnt village | What a murdered informant hid: supplies go to the farms of Polgrad | Someone knew about the informant: a clue to the leak |
+| 1 | 4 "Bitter Harvest" | Grain silos of a farm town | Fuel and shells hidden under the grain, with railway papers | Open land: the first mission with almost no cover |
+| 2 | 5 "Empty Shelves" | Rail depot and warehouses | Attack supplies hidden as normal freight | The target is already gone: first strong sign of the leak |
+| 2 | 6 "Inside Voice" | Security agency's fort on the coast | HQ's own files, found in enemy hands | **The twist** |
+| 3 | 7 "Night Train" | Central station of the enemy capital | Who meets the leak, and when | First mission after the twist: HQ's advice may be a trap |
+| 3 | 8 "Deep Seam" | Mine and quarry | The moved supplies, and the way to the bunker | No radio underground: the agent is truly alone |
+| 3 | 9 "Still Water" | Dam on a frozen lake | The bunker's power and guard plans | What you break here makes the last mission easier or harder |
+| 3 | 10 "Quiet War" | Command bunker in the mountains | The signed attack order | You choose what to tell HQ, and the Colonel knows your habits |
 
 **Ending [P]:** the proof can go to HQ, to the public, or to nobody. Each choice has a cost, and none starts the war on screen.
 
@@ -103,6 +110,8 @@ Deleting all progress on death was considered and dropped as too harsh **[D]**.
 After a death, a short screen says what gave you away. The project rule already demands it: an unexplained detection is a bug.
 
 ## 4. World and mood [P]
+
+Each mission has its own biome **[D]**. Where they lie, what the places are called and how strong each biome is: [world-map.md](world-map.md).
 
 - **Place:** a cold mountain border region. Pine forest, wet gravel, old concrete, rust, patches of snow, sodium lamps.
 - **Time:** dusk, night and grey dawn. Light and shadow are a stealth tool, not decoration.
@@ -149,8 +158,9 @@ Tools and assets for this are in [world-tools-and-assets.md](world-tools-and-ass
 
 1. Build order: one complete base first (recommended), story missions first, or systems first?
 2. Is the cold mountain border right for the first base?
-3. Do the names and the five operations fit your picture of the story?
+3. Do the names and the ten missions fit your picture of the story?
 4. Death: are Normal, Hard and One Life right?
 5. Should the ending be a choice, or one fixed ending?
+6. How long is a mission? Section 1 says one to two hours each; ten of those make a 10 to 20 hour game. Proposal: four long missions (1, 5, 6, 10) and six short ones of 30 to 45 minutes.
 
 Building more than one level, or bringing back a system on the "Explicit cuts" list, needs a change to `docs/architecture.md` in the same pull request.

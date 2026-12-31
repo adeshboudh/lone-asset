@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=4]
+
+[ext_resource type="Shader" path="res://arena/forest/bend_needles.gdshader" id="1_i48iv"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_fir_branch.res" id="2_fnuw5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_i48iv")
+shader_parameter/walkers = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/wind_time = 0.0
+shader_parameter/wind_strength = 0.02
+shader_parameter/albedo = Color(0.8, 0.86, 0.8, 1)
+shader_parameter/albedo_texture = ExtResource("2_fnuw5")
+shader_parameter/alpha_scissor_threshold = 0.5
+shader_parameter/backlight = Color(0.1, 0.13, 0.05, 1)

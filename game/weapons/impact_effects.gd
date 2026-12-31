@@ -1,7 +1,7 @@
 class_name ImpactEffects
 extends Node3D
 ## What a bullet does where it lands: hole, chips, puff and sound, by the surface it hit
-## (data/surfaces/surface_table.tres). One per level. Weapons call show_hit() through the group, so rigs also run in
+## (data/surfaces/surface_table.tres). One per level. Bullets calls show_hit() through the group, so rigs also run in
 ## scenes without one. Everything is pooled.
 
 const GROUP: StringName = &"impact_effects"
@@ -23,6 +23,7 @@ var _mark_mesh: QuadMesh
 ## One quad per surface (sheet and size), so a puff swaps meshes and not materials.
 var _puff_meshes: Dictionary[SurfaceDefinition, QuadMesh] = {}
 var _last_sound_frame: int = -1
+var _shards: ImpactShards = ImpactShards.new()
 
 
 func _ready() -> void:
@@ -36,26 +37,71 @@ func _ready() -> void:
 	_mark_mesh.material = material
 	_build_chips()
 	_build_puffs()
+	add_child(_shards)
+	_warm_up()
 
 
-func show_hit(collider: Node, point: Vector3, normal: Vector3, shooter: Node) -> void:
+## Gives every material used here to the graphics card while the level loads. Otherwise the first hit freezes the
+## game for a few tenths of a second.
+func _warm_up() -> void:
+	var meshes: Array[Mesh] = [_mark_mesh]
+	for surface: SurfaceDefinition in SURFACES.surfaces + [SURFACES.default_surface]:
+		if surface.flipbook != null:
+			meshes.append(_puff_mesh(surface))
+	for mesh: Mesh in meshes:
+		var warm: MeshInstance3D = MeshInstance3D.new()
+		warm.mesh = mesh
+		add_child(warm)
+		warm.hide()
+
+
+## `direction` is the way the bullet flew; zero throws everything straight out of the surface.
+func show_hit(collider: Node, point: Vector3, normal: Vector3, shooter: Node, direction: Vector3 = Vector3.ZERO) -> void:
 	var surface: SurfaceDefinition = surface_of(collider)
 	if surface.leaves_mark:
 		_place_mark(collider, point, normal)
-	_throw_chips(surface, point, normal)
+	var away: Vector3 = ImpactRules.debris_direction(direction, normal)
+	_throw_chips(surface, point, normal, away)
+	_shards.throw(surface.shard_count, surface.fx_color, surface.fx_speed_m, point, away)
 	_play_puff(surface, point, normal)
+	if surface.quiet:
+		return
 	# Shotgun pellets land together: one sound for all of them.
 	if Engine.get_physics_frames() == _last_sound_frame:
 		return
 	_last_sound_frame = Engine.get_physics_frames()
-	var sound: StringName = &"impact_body" if surface.id == &"flesh" else &"impact_world"
+	var sound: StringName = _body_sound(collider, point) if surface.id == &"flesh" else &"impact_world"
+	if sound == &"":
+		return
 	if surface.impact_sound != &"" and Audio.bank.has_sound(surface.impact_sound):
 		sound = surface.impact_sound
 	Audio.play_3d(sound, point, &"SFX", -2.0, shooter)
 
 
+## Guards wear a helmet and a vest. The player's own hits are played by the HUD, not from a place in the world.
+static func _body_sound(collider: Node, point: Vector3) -> StringName:
+	if collider.is_in_group(&"player"):
+		return &""
+	var part: HitPart = collider as HitPart
+	if part != null or collider.is_in_group(&"guards"):
+		match part.zone if part != null else GuardTakeHit.zone_at(collider as Node3D, point):
+			&"head":
+				return &"impact_helmet"
+			&"torso":
+				return &"impact_vest"
+	return &"impact_body"
+
+
+## A bullet flew past the player's head: a crack when it is faster than sound, else a whizz.
+func show_pass(point: Vector3, supersonic: bool) -> void:
+	Audio.play_3d(&"bullet_crack" if supersonic else &"bullet_whizz", point, &"SFX", -4.0)
+
+
 ## Anything with health is flesh; otherwise the `surface` metadata on the collider or a near parent.
 static func surface_of(collider: Node) -> SurfaceDefinition:
+	# Bodies made in the physics server have no node (ProtonScatter makes such ones).
+	if collider == null:
+		return SURFACES.lookup(&"concrete")
 	if HealthComponent.of(collider) != null:
 		return SURFACES.lookup(&"flesh")
 	var node: Node = collider
@@ -92,12 +138,12 @@ func _place_mark(collider: Node, point: Vector3, normal: Vector3) -> void:
 	mark.global_transform = Transform3D(facing.rotated(normal, randf() * TAU), point + normal * 0.005)
 
 
-## Sparks, dust or splash thrown out along the surface normal.
-func _throw_chips(surface: SurfaceDefinition, point: Vector3, normal: Vector3) -> void:
+## Sparks, dust or splash.
+func _throw_chips(surface: SurfaceDefinition, point: Vector3, normal: Vector3, away: Vector3) -> void:
 	var chips: CPUParticles3D = _chips[_next_chip]
 	_next_chip = (_next_chip + 1) % MAX_CHIPS
 	chips.global_position = point + normal * 0.02
-	chips.direction = normal
+	chips.direction = away
 	chips.amount = surface.fx_count
 	chips.lifetime = surface.fx_lifetime_s
 	chips.initial_velocity_min = surface.fx_speed_m * 0.5

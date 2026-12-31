@@ -2,25 +2,42 @@ extends Node
 ## Developer tool: makes the forest test area (forest.tscn and the files beside it) from the numbers below.
 ## Run after changing them, with a window, because the far trees are photographed:
 ##   godot --path . res://arena/forest/build_forest.tscn
-## Hand edits in the Godot editor (Terrain3D, ProtonScatter) are lost when this runs again.
+## Edits in forest.tscn are lost when this runs again. Put things by hand in forest_by_hand.tscn: it is shown in the
+## forest and never written here.
 
 const DIR: String = "res://arena/forest/"
-const IMPOSTOR: GDScript = preload("res://addons/cosmo_tree_gen/core/impostor_gen.gd")
-const LEAVES: Shader = preload("res://addons/cosmo_tree_gen/shaders/leaves.gdshader")
-const MODIFIERS: String = "res://addons/proton_scatter/src/modifiers/"
-const SHAPES: String = "res://addons/proton_scatter/src/shapes/"
+const BY_HAND: String = DIR + "forest_by_hand.tscn"
+const BIOME: BiomeSettings = preload("res://data/world/biomes/blackfir.tres")
 ## The land covers x -256 to 0 and z -128 to 128. The training course stands on its east edge.
 const WIDTH: int = 256
 const COURSE_HALF: float = 30.5
 const GATE_Z: float = 20.0
-const TREES: int = 420
-const TREE_SPACING_M: float = 4.5
+## The land trees can stand on: all of it without the course, the guard post and the border.
+const WOODED_M2: float = 54000.0
+## Trees come in these sizes, so that their solid trunks can share shapes.
+const SIZES: Array[float] = [0.84, 1.0, 1.16]
+## Terrain3D counts its meshes without gaps: the kinds of firs come first, then fallen firs, the props and grass.
+const FALLEN_ID: int = 4
+const PROPS_FROM: int = 5
+const FALLEN_AT_5: float = 9.0
 const GRASS: int = 45000
-const ROCKS: int = 130
+const SAPLINGS_AT_5: float = 130.0
+const SAPLING_SIZES: Array[float] = [0.7, 1.0, 1.35]
+## Ferns are pushed aside from this part of their width on.
+const FERN_TOUCH: float = 0.38
 
 var _hills: FastNoiseLite = FastNoiseLite.new()
 var _bumps: FastNoiseLite = FastNoiseLite.new()
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+## Where something stands already, see ForestRules.has_room().
+var _placed: Dictionary = {}
+## Surface -> the body with all solid things of it.
+var _solid: Dictionary = {}
+## What Terrain3D plants: number of the mesh -> [scene, ranges, transforms].
+var _planted: Dictionary = {}
+var _thin: ThinTrees
+## Plants that rustle, see Undergrowth.
+var _plants: PackedVector4Array = PackedVector4Array()
 
 
 func _ready() -> void:
@@ -35,17 +52,52 @@ func _ready() -> void:
 	var forest: Node3D = Node3D.new()
 	forest.name = "Forest"
 	add_child(forest)
-	var pines: Array[String] = [await _pine("pine_a", 3, 15.0), await _pine("pine_b", 8, 11.0)]
-	_rock_scene()
+	ForestTrees.materials(DIR)
+	var firs: Dictionary = {}
+	for kind: ForestRules.Kind in ForestTrees.KINDS:
+		firs[kind] = await ForestTrees.make(kind, DIR)
+	ForestTrees.make_broken(ForestRules.Kind.YOUNG, DIR)
 	var terrain: Terrain3D = _terrain(forest)
-	_plant(forest, terrain, pines)
-	_scatter_rocks(forest)
+	ForestProps.materials(DIR)
+	for entry: Array in [["Trunks", &"wood"], ["DeadWood", &"wood"], ["Stones", &"concrete"]]:
+		var body: StaticBody3D = StaticBody3D.new()
+		body.name = entry[0]
+		body.set_meta(&"surface", entry[1])
+		forest.add_child(body)
+		_solid[entry[0]] = body
+	for id: String in ["Crowns", "ThinCrowns"]:
+		var leaves: StaticBody3D = StaticBody3D.new()
+		leaves.name = id
+		leaves.collision_layer = PerceptionRules.FOLIAGE_LAYER
+		leaves.collision_mask = 0
+		forest.add_child(leaves)
+		_solid[id] = leaves
+	_thin_trees(forest, terrain)
+	# The largest first: they need the most room. Standing trees leave the gaps that fallen ones made.
+	for i: int in ForestProps.KINDS.size():
+		if (ForestProps.KINDS[i].id as String).begins_with("boulder"):
+			_scatter(i)
+	_fallen()
+	_plant(firs)
+	for i: int in ForestProps.KINDS.size():
+		if not (ForestProps.KINDS[i].id as String).begins_with("boulder"):
+			_scatter(i)
+	_saplings()
+	for id: int in _planted.size():
+		_mesh_asset(terrain, id, _planted[id][0], _planted[id][1])
+		var transforms: Array[Transform3D] = _planted[id][2]
+		terrain.instancer.add_transforms(id, transforms)
+	_grass(terrain)
+	_undergrowth(forest)
 	_edges(forest)
+	forest.add_child((load(BY_HAND) as PackedScene).instantiate())
 	terrain.data.save_directory(DIR + "data")
 	for child: Node in forest.get_children():
 		_own(child, forest)
 	var packed: PackedScene = PackedScene.new()
 	packed.pack(forest)
+	print("Guard post centre: ", Vector3(PostSite.CENTER_X, land_height(PostSite.CENTER_X, path_z(PostSite.CENTER_X)),
+		path_z(PostSite.CENTER_X)))
 	print("Forest saved: ", error_string(ResourceSaver.save(packed, DIR + "forest.tscn")))
 	_link_land()
 	get_tree().quit()
@@ -70,6 +122,19 @@ func path_z(x: float) -> float:
 
 
 func land_height(x: float, z: float) -> float:
+	var post_z: float = path_z(PostSite.CENTER_X)
+	var weight: float = PostSite.level_weight(x, z, post_z)
+	if weight <= 0.0:
+		return _wild_height(x, z)
+	return lerpf(_wild_height(x, z), _wild_height(PostSite.CENTER_X, post_z), weight)
+
+
+## True on the guard post's level ground and `margin` metres around it.
+func _at_post(at: Vector2, margin: float) -> bool:
+	return maxf(absf(at.x - PostSite.CENTER_X), absf(at.y - path_z(PostSite.CENTER_X))) < PostSite.HALF + margin
+
+
+func _wild_height(x: float, z: float) -> float:
 	var outside: float = maxf(-x - COURSE_HALF, absf(z) - COURSE_HALF)
 	if outside < 0.0:
 		return -0.05 if outside > -1.0 else -0.5  # hidden under the course's floor
@@ -99,19 +164,21 @@ func _terrain(forest: Node3D) -> Terrain3D:
 	terrain.material.set_shader_param(&"auto_slope", 1.3)
 	terrain.material.shader_override = load("res://addons/terrain_3d/extras/shaders/lightweight.gdshader")
 	terrain.material.shader_override_enabled = true
+	# Name, tint and repeats per metre.
 	var grounds: Array = [
-		["rock", Color(0.17, 0.17, 0.165), Color(0.42, 0.41, 0.385), 0.012, 5.0, 0.85, Color(0, 0, 0, 0), 0.12],
-		["needles", Color(0.075, 0.065, 0.035), Color(0.23, 0.2, 0.1), 0.03, 4.0, 0.95, Color(0.24, 0.18, 0.1, 0.55), 0.3],
-		["dirt", Color(0.13, 0.1, 0.07), Color(0.34, 0.28, 0.2), 0.02, 3.0, 0.92, Color(0, 0, 0, 0), 0.2],
+		["rock", Color(0.62, 0.62, 0.6), 0.16],
+		["floor", Color(0.4, 0.5, 0.52), 0.3],
+		["path", Color(0.56, 0.58, 0.58), 0.3],
 	]
 	for i: int in grounds.size():
 		var g: Array = grounds[i]
-		var images: Array[Image] = ForestTextures.surface(g[1], g[2], g[3], g[4], g[5], 30 + i, 1024, 1.0, g[6])
+		var images: Array[Image] = ForestTextures.ground(ForestTrees.SOURCE + "ground_" + g[0])
 		var texture: Terrain3DTextureAsset = Terrain3DTextureAsset.new()
+		texture.albedo_color = g[1]
 		texture.name = g[0]
 		texture.albedo_texture = ForestTextures.save(images[0], DIR + "t_%s_albedo.res" % g[0])
 		texture.normal_texture = ForestTextures.save(images[1], DIR + "t_%s_normal.res" % g[0])
-		texture.uv_scale = g[7]
+		texture.uv_scale = g[2]
 		terrain.assets.set_texture_asset(i, texture)
 	var heights: Image = Image.create_empty(WIDTH, WIDTH, false, Image.FORMAT_RF)
 	for x: int in WIDTH:
@@ -135,178 +202,274 @@ func _terrain(forest: Node3D) -> Terrain3D:
 
 # --- Trees and grass ----------------------------------------------------------------------------------
 
-## Makes a fir with Cosmo Tree Gen: two meshes for near and middle distance and a flat picture for far away.
-func _pine(id: String, seed_value: int, height: float) -> String:
-	var tree: CosmoTreeGen = CosmoTreeGen.new()
-	tree.auto_generate = false
-	tree.noise_seed = seed_value
-	var trunk: CosmoTrunkParams = CosmoTrunkParams.new()
-	trunk.height = height
-	trunk.radius_bottom = height * 0.016
-	trunk.radius_top = 0.02
-	trunk.lean = 0.25
-	trunk.wobble = 0.08
-	trunk.flare = 0.5
-	trunk.flare_height = 0.05
-	trunk.sink_depth = 0.6
-	tree.trunk_params = trunk
-	var cone: Curve = Curve.new()
-	cone.add_point(Vector2(0.0, 0.75))
-	cone.add_point(Vector2(0.18, 1.0))
-	cone.add_point(Vector2(1.0, 0.12))
-	var branches: CosmoBranchLevel = CosmoBranchLevel.new()
-	branches.count = 54
-	branches.start = 0.12
-	branches.end = 0.985
-	branches.angle = 82.0
-	branches.length = 0.21
-	branches.length_curve = cone
-	branches.radius = 0.25
-	branches.segments = 2
-	branches.gnarl = 0.12
-	branches.up_force = -0.35
-	tree.branch_levels = [branches] as Array[CosmoBranchLevel]
-	var foliage: CosmoFoliageParams = CosmoFoliageParams.new()
-	foliage.type = CosmoFoliageParams.Type.LEAVES
-	foliage.leaf_count = 6
-	foliage.leaf_tip = true
-	foliage.leaf_size = height * 0.115
-	foliage.leaf_length_influence = 0.75
-	foliage.leaf_start = 0.12
-	foliage.leaf_angle = 38.0
-	foliage.leaf_gravity = 0.12
-	foliage.leaf_double = false
-	foliage.leaf_canopy_normals = 0.65
-	foliage.leaf_inner_ao = 0.3
-	tree.foliage_params = foliage
-	tree.generate_lod = true
-	if not ResourceLoader.exists(DIR + "m_needles.tres") or seed_value == 3:
-		_tree_materials()
-	tree.trunk_material = load(DIR + "m_bark.tres")
-	tree.foliage_material = load(DIR + "m_needles.tres")
-	add_child(tree)
-	tree.generate()
-	var scene: Node3D = Node3D.new()
-	scene.name = id.to_pascal_case()
-	var meshes: Array[Mesh] = [_mesh_of(tree, 0), _mesh_of(tree, 1)]
-	var picture: MeshInstance3D = await IMPOSTOR.bake(tree, IMPOSTOR.Type.STATIC)
-	meshes.append(picture.mesh)
-	for lod: int in meshes.size():
-		var part: MeshInstance3D = MeshInstance3D.new()
-		part.name = "%sLOD%d" % [scene.name, lod]
-		ResourceSaver.save(meshes[lod], DIR + "%s_lod%d.res" % [id, lod], ResourceSaver.FLAG_COMPRESS)
-		part.mesh = load(DIR + "%s_lod%d.res" % [id, lod])
-		scene.add_child(part)
-		part.owner = scene
-		print(part.name, " triangles ", part.mesh.get_faces().size() / 3)
-	var packed: PackedScene = PackedScene.new()
-	packed.pack(scene)
-	ResourceSaver.save(packed, DIR + id + ".tscn")
-	tree.queue_free()
-	picture.free()
-	scene.free()
-	return DIR + id + ".tscn"
+func _plant(firs: Dictionary) -> void:
+	var wanted: Dictionary = ForestRules.kinds(ForestRules.tree_count(BIOME.tree_density, WOODED_M2), BIOME.tree_size, BIOME.dead_share)
+	for kind: ForestRules.Kind in firs:
+		var shapes: Array[CylinderShape3D] = []
+		var crowns: Array[Shape3D] = []
+		var thin: bool = kind == ForestRules.Kind.YOUNG
+		for size: float in SIZES:
+			var shape: CylinderShape3D = CylinderShape3D.new()
+			shape.radius = ForestTrees.KINDS[kind].radius * size
+			shape.height = ForestTrees.KINDS[kind].height * size * 0.8 if thin else 8.0
+			shapes.append(shape)
+			if ForestTrees.KINDS[kind].limbs > 0:
+				crowns.append(ForestTrees.crown_shape(load(DIR + ForestTrees.KINDS[kind].id + "_lod0.res"), size))
+		var transforms: Array[Transform3D] = []
+		var tries: int = 0
+		while transforms.size() < wanted[kind] and tries < 60000:
+			tries += 1
+			var at: Vector2 = Vector2(_rng.randf_range(-250.0, -4.0), _rng.randf_range(-122.0, 122.0))
+			if not _free_for(at, kind) or not ForestRules.has_room(at, ForestRules.ROOM_M[kind], _placed):
+				continue
+			ForestRules.place(at, ForestRules.ROOM_M[kind], _placed)
+			var size: int = _rng.randi() % SIZES.size()
+			var ground: Vector3 = Vector3(at.x, land_height(at.x, at.y), at.y)
+			transforms.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * SIZES[size]), ground))
+			var standing: Transform3D = Transform3D(transforms[-1].basis.orthonormalized(), ground)
+			_add_solid("ThinTrees" if thin else "Trunks", shapes[size],
+				standing.translated(Vector3.UP * (shapes[size].height * 0.5 if thin else 3.5)))
+			if not crowns.is_empty():
+				_add_solid("ThinCrowns" if thin else "Crowns", crowns[size], standing)
+		_planted[int(kind)] = [firs[kind], ForestTrees.KINDS[kind].ranges, transforms]
+		print(ForestTrees.KINDS[kind].id, " ", transforms.size(), " of ", wanted[kind])
 
 
-func _mesh_of(tree: CosmoTreeGen, lod: int) -> Mesh:
-	return tree.get_meshes(lod)[0].mesh
+## The trunks of young firs break when they are shot.
+func _thin_trees(forest: Node3D, terrain: Terrain3D) -> void:
+	var fir: Dictionary = ForestTrees.KINDS[ForestRules.Kind.YOUNG]
+	_thin = ThinTrees.new()
+	_thin.name = "ThinTrees"
+	_thin.set_meta(&"surface", &"wood")
+	forest.add_child(_thin)
+	_thin.terrain = terrain
+	_thin.crowns = _solid["ThinCrowns"]
+	_thin.mesh_id = ForestRules.Kind.YOUNG
+	_thin.trunk_radius = fir.radius
+	_thin.tree_height = fir.height
+	_thin.break_height = ForestTrees.BREAK_M
+	_thin.broken = load(DIR + "fir_broken.res")
+	_thin.stump = load(DIR + "fir_stump.res")
+	_solid["ThinTrees"] = _thin
 
 
-func _tree_materials() -> void:
-	var bark: Array[Image] = ForestTextures.surface(Color(0.075, 0.055, 0.04), Color(0.3, 0.24, 0.19), 0.03, 6.0, 0.95,
-		50, 512, 4.0)
-	var wood: StandardMaterial3D = StandardMaterial3D.new()
-	bark[0].convert(Image.FORMAT_RGB8)
-	wood.albedo_texture = ForestTextures.save(bark[0], DIR + "t_bark_albedo.res")
-	wood.normal_enabled = true
-	wood.normal_texture = ForestTextures.save(bark[1], DIR + "t_bark_normal.res")
-	wood.roughness = 0.95
-	ResourceSaver.save(wood, DIR + "m_bark.tres")
-	var needles: ShaderMaterial = ShaderMaterial.new()
-	needles.shader = LEAVES
-	needles.set_shader_parameter(&"albedo_texture", ForestTextures.save(ForestTextures.branch(), DIR + "t_fir_branch.res"))
-	needles.set_shader_parameter(&"alpha_scissor_threshold", 0.4)
-	needles.set_shader_parameter(&"backlight", Color(0.12, 0.15, 0.06))
-	needles.set_shader_parameter(&"wind_strength", 0.04)
-	ResourceSaver.save(needles, DIR + "m_needles.tres")
+## Small firs between the trees and at the clearings' edges. With dice of their own, so that everything else stays
+## where it was before there were any.
+func _saplings() -> void:
+	var dice: RandomNumberGenerator = RandomNumberGenerator.new()
+	dice.seed = 33
+	var scene: String = ForestTrees.make_sapling(DIR)
+	var crowns: Array[Shape3D] = []
+	for size: float in SAPLING_SIZES:
+		crowns.append(ForestTrees.crown_shape(load(DIR + ForestTrees.SAPLING.id + "_lod0.res"), size))
+	var reach: float = ForestTrees.SAPLING.height * ForestTrees.SAPLING.length
+	var wanted: int = ForestRules.count(SAPLINGS_AT_5, BIOME.undergrowth, WOODED_M2)
+	var transforms: Array[Transform3D] = []
+	var tries: int = 0
+	while transforms.size() < wanted and tries < 60000:
+		tries += 1
+		var at: Vector2 = Vector2(dice.randf_range(-249.0, -4.0), dice.randf_range(-121.0, 121.0))
+		if not _open(at, 0.5, 2.3) or _steep(at) > 0.5 or not ForestRules.has_room(at, 0.4, _placed) \
+				or absf(_wooded(at) + 0.05) > dice.randf_range(0.05, 0.4):
+			continue
+		ForestRules.place(at, 0.4, _placed)
+		var size: int = dice.randi() % SAPLING_SIZES.size()
+		var standing: Transform3D = Transform3D(Basis(Vector3.UP, dice.randf() * TAU), Vector3(at.x, land_height(at.x, at.y), at.y))
+		transforms.append(standing.scaled_local(Vector3.ONE * SAPLING_SIZES[size]))
+		_add_solid("Crowns", crowns[size], standing)
+		_plants.append(Vector4(standing.origin.x, standing.origin.y, standing.origin.z, reach * SAPLING_SIZES[size] * 0.75))
+	_planted[_planted.size()] = [scene, ForestTrees.SAPLING.ranges, transforms]
+	print("saplings ", transforms.size(), " of ", wanted)
 
 
-func _plant(forest: Node3D, terrain: Terrain3D, pines: Array[String]) -> void:
-	for i: int in pines.size():
-		var pine: Terrain3DMeshAsset = Terrain3DMeshAsset.new()
-		pine.name = pines[i].get_file().get_basename()
-		terrain.assets.set_mesh_asset(i, pine)
-		pine.scene_file = load(pines[i])
-		pine.last_lod = 2
-		# The flat pictures cast no shadow.
-		pine.last_shadow_lod = 1
-		pine.lod0_range = 26.0
-		pine.lod1_range = 60.0
-		pine.lod2_range = 320.0
-	var blades: StandardMaterial3D = StandardMaterial3D.new()
-	blades.albedo_texture = ForestTextures.save(ForestTextures.grass(), DIR + "t_grass.res")
-	blades.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-	blades.alpha_scissor_threshold = 0.4
-	blades.cull_mode = BaseMaterial3D.CULL_DISABLED
-	blades.roughness = 1.0
-	blades.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
+func _undergrowth(forest: Node3D) -> void:
+	var node: Undergrowth = Undergrowth.new()
+	node.name = "Undergrowth"
+	node.plants = _plants
+	for file: String in ["m_fern", "m_grass", "m_sapling_needles", "m_sapling_bark"]:
+		node.materials.append(load(DIR + file + ".tres"))
+	node.needles = load(DIR + "m_needles.tres")
+	forest.add_child(node)
+
+
+func _free_for(at: Vector2, kind: ForestRules.Kind) -> bool:
+	if not _open(at, ForestRules.ROOM_M[kind], ForestRules.PATH_M[kind]) or _steep(at) > 0.75:
+		return false
+	# Groups and clearings rather than an even spread; young firs fill the clearings' edges.
+	return _wooded(at) > _rng.randf_range(-0.6, 0.1 if kind != ForestRules.Kind.YOUNG else -0.05)
+
+
+## Clear of the course, the guard post and the path.
+func _open(at: Vector2, room: float, from_path: float) -> bool:
+	return maxf(-at.x - COURSE_HALF, absf(at.y) - COURSE_HALF) > 3.5 + room and not _at_post(at, room - 1.0) \
+		and absf(at.y - path_z(at.x)) > from_path
+
+
+## High in the groups of trees, low in the clearings (about -0.6 to 0.6).
+func _wooded(at: Vector2) -> float:
+	return _bumps.get_noise_2d(at.x * 0.3 + 500.0, at.y * 0.3)
+
+
+## Dead firs that have fallen, with the meshes of the standing ones. No flat picture: that one always stands.
+func _fallen() -> void:
+	var fir: Dictionary = ForestTrees.KINDS[ForestRules.Kind.DEAD]
+	var meshes: Array[Mesh] = [load(DIR + "fir_dead_lod0.res"), load(DIR + "fir_dead_lod1.res")]
+	var shape: CylinderShape3D = CylinderShape3D.new()
+	shape.radius = fir.radius * 0.8
+	shape.height = fir.height * 0.8
+	var transforms: Array[Transform3D] = []
+	var wanted: int = ForestRules.count(FALLEN_AT_5, BIOME.dead_wood, WOODED_M2)
+	var tries: int = 0
+	while transforms.size() < wanted and tries < 20000:
+		tries += 1
+		var foot: Vector2 = _somewhere()
+		var way: Vector2 = Vector2.RIGHT.rotated(_rng.randf() * TAU)
+		var free: bool = true
+		for k: int in 7:
+			var at: Vector2 = foot + way * fir.height * k / 6.0
+			free = free and _inside(at) and _open(at, 1.0, 3.0) and ForestRules.has_room(at, 0.4, _placed)
+		var lying: Variant = _lay(foot, way, fir.height, fir.radius * 0.6)
+		if not free or lying == null:
+			continue
+		for k: int in 7:
+			ForestRules.place(foot + way * fir.height * k / 6.0, 0.4, _placed)
+		# The tree's own axis is up; lying down, it points along the ground.
+		var place: Transform3D = lying
+		var along: Vector3 = place.basis.x
+		var basis: Basis = Basis(Quaternion(Vector3.UP, along)) * Basis(Vector3.UP, _rng.randf() * TAU)
+		transforms.append(Transform3D(basis, place.origin - along * fir.height * 0.5))
+		_add_solid("DeadWood", shape, Transform3D(basis, place.origin - along * fir.height * 0.1))
+	_planted[FALLEN_ID] = [ForestTrees.save_levels("fir_fallen", meshes, DIR), [26.0, 110.0], transforms]
+	print("fallen ", transforms.size(), " of ", wanted)
+
+
+## Middle and direction (its X axis) of something long lying at `foot`; null when the ground is too uneven.
+func _lay(foot: Vector2, way: Vector2, length: float, lift: float) -> Variant:
+	var end: Vector2 = foot + way * length
+	var a: Vector3 = Vector3(foot.x, land_height(foot.x, foot.y), foot.y)
+	var b: Vector3 = Vector3(end.x, land_height(end.x, end.y), end.y)
+	for k: int in range(1, 6):
+		var on: Vector3 = a.lerp(b, k / 6.0)
+		if absf(land_height(on.x, on.z) - on.y) > 0.3:
+			return null
+	var along: Vector3 = (b - a).normalized()
+	var side: Vector3 = along.cross(Vector3.UP).normalized()
+	return Transform3D(Basis(along, side.cross(along), side), (a + b) * 0.5 + Vector3.UP * lift)
+
+
+func _scatter(index: int) -> void:
+	var kind: Dictionary = ForestProps.KINDS[index]
+	var made: Dictionary = ForestProps.make(kind, DIR)
+	var wanted: int = ForestRules.count(kind.at_5, BIOME.get(kind.strength), WOODED_M2)
+	var fern: bool = kind.strength == "undergrowth"
+	var transforms: Array[Transform3D] = []
+	var tries: int = 0
+	while transforms.size() < wanted and tries < 60000:
+		tries += 1
+		var at: Vector2 = _somewhere()
+		if not _open(at, kind.room, kind.path) or (kind.room > 0.0 and not ForestRules.has_room(at, kind.room, _placed)):
+			continue
+		# Ferns grow in patches, under the trees rather than in the clearings.
+		if fern and (_steep(at) > 0.8 or _bumps.get_noise_2d(at.x * 1.2 - 300.0, at.y * 1.2) + _wooded(at) * 0.4 < _rng.randf_range(-0.1, 0.35)):
+			continue
+		var size: int = _rng.randi() % (kind.sizes as Array).size()
+		var scale: float = kind.sizes[size]
+		var turn: float = _rng.randf() * TAU
+		var down: Vector3 = Vector3.DOWN * made.height * scale * kind.sink
+		var place: Transform3D
+		if kind.has("length"):
+			var way: Vector2 = Vector2.RIGHT.rotated(turn)
+			var lying: Variant = _lay(at - way * kind.length * scale * 0.5, way, kind.length * scale, 0.0)
+			if lying == null:
+				continue
+			place = lying
+		else:
+			if kind.id == "stump_a" and _steep(at) > 0.4:
+				continue
+			var up: Vector3 = Vector3.UP.slerp(_slope(at), 0.7 if kind.solid != "none" else 1.0)
+			place = Transform3D(Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, turn), Vector3(at.x, land_height(at.x, at.y), at.y))
+			# On uneven ground it rests on the lowest spot under it, so that no edge hangs in the air.
+			if kind.solid != "none":
+				for k: int in 8:
+					var rim: Vector2 = Vector2.RIGHT.rotated(k * PI / 4.0) * made.width * scale * 0.4
+					var spot: Vector3 = place.origin + place.basis * Vector3(rim.x, 0.0, rim.y)
+					down.y = minf(down.y, land_height(spot.x, spot.z) - spot.y + down.y * 0.5)
+		place.origin += down
+		if kind.room > 0.0:
+			ForestRules.place(at, kind.room, _placed)
+		if kind.solid != "none":
+			_add_solid("DeadWood" if kind.surface == &"wood" else "Stones", made.shapes[size], place)
+		transforms.append(place.scaled_local(Vector3.ONE * scale))
+		if fern:
+			_plants.append(Vector4(place.origin.x, place.origin.y, place.origin.z, made.width * scale * FERN_TOUCH))
+	_planted[PROPS_FROM + index] = [made.scene, kind.ranges, transforms]
+	print(kind.id, " ", transforms.size(), " of ", wanted)
+
+
+func _mesh_asset(terrain: Terrain3D, id: int, scene: String, ranges: Array) -> void:
+	var asset: Terrain3DMeshAsset = Terrain3DMeshAsset.new()
+	asset.name = scene.get_file().get_basename()
+	terrain.assets.set_mesh_asset(id, asset)
+	asset.scene_file = load(scene)
+	asset.last_lod = ranges.size() - 1
+	# Neither the farthest version of anything nor small plants cast a shadow.
+	asset.last_shadow_lod = mini(ranges.size() - 1, 1)
+	if ranges.size() == 1:
+		asset.cast_shadows = RenderingServer.SHADOW_CASTING_SETTING_OFF
+	for lod: int in ranges.size():
+		asset.set("lod%d_range" % lod, ranges[lod])
+
+
+func _add_solid(body: String, shape: Shape3D, place: Transform3D) -> void:
+	var node: CollisionShape3D = CollisionShape3D.new()
+	node.shape = shape
+	node.transform = place
+	(_solid[body] as Node).add_child(node)
+
+
+func _somewhere() -> Vector2:
+	return Vector2(_rng.randf_range(-249.0, -4.0), _rng.randf_range(-121.0, 121.0))
+
+
+func _inside(at: Vector2) -> bool:
+	return at.x > -249.0 and at.x < -4.0 and absf(at.y) < 121.0
+
+
+func _slope(at: Vector2) -> Vector3:
+	return Vector3(land_height(at.x - 0.5, at.y) - land_height(at.x + 0.5, at.y), 1.0,
+		land_height(at.x, at.y - 0.5) - land_height(at.x, at.y + 0.5)).normalized()
+
+
+func _grass(terrain: Terrain3D) -> void:
+	var blades: ShaderMaterial = ForestTrees.bending(ForestTextures.save(ForestTextures.grass(), DIR + "t_grass.res"),
+		Color.WHITE, Color.BLACK)
+	blades.set_shader_parameter(&"alpha_scissor_threshold", 0.4)
+	blades.set_shader_parameter(&"wind_strength", 0.02)
 	ResourceSaver.save(blades, DIR + "m_grass.tres")
 	var grass: Terrain3DMeshAsset = Terrain3DMeshAsset.new()
 	grass.name = "grass"
-	terrain.assets.set_mesh_asset(2, grass)
+	terrain.assets.set_mesh_asset(_planted.size(), grass)
 	grass.generated_type = Terrain3DMeshAsset.TYPE_TEXTURE_CARD
 	grass.generated_size = Vector2(0.9, 0.6)
 	grass.height_offset = 0.28
 	grass.cast_shadows = RenderingServer.SHADOW_CASTING_SETTING_OFF
 	grass.material_override = load(DIR + "m_grass.tres")
 	grass.lod0_range = 32.0
-
-	var trunks: StaticBody3D = StaticBody3D.new()
-	trunks.name = "Trunks"
-	trunks.set_meta(&"surface", &"wood")
-	forest.add_child(trunks)
-	var trunk_shape: CylinderShape3D = CylinderShape3D.new()
-	trunk_shape.radius = 0.24
-	trunk_shape.height = 8.0
-	var placed: Array[Vector2] = []
-	var by_kind: Array[Array] = [[], []]
-	var tries: int = 0
-	while placed.size() < TREES and tries < 40000:
-		tries += 1
-		var at: Vector2 = Vector2(_rng.randf_range(-250.0, -4.0), _rng.randf_range(-122.0, 122.0))
-		var clear: float = maxf(-at.x - COURSE_HALF, absf(at.y) - COURSE_HALF)
-		if clear < 7.0 or absf(at.y - path_z(at.x)) < 4.0 or _steep(at) > 0.75:
-			continue
-		# Groups and clearings rather than an even spread.
-		if _bumps.get_noise_2d(at.x * 0.3 + 500.0, at.y * 0.3) < _rng.randf_range(-0.5, 0.25):
-			continue
-		if placed.any(func(other: Vector2) -> bool: return other.distance_squared_to(at) < TREE_SPACING_M * TREE_SPACING_M):
-			continue
-		placed.append(at)
-		var ground: Vector3 = Vector3(at.x, land_height(at.x, at.y), at.y)
-		var turn: Basis = Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * _rng.randf_range(0.8, 1.2))
-		by_kind[_rng.randi() % 2].append(Transform3D(turn, ground))
-		var shape: CollisionShape3D = CollisionShape3D.new()
-		shape.shape = trunk_shape
-		shape.position = ground + Vector3.UP * 3.5
-		trunks.add_child(shape)
-	for i: int in by_kind.size():
-		var transforms: Array[Transform3D] = []
-		transforms.assign(by_kind[i])
-		terrain.instancer.add_transforms(i, transforms)
 	var tufts: Array[Transform3D] = []
 	while tufts.size() < GRASS:
 		var at: Vector2 = Vector2(_rng.randf_range(-250.0, -2.0), _rng.randf_range(-124.0, 124.0))
-		if maxf(-at.x - COURSE_HALF, absf(at.y) - COURSE_HALF) < 0.7 or absf(at.y - path_z(at.x)) < 1.8 or _steep(at) > 0.8:
+		if maxf(-at.x - COURSE_HALF, absf(at.y) - COURSE_HALF) < 0.7 or absf(at.y - path_z(at.x)) < 1.8 or _steep(at) > 0.8 \
+				or _at_post(at, -3.0):
 			continue
-		if _bumps.get_noise_2d(at.x * 1.5, at.y * 1.5) < _rng.randf_range(-0.6, 0.3):
+		# Grass wants light: much of it in the clearings, little under the trees.
+		if _bumps.get_noise_2d(at.x * 1.5, at.y * 1.5) - _wooded(at) * 1.4 < _rng.randf_range(-0.4, 0.4):
 			continue
 		tufts.append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3.ONE * _rng.randf_range(0.6, 1.25)),
 			Vector3(at.x, land_height(at.x, at.y), at.y)))
-	terrain.instancer.add_transforms(2, tufts)
+	terrain.instancer.add_transforms(_planted.size(), tufts)
 	ResourceSaver.save(terrain.assets, DIR + "terrain_assets.tres")
 	terrain.assets.take_over_path(DIR + "terrain_assets.tres")
-	print("Trees ", placed.size(), ", grass ", tufts.size())
+	print("Grass ", tufts.size())
 
 
 func _steep(at: Vector2) -> float:
@@ -314,100 +477,7 @@ func _steep(at: Vector2) -> float:
 	return maxf(absf(land_height(at.x + 1.0, at.y) - h), absf(land_height(at.x, at.y + 1.0) - h))
 
 
-# --- Rocks and borders --------------------------------------------------------------------------------
-
-func _rock_scene() -> void:
-	var ball: SphereMesh = SphereMesh.new()
-	ball.radius = 1.0
-	ball.height = 2.0
-	ball.radial_segments = 18
-	ball.rings = 10
-	var arrays: Array = ball.get_mesh_arrays()
-	var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var noise: FastNoiseLite = FastNoiseLite.new()
-	noise.frequency = 0.55
-	for i: int in points.size():
-		var p: Vector3 = points[i]
-		points[i] = p * Vector3(1.0, 0.62, 0.8) * (1.0 + noise.get_noise_3dv(p * 2.0) * 0.75)
-	var tool: SurfaceTool = SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for index: int in arrays[Mesh.ARRAY_INDEX]:
-		tool.set_smooth_group(-1)
-		tool.add_vertex(points[index])
-	tool.generate_normals()
-	var stone: StandardMaterial3D = StandardMaterial3D.new()
-	stone.albedo_color = Color(0.36, 0.355, 0.335)
-	stone.roughness = 0.9
-	var images: Array[Image] = ForestTextures.surface(Color(0.45, 0.45, 0.44), Color(1.0, 0.99, 0.95), 0.02, 5.0, 0.9, 61, 512)
-	images[0].convert(Image.FORMAT_RGB8)
-	stone.albedo_texture = ForestTextures.save(images[0], DIR + "t_stone_albedo.res")
-	stone.uv1_triplanar = true
-	stone.uv1_scale = Vector3.ONE * 0.5
-	ResourceSaver.save(stone, DIR + "m_stone.tres")
-	tool.set_material(load(DIR + "m_stone.tres"))
-	var body: StaticBody3D = StaticBody3D.new()
-	body.name = "Rock"
-	var mesh: MeshInstance3D = MeshInstance3D.new()
-	mesh.name = "Mesh"
-	mesh.mesh = tool.commit()
-	body.add_child(mesh)
-	var shape: CollisionShape3D = CollisionShape3D.new()
-	shape.name = "Shape"
-	shape.shape = mesh.mesh.create_convex_shape()
-	body.add_child(shape)
-	_own(mesh, body)
-	_own(shape, body)
-	var packed: PackedScene = PackedScene.new()
-	packed.pack(body)
-	ResourceSaver.save(packed, DIR + "rock.tscn")
-	body.free()
-
-
-## Rocks are left to ProtonScatter: it places them when the forest loads, and can be changed in the editor.
-func _scatter_rocks(forest: Node3D) -> void:
-	var scatter: ProtonScatter = ProtonScatter.new()
-	scatter.name = "Rocks"
-	scatter.global_seed = 12
-	scatter.keep_static_colliders = true
-	scatter.position = Vector3(-146.0, 0.0, 0.0)
-	var stack: ProtonScatterModifierStack = ProtonScatterModifierStack.new()
-	var create: Resource = load(MODIFIERS + "create_inside_random.gd").new()
-	create.amount = ROCKS
-	stack.add(create)
-	var vary: Resource = load(MODIFIERS + "randomize_transforms.gd").new()
-	vary.rotation = Vector3(15.0, 360.0, 15.0)
-	vary.scale = Vector3.ONE * 0.9
-	vary.position = Vector3.ZERO
-	stack.add(vary)
-	var drop: Resource = load(MODIFIERS + "project_on_geometry.gd").new()
-	drop.ray_length = 200.0
-	drop.ray_offset = 100.0
-	stack.add(drop)
-	stack.just_created = false
-	scatter.modifier_stack = stack
-	var item: ProtonScatterItem = ProtonScatterItem.new()
-	item.name = "Rock"
-	item.source = 1
-	item.path = DIR + "rock.tscn"
-	item.lod_generate = false
-	item.visibility_range_end = 130.0
-	scatter.add_child(item)
-	var area: ProtonScatterShape = ProtonScatterShape.new()
-	area.name = "Area"
-	area.shape = load(SHAPES + "box_shape.gd").new()
-	area.shape.size = Vector3(200.0, 4.0, 236.0)
-	scatter.add_child(area)
-	for i: int in 26:
-		var x: float = -42.0 - i * 8.0
-		var free: ProtonScatterShape = ProtonScatterShape.new()
-		free.name = "Path%d" % i
-		free.negative = true
-		free.shape = load(SHAPES + "sphere_shape.gd").new()
-		free.shape.radius = 5.5
-		free.position = Vector3(x + 146.0, 0.0, path_z(x))
-		scatter.add_child(free)
-	forest.add_child(scatter)
-
+# --- Borders -----------------------------------------------------------------------------------------
 
 ## Invisible walls so nobody walks off the land.
 func _edges(forest: Node3D) -> void:
@@ -430,7 +500,7 @@ func _edges(forest: Node3D) -> void:
 
 func _own(node: Node, root: Node) -> void:
 	node.owner = root
-	if node is Terrain3D or node is ProtonScatterItem or not node.scene_file_path.is_empty():
+	if node is Terrain3D or not node.scene_file_path.is_empty():
 		return
 	for child: Node in node.get_children():
 		_own(child, root)

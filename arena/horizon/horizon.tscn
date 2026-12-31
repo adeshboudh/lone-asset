@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://arena/horizon/m_mountains.tres" id="1_iuo10"]
+[ext_resource type="ArrayMesh" path="res://arena/horizon/mountains_0.res" id="2_cbyye"]
+[ext_resource type="ArrayMesh" path="res://arena/horizon/mountains_1.res" id="3_p2uk0"]
+[ext_resource type="ArrayMesh" path="res://arena/horizon/mountains_2.res" id="4_asaq7"]
+[ext_resource type="ArrayMesh" path="res://arena/horizon/mountains_3.res" id="5_hit6i"]
+[ext_resource type="ArrayMesh" path="res://arena/horizon/mountains_4.res" id="6_8v8bi"]
+[ext_resource type="ArrayMesh" path="res://arena/horizon/mountains_5.res" id="7_6ptgv"]
+[ext_resource type="ArrayMesh" path="res://arena/horizon/mountains_6.res" id="8_k11pw"]
+[ext_resource type="ArrayMesh" path="res://arena/horizon/mountains_7.res" id="9_th408"]
+
+[node name="Horizon" type="Node3D" unique_id=1866733759]
+
+[node name="Mountains0" type="MeshInstance3D" parent="." unique_id=901291332]
+material_override = ExtResource("1_iuo10")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("2_cbyye")
+
+[node name="Mountains1" type="MeshInstance3D" parent="." unique_id=1953648414]
+material_override = ExtResource("1_iuo10")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("3_p2uk0")
+
+[node name="Mountains2" type="MeshInstance3D" parent="." unique_id=1465077077]
+material_override = ExtResource("1_iuo10")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("4_asaq7")
+
+[node name="Mountains3" type="MeshInstance3D" parent="." unique_id=1815925787]
+material_override = ExtResource("1_iuo10")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("5_hit6i")
+
+[node name="Mountains4" type="MeshInstance3D" parent="." unique_id=191168303]
+material_override = ExtResource("1_iuo10")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("6_8v8bi")
+
+[node name="Mountains5" type="MeshInstance3D" parent="." unique_id=1342208614]
+material_override = ExtResource("1_iuo10")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("7_6ptgv")
+
+[node name="Mountains6" type="MeshInstance3D" parent="." unique_id=189926429]
+material_override = ExtResource("1_iuo10")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("8_k11pw")
+
+[node name="Mountains7" type="MeshInstance3D" parent="." unique_id=1234783868]
+material_override = ExtResource("1_iuo10")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("9_th408")

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://arena/forest/fir_giant_lod0.res" id="1_dm068"]
+[ext_resource type="ArrayMesh" path="res://arena/forest/fir_giant_lod1.res" id="2_sqqpw"]
+[ext_resource type="QuadMesh" path="res://arena/forest/fir_giant_lod2.res" id="3_5ivcg"]
+
+[node name="FirGiant" type="Node3D" unique_id=664563475]
+
+[node name="FirGiantLOD0" type="MeshInstance3D" parent="." unique_id=1438643358]
+mesh = ExtResource("1_dm068")
+
+[node name="FirGiantLOD1" type="MeshInstance3D" parent="." unique_id=896916892]
+mesh = ExtResource("2_sqqpw")
+
+[node name="FirGiantLOD2" type="MeshInstance3D" parent="." unique_id=1174173688]
+mesh = ExtResource("3_5ivcg")

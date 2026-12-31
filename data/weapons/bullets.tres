@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="BulletSettings" format=3]
+
+[ext_resource type="Script" path="res://game/weapons/bullet_settings.gd" id="1_settings"]
+[ext_resource type="Script" path="res://game/weapons/caliber_definition.gd" id="2_caliber"]
+
+[sub_resource type="Resource" id="c_default"]
+script = ExtResource("2_caliber")
+id = "default"
+muzzle_velocity = 800.0
+drag_per_m = 0.0012
+zero_m = 200.0
+
+[sub_resource type="Resource" id="c_7_62x54R"]
+script = ExtResource("2_caliber")
+id = "7.62x54R"
+muzzle_velocity = 860.0
+drag_per_m = 0.0009
+zero_m = 200.0
+
+[sub_resource type="Resource" id="c__308"]
+script = ExtResource("2_caliber")
+id = ".308"
+muzzle_velocity = 840.0
+drag_per_m = 0.0009
+zero_m = 200.0
+
+[sub_resource type="Resource" id="c__223"]
+script = ExtResource("2_caliber")
+id = ".223"
+muzzle_velocity = 900.0
+drag_per_m = 0.0012
+zero_m = 200.0
+
+[sub_resource type="Resource" id="c_5_45x39"]
+script = ExtResource("2_caliber")
+id = "5.45x39"
+muzzle_velocity = 880.0
+drag_per_m = 0.0012
+zero_m = 200.0
+
+[sub_resource type="Resource" id="c_7_62x39"]
+script = ExtResource("2_caliber")
+id = "7.62x39"
+muzzle_velocity = 715.0
+drag_per_m = 0.0014
+zero_m = 200.0
+
+[sub_resource type="Resource" id="c_9x39"]
+script = ExtResource("2_caliber")
+id = "9x39"
+muzzle_velocity = 290.0
+drag_per_m = 0.0006
+zero_m = 100.0
+
+[sub_resource type="Resource" id="c_4_6x30"]
+script = ExtResource("2_caliber")
+id = "4.6x30"
+muzzle_velocity = 680.0
+drag_per_m = 0.002
+zero_m = 100.0
+
+[sub_resource type="Resource" id="c_9x19"]
+script = ExtResource("2_caliber")
+id = "9x19"
+muzzle_velocity = 370.0
+drag_per_m = 0.002
+zero_m = 50.0
+
+[sub_resource type="Resource" id="c_9x18"]
+script = ExtResource("2_caliber")
+id = "9x18"
+muzzle_velocity = 315.0
+drag_per_m = 0.0022
+zero_m = 50.0
+
+[sub_resource type="Resource" id="c__45_ACP"]
+script = ExtResource("2_caliber")
+id = ".45 ACP"
+muzzle_velocity = 260.0
+drag_per_m = 0.0018
+zero_m = 50.0
+
+[sub_resource type="Resource" id="c_12_70"]
+script = ExtResource("2_caliber")
+id = "12/70"
+muzzle_velocity = 400.0
+drag_per_m = 0.004
+zero_m = 50.0
+
+[resource]
+script = ExtResource("1_settings")
+default_caliber = SubResource("c_default")
+calibers = Array[ExtResource("2_caliber")]([SubResource("c_7_62x54R"), SubResource("c__308"), SubResource("c__223"), SubResource("c_5_45x39"), SubResource("c_7_62x39"), SubResource("c_9x39"), SubResource("c_4_6x30"), SubResource("c_9x19"), SubResource("c_9x18"), SubResource("c__45_ACP"), SubResource("c_12_70")])

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://arena/horizon/mountains.gdshader" id="1_qnk5r"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qnk5r")
+shader_parameter/haze_color = null
+shader_parameter/haze_distance = null
+shader_parameter/mist_height = null
+shader_parameter/mist = null

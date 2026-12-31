@@ -1,5 +1,5 @@
 extends GdUnitTestSuite
-## The Tab loadout screen: opening it must not pause the game, and it must equip what was picked.
+## The gun list of the weapon rack: opening it must not pause the game, and it must equip what was picked.
 
 var _game_data: GameData = load("res://resources/GameData.tres")
 var _core: PlayerCore
@@ -30,9 +30,11 @@ func after_test() -> void:
 	_game_data.freeze = false
 
 
-func test_tab_opens_and_closes_without_the_pause_menu() -> void:
-	Platform._capture_confirmed = true  # as in play: the game holds the mouse
+func test_opens_at_the_rack_and_tab_closes_it_without_the_pause_menu() -> void:
 	_press(KEY_TAB)
+	assert_bool(_menu.is_open()).is_false()  # Tab is the inventory's
+	Platform._capture_confirmed = true  # as in play: the game holds the mouse
+	_menu.open()
 	await _frames(3)
 	assert_bool(_menu.is_open()).is_true()
 	assert_bool(_game_data.freeze).is_true()
@@ -76,34 +78,25 @@ func test_equips_the_picked_gun_and_reopens_on_it() -> void:
 	assert_str(_loadout.current_gun).is_equal("m4a1")
 	assert_str(_loadout.current_optic).is_equal("Kobra")
 	assert_str(_loadout.current_muzzle).is_equal("SOCOM")
-	_menu.select_gun("makarov")
+	_menu.select_gun("glock17")
 	_menu.open()
 	assert_str(_menu.selected_gun).is_equal("m4a1")
 	assert_str(_menu.selection["optic"]).is_equal("Kobra")
 
 
-func test_equip_never_refills() -> void:
-	# The same gun with another sight keeps its exact state.
+func test_the_rack_hands_out_a_full_kit_and_replaces_the_old_one() -> void:
 	var rig: WeaponRig = _loadout.current_rig
 	rig.slotData.amount = 7
-	rig.slotData.condition = 60
-	rig.magazines = [30, 4]
-	_equip_with("ak12", "Kobra")
-	rig = _loadout.current_rig
-	assert_int(rig.slotData.amount).is_equal(7)
-	assert_int(rig.slotData.condition).is_equal(60)
-	assert_array(rig.magazines).is_equal([30, 4])
-	# 42 of 121 rounds are left: about a third of the kit for any other gun, and the same back again.
-	for id: String in ["mosin", "glock17", "m4a1", "ak12"]:
+	rig.magazines = [4, 0]
+	rig.supply.add_bullets("9x19", 12)
+	for id: String in ["akm", "mosin", "ak12"]:
 		_equip_with(id)
 		rig = _loadout.current_rig
-		assert_int(rig.TotalRounds()).is_equal(floori(42.0 / 121.0 * rig.FullKit() + 0.001))
-	assert_int(rig.TotalRounds()).is_equal(42)
-	# Out of ammo stays out of ammo.
-	rig.SetRounds(0)
-	for id: String in ["mosin", "ak12"]:
-		_equip_with(id)
-		assert_int(_loadout.current_rig.TotalRounds()).is_equal(0)
+		assert_bool(rig.slotData.chamber).is_true()
+		assert_int(rig.slotData.amount).is_equal(rig.Capacity())
+		assert_array(rig.supply.magazines.map(func(magazine: Magazine) -> int: return magazine.rounds)) \
+			.is_equal([] if rig.IsManual() else [30, 30, 30])
+		assert_dict(rig.supply.bullets.duplicate()).is_equal({rig.data.caliber: 60} if rig.IsManual() else {})
 
 
 func _equip_with(id: String, optic: String = "") -> void:

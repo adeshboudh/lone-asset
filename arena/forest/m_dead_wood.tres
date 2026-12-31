@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://arena/forest/t_bark_albedo.res" id="1_fyipu"]
+[ext_resource type="Texture2D" path="res://arena/forest/t_bark_normal.res" id="2_qhy76"]
+
+[resource]
+albedo_color = Color(1.25, 1.24, 1.24, 1)
+albedo_texture = ExtResource("1_fyipu")
+roughness = 0.95
+normal_enabled = true
+normal_texture = ExtResource("2_qhy76")

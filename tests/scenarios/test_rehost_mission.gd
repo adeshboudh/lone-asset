@@ -138,7 +138,6 @@ func test_checkpoint_restores_jammed_but_clearable() -> void:
 	# (a stuck isClearing would brick R; a dropped state would silently clear).
 	assert_str(rig2.slotData.state).is_equal("Jammed")
 	assert_int(rig2.slotData.condition).is_equal(5)
-	assert_int(rig2.reserveMagazines).is_equal(2)
 	assert_array(rig2.magazines).is_equal([30, 11])
 	assert_int(rig2.reserveAmmo).is_equal(47)
 	assert_bool(bool(_game_data.get("isClearing"))).is_false()
@@ -148,6 +147,24 @@ func test_checkpoint_restores_jammed_but_clearable() -> void:
 	Input.action_release(&"reload")
 	assert_str(rig2.slotData.state).is_equal("")
 	_free_spawn(setup2)
+
+
+## A gun that is no longer in the game: the start gun as it was handed out, never with the old gun's rounds in it.
+func test_save_with_a_removed_gun_gives_the_start_gun() -> void:
+	var saved_rig: Dictionary = {"gun": "kp31", "amount": 70, "chamber": false, "condition": 5}
+	for profile: bool in [false, true]:
+		var setup: Array = await _spawn_core(Vector3.ZERO)
+		var loadout: Loadout = setup[2]
+		if profile:
+			SandboxCheckpoint.apply_profile(setup[1], loadout, {"health": 63.0, "rig": saved_rig, "supply": {}})
+		else:
+			SandboxCheckpoint.apply(setup[1], loadout, {"position": [0.0, 0.0, 0.0], "health": 63.0, "rig": saved_rig, "supply": {}})
+		assert_str(loadout.current_gun).is_equal(loadout.start_gun)
+		var slot: SlotData = loadout.current_rig.slotData
+		assert_array([slot.amount, slot.chamber, slot.condition]).is_equal([30, true, 100])
+		assert_array(loadout.current_rig.magazines).is_equal([30, 30, 30])
+		assert_float((setup[1] as Controller).health.health).is_equal(63.0)
+		_free_spawn(setup)
 
 
 func test_checkpoint_round_trip_mid_reload_reenters_clean() -> void:

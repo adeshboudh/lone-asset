@@ -36,15 +36,16 @@ So the rule flipped. Everything character-related comes from `rtv_sandbox/` verb
 ## Layers
 
 ```
-scripts/           Sandbox character stack: player, rig, data, audio, range (Tab loadout)
-weapons/           29 sandbox WeaponRigs (rig scene + stats + audio + materials each)
+scripts/           Sandbox character stack: player, rig, data, audio, range (gun list)
+weapons/           29 sandbox WeaponRigs (rig scene + stats + audio + materials each; 13 are in the game,
+                   the list is `Loadout.GUNS`, the others are left out of the exports)
 attachments/       24 sandbox optics/muzzles/lasers
 audio/             Sandbox audio tree + Mixer.tres (bus layout owner)
 character/         Sandbox sleeve/glove materials
 resources/         Sandbox GameData.tres, AudioLibrary.tres, AudioInstance2D.tscn, CameraAttributes.tres
 shaders/           9 sandbox shaders + Lighting include
 textures/          Sandbox global textures
-scenes/            core.tscn (player/camera chain) + loadout_menu.tscn (Tab loadout) only
+scenes/            core.tscn (player/camera chain) + loadout_menu.tscn (gun list of the weapon rack) only
 arena/             Graybox movement course, compound art, navmesh, bake script
 ai/                Guard brain and states, perception, suspicion, navigation routes, profiles
 game/core          Game state machine, shared helpers
@@ -94,27 +95,32 @@ tools/ci           CI scripts (tests, export, budgets)
 - AI, arena and mission talk through **`EventBus`** signals (`damage_applied`, `noise_emitted`, `player_died`, `guard_alert_band_changed`, `guard_state_changed`, `trigger_entered`, `interaction_completed`, `checkpoint_requested`). The sandbox character stack does NOT use the EventBus: it communicates through `resources/GameData.tres` flags (stance, aim, fire, reload, jam), the equipped rig's `SlotData`, and the `NoiseSystem.emit_noise` bridge at `AudioInstance2D` spawn. Do not add direct cross-system node references on either side.
 - Seams are one-way adapters, not rewrites: the guard `take_hit(damage, hit_point, hit_distance)` shim converts to `HealthComponent.apply_damage`; `SandboxExposureBridge` translates GameData flags into the existing exposure/perception inputs; the player's footsteps and landings become guard-audible noise in `NoiseEmitterComponent` (from the Controller's `stepped` / `landed` signals); the noise intercept maps fitted-suppressor shots to 14–18 m and everything else to 80 m; the HUD polls SlotData read-only each frame; checkpoints build/apply `SlotData` + `GameData` + mission/guard state through `SandboxCheckpoint`.
 - Guards use a **state machine** (`guard_brain.gd` plus `guard_*_state.gd`) and a blackboard. New behaviour is a new state or a rule change, not an `if` in `guard.gd`.
-- Anything saved implements `save_state()` / `load_state()` and is written by `SaveService` at checkpoint schema version 5.
+- Anything saved implements `save_state()` / `load_state()` and is written by `SaveService` at checkpoint schema version 6.
 
 ## Key behaviours and constants
 
 - Physics layers: 1 world, 2 characters, bit 4 interactables.
 - Sandbox capsule: r0.3, stand h1.85, crouch h1.2. Doorways must be at least 2.0 m wide and 2.6 m high or the navmesh bake closes them. Rebake with `godot --headless --path . -s res://arena/bake_navmesh.gd` after geometry changes. Added geometry that is not guard-walkable (validation plates, sensors) stays out of the `navigation_geometry` group so the bake is unaffected.
-- Use key is G (`interact_use`) — E is already sandbox `lean_R` (physical keycode 69) and must stay the only E consumer. F1 opens the debug console (debug builds). No 1/2/3 weapon slots: single rig + Tab loadout only.
+- Use key is G (`interact_use`) — E is already sandbox `lean_R` (physical keycode 69) and must stay the only E consumer. F1 opens the debug console (debug builds). No 1/2/3 weapon slots: single rig, changed at the weapon rack. Tab is the inventory.
 - Camera FOV is the sandbox `baseFOV` 70 (Godot vertical; about 102 horizontal at 16:9). The start gun's high pose is `(0.05, -0.06, -0.14)`; the settled `Handling` pose mirrors it under the 180-degree mount. Both are pinned by `test_rehost_parity.gd`.
 - Two validation plates flank `Dummy25m` at 25 m from the firing line (`arena/movement_course.tscn`, `ValidationPlates/`). They are screenshot-parity targets, NOT gameplay: no script, no mission wiring, no navmesh membership. Do not give them gameplay behaviour; the parity test fails if they gain any.
-- Checkpoints: JSON at `user://saves/checkpoint.json`, written atomically (temp then rename), `schema_version` 5 (player SlotDatas + reserve counters, GameData stance flags, guard states, world doors/terminals). Schema < 5 is rejected explicitly naming the schema, never migrated or half-loaded. Bump the version and record the policy if the schema changes.
+- Checkpoints: JSON at `user://saves/checkpoint.json`, written atomically (temp then rename), `schema_version` 6 (player SlotData, the ammunition carried, GameData stance flags, guard states, world doors/terminals). Schema < 6 is rejected explicitly naming the schema, never migrated or half-loaded. Bump the version and record the policy if the schema changes.
 - Terminal download: hold G for 4 s (`data/interaction/terminal_download.tres`); loud noise 6 m. Suppressed shots carry 14–18 m, unsuppressed 80 m.
 - `AnimatableBody3D` with `sync_to_physics`: set `transform` once, not position and rotation separately.
+- Read live state (`GameData`) through a `var`, never a `const` preload: GDScript evaluates the properties of a const resource once, at compile time.
 - After adding a script with `class_name`, run `godot --headless --path . --import` to refresh the class cache.
 - gdUnit: `get_tree().current_scene` is null; free scenes in `after_test` or CI fails with exit code 101 (orphans). New test files need no `.uid` handcrafting: `--import` generates them.
 - Scene-file quirk (2026-12-01, cost a day): `#` comment lines adjacent to `[node ...]` headers in `movement_course.tscn` break child instantiation in this Godot build (children warn "parent path has vanished", resolve to null). Keep that file's node section comment-free; document nodes in `arena/movement_course.gd`.
 
 ## Explicit cuts (stated, not discovered)
 
-Impact flipbooks left this list on 2026-12-26: shots had no visible result. `ImpactEffects` (one per level, called by group from `WeaponRig.Raycast` and `GuardWeapon`) only shows the hit; it is not a ballistics system.
+Impact flipbooks left this list on 2026-12-26: shots had no visible result. `ImpactEffects` (one per level, called by group from `Bullets`) only shows the hit.
 
-Retired with the old systems and must not be reintroduced beside the sandbox stack: old `game/player`, old `game/weapons` framework (`Weapon`, `WeaponLogic`, spread/sway/recoil/rules, `BallisticsSystem`, tracers), old `game/audio` service buses, `FpsArms`, old viewmodels, the inventory system + its UI (screens, containers, pickups, magazine filling/unloading, ammo craft, pouch/backpack/loose-ammo classes), ammo-box labels pipeline, loadout switching as built, per-round-chamber ballistics, `InputIntent`, schema ≤ 4 saves, binoculars + tagging, guard loot drops (no receiver system). The six RTV-port rule modules (manual/pellet/jam/inspect/optic/pip/laser) retired with the framework they extended — their behaviours already exist natively in `WeaponRig`. The training range scene and its HUD/status stay in the sandbox; only `core.tscn` and the Tab loadout menu were kept.
+Flying bullets left this list on 2026-12-29 (developer decision). The `Bullets` autoload (`game/autoload/bullets.gd`) moves every bullet, the player's and the guards', by one ray per physics tick; the first tick is flown inside `fire()`, so near hits are immediate. Do not add a second shooting path beside it. Bullets test layer 3 (`hit_shapes`), never layer 2 (`characters`), which is for walking and triggers. A soldier's hit shapes (`SoldierHitShapes`, 16 `HitPart` bodies) follow the bones as last drawn; they are made from the model by `arena/guard_post/build_hit_shapes.tscn`, to be run again after every change of model or clothes. A hit collider can be null: ProtonScatter's rocks are bodies in the physics server without a node.
+
+Carried magazines and bullets left this list on 2026-12-30 (developer decision). `CarriedAmmo` holds them and the rig in hand reloads from it (`WeaponRig.supply`); `Loadout.equip` gives a gun with a full new supply (weapon rack, debug console). It extends the one weapon system: do not add a second ammunition store. `InventoryScreen` (Tab) only shows and changes that supply; what it allows is in `InventoryRules` and `MagazineWork`. A full-screen window over the running game extends `GlassScreen` (freeze, mouse, Tab and Esc). Body search and gun swap follow, see `docs/superpowers/specs/2026-12-30-magazines-loot-gun-swap-design.md`.
+
+Retired with the old systems and must not be reintroduced beside the sandbox stack: old `game/player`, old `game/weapons` framework (`Weapon`, `WeaponLogic`, spread/sway/recoil/rules, the old `BallisticsSystem` class, tracers), old `game/audio` service buses, `FpsArms`, old viewmodels, the inventory system + its UI (screens, containers, pickups, magazine filling/unloading, ammo craft, pouch/backpack/loose-ammo classes), ammo-box labels pipeline, loadout switching as built, per-round-chamber ballistics, `InputIntent`, schema ≤ 4 saves, binoculars + tagging, guard loot drops (no receiver system). The six RTV-port rule modules (manual/pellet/jam/inspect/optic/pip/laser) retired with the framework they extended — their behaviours already exist natively in `WeaponRig`. The training range scene and its HUD/status stay in the sandbox; only `core.tscn` and the Tab loadout menu were kept.
 
 ## Performance pitfalls
 

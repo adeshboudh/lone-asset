@@ -46,16 +46,16 @@ func test_arcs_follow_each_guard() -> void:
 
 func test_spare_magazines_and_reload_prompt() -> void:
 	var rig: WeaponRig = (_course.get("_loadout") as Loadout).current_rig
-	assert_int(_hud._spare).is_equal(rig.reserveMagazines)
+	assert_int(_hud._spare).is_equal(3)
 	assert_str(_hud.ammo_prompt_text()).is_empty()
 	rig.slotData.amount = 2
 	assert_str(_hud.ammo_prompt_text()).is_equal("[R]  Reload")
-	var before: int = rig.reserveMagazines
-	rig.GetMagazine(false)  # as after an empty magazine: nothing goes back
+	rig.slotData.amount = 0
+	rig.GetMagazine(true)  # the empty magazine goes back, but is no spare to count
 	await _frames(2)
-	assert_int(_hud._spare).is_equal(before - 1)
-	assert_int(_hud._spare_max).is_equal(before)
-	rig.reserveMagazines = 0
+	assert_int(_hud._spare).is_equal(2)
+	assert_int(_hud._spare_max).is_equal(3)
+	rig.magazines = []
 	rig.slotData.amount = 0
 	assert_str(_hud.ammo_prompt_text()).is_equal("Out of ammo")
 

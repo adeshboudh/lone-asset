@@ -1,6 +1,6 @@
 class_name LoadoutScreenRules
 extends RefCounted
-## Pure rules of the Tab loadout screen: which attachment goes in which slot, what a click does to the
+## Pure rules of the weapon rack's gun list: which attachment goes in which slot, what a click does to the
 ## selection, and what stays fitted when another gun is picked. A selection is slot name -> attachment name
 ## ("" = empty). A gun is an entry of Loadout.GUNS.
 
